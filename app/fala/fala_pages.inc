@@ -167,7 +167,7 @@ static void pg_parts(unsigned part, unsigned count)
         if (strlen(groove_pad_label(track, i)) < 3U) strcpy(line, groove_pad_label(track, i)); else fa_nice(line, groove_pad_label(track, i), sizeof line);
         paint_fill(x, y, 55, step, BACK);
         fa_box((int)x, (int)y, 55, (int)step - 4, 9, i == part ? FA_LIME : FA_SLATE);
-        fa_text(&fa_label, 18, (int)x + 27, (int)(y + step / 2U) + 4, line, i == part ? FA_INK : FA_CREAM, 1);
+        fa_text(&fa_label, strlen(line) > 4U ? 16 : 18, (int)x + 27, (int)(y + step / 2U) + 4, line, i == part ? FA_INK : FA_CREAM, 1);
     }
 }
 /* A line of letters to edit, with the cursor under one of them. */

@@ -6,7 +6,7 @@ static uint32_t display_started;
 static uint16_t display_row[240];
 
 /* Shared, not inlined, to save Flash: every caller waits for the panel anyway. */
-#define DISPLAY_FN static __attribute__((noinline)) void
+#define DISPLAY_FN static __attribute__((noinline, minsize)) void
 DISPLAY_FN display_finish(void)
 {
     if(display_pending) {
@@ -34,7 +34,7 @@ static int display_valid(unsigned x,unsigned y,unsigned w,unsigned h,const void 
     return pixels&&w&&h&&x<240&&y<240&&w<=240-x&&h<=240-y&&count>=w*h;
 }
 static uint16_t display_swap(uint16_t value) {return (uint16_t)((value>>8)|(value<<8));}
-__attribute__((noinline)) void fm1_screen_fill(unsigned x,unsigned y,unsigned w,unsigned h,uint16_t color)
+__attribute__((noinline, minsize)) void fm1_screen_fill(unsigned x,unsigned y,unsigned w,unsigned h,uint16_t color)
 {
     if(!w||!h||x>=240||y>=240)return;
     if(w>240-x)w=240-x;if(h>240-y)h=240-y;
@@ -88,7 +88,7 @@ static void display_delay(unsigned ms)
 {
     while(ms--)for(volatile unsigned spin=0;spin<25000;spin++) {}
 }
-void fm1_screen_init(void)
+__attribute__((minsize)) void fm1_screen_init(void)
 {
     display_finish();fm1_lcd_hw_init();fm1_lcd_baud(4);
     display_command(0x28);display_delay(100);
