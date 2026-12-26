@@ -18,14 +18,14 @@ def convert(raw: pathlib.Path) -> None:
     leds = raw.with_suffix(".leds")
     if leds.exists():
         states = leds.read_text().strip()
-        canvas = Image.new("RGB", (480, 540), (20, 26, 19))
+        canvas = Image.new("RGB", (480, 540), (47, 45, 40))
         canvas.paste(big, (0, 0))
         draw = ImageDraw.Draw(canvas)
         for i, s in enumerate(states):
             # Buttons 0..13 on the first row, keys 14..40 on the second.
             row, col = (0, i) if i < 14 else (1, i - 14)
             x, y = 6 + col * 17, 488 + row * 24
-            draw.rectangle([x, y, x + 13, y + 17], fill=(217, 255, 228) if s == "1" else (42, 54, 39))
+            draw.rectangle([x, y, x + 13, y + 17], fill=(238, 252, 87) if s == "1" else (94, 91, 82))
         big = canvas
     big.save(raw.with_suffix(".png"))
 

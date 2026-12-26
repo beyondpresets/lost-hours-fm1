@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lost Hours — tribal hypnotic techno firmware for the M-VAVE FM-1</title>
-<meta name="description" content="Free, open-source firmware for the M-VAVE FM-1 styled after a two-tone phone screen. Eight layers for tribal hypnotic techno, five knob modes, live master effects. Install it from your browser.">
+<meta name="description" content="Free, open-source firmware for the M-VAVE FM-1 from Beyond Presets. Eight layers for tribal hypnotic techno, four knob modes, live master effects. Install it from your browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Asimovian&family=Hanken+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -47,14 +47,6 @@ section{padding:72px 0;border-bottom:1px solid var(--line)}
 .hero .grid{position:relative}
 .hero .copy{position:relative;z-index:1;max-width:520px}
 .hero .meta{flex-direction:column;gap:8px}
-.hero-art{position:absolute;right:-28px;bottom:0;width:min(62.7%,760px);z-index:0;pointer-events:none}
-.hero-boot{position:absolute;right:12px;top:0;z-index:1;margin:0;display:flex;flex-direction:column;align-items:center;gap:14px}
-.hero-boot img{width:240px;height:240px;border:6px solid #2b3627;outline:3px solid var(--bg);box-shadow:0 0 0 9px var(--ink)}
-.hero-boot figcaption{font-family:var(--px);font-size:12px;letter-spacing:1px;color:var(--dim);margin-top:6px}
-@media (max-width:900px){.hero-boot{position:static;margin:8px auto 0}}
-.hero-art img{width:100%;height:auto;display:block;image-rendering:pixelated}
-@media (max-width:1180px){.hero-art{width:51.3%;right:-16px}}
-@media (max-width:900px){.hero-art{position:static;width:100%;margin-top:8px}.hero .grid{flex-direction:column}}
 .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--dim);margin:0;padding:0;list-style:none}
 .meta li::before{content:"■ ";color:var(--ink)}
 
@@ -88,8 +80,8 @@ section{padding:72px 0;border-bottom:1px solid var(--line)}
 .facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14px;margin:0}
 .facts dt{font-family:var(--px);font-size:12px;padding-top:3px}.facts dd{margin:0;word-break:break-all}
 .steps{list-style:none;counter-reset:s;margin:28px 0 0;padding:0;display:grid;gap:12px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;border:3px solid var(--ink);padding:14px;background:var(--bg)}
-.steps li::before{content:counter(s);font-family:var(--px);font-size:28px;font-weight:700;text-align:center;background:var(--ink);color:var(--bg);padding:8px 0;height:fit-content}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;border:3px solid var(--ink);padding:14px;background:var(--bg)}
+.steps>li::before{content:counter(s);font-family:var(--px);font-size:28px;font-weight:700;text-align:center;background:var(--ink);color:var(--bg);padding:8px 0;height:fit-content}
 .steps p{margin:0;font-size:15px}
 .warn{border:3px dashed var(--ink);padding:14px 18px;font-size:15px;margin:0 0 24px}
 .warn strong{font-family:var(--px)}
@@ -126,80 +118,20 @@ td:first-child{font-family:var(--px);font-size:13px;color:var(--ink);white-space
 .recipe ol{margin:0;padding-left:20px;font-size:14px}
 footer{padding:32px 0 56px;font-size:14px;color:var(--dim)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-.footnote{flex:1 1 100%;margin:8px 0 0;font-size:12px;font-style:italic;color:var(--dim)}
-.star{text-decoration:none;color:var(--ink);font-weight:600}
 .about{max-width:760px}
 /* NEW IN 1.2 */
-.new12{padding:56px 0 64px;background:var(--ink);color:var(--bg);border-bottom:0;overflow:hidden;position:relative}
-.new12 ::selection{background:var(--bg);color:var(--ink)}
-.n12-head{display:flex;flex-wrap:wrap;align-items:center;gap:18px 22px;margin:0 0 18px}
-.n12-stamp{font-family:var(--px);font-size:clamp(28px,4.4vw,44px);line-height:1;padding:10px 16px 8px;background:var(--bg);color:var(--ink);transform:rotate(-4deg);box-shadow:6px 6px 0 #efc221;animation:n12pop 1.6s steps(2) infinite}
 @keyframes n12pop{0%,70%{transform:rotate(-4deg) scale(1)}85%{transform:rotate(-4deg) scale(1.08)}}
-.new12 h2{color:var(--bg);margin:0;flex:1 1 420px;font-size:clamp(26px,3.6vw,38px);line-height:1.15}
-.new12 .sub{color:#a9d3b8;max-width:760px}
-.n12-tick{border-top:3px solid var(--bg);border-bottom:3px solid var(--bg);overflow:hidden;white-space:nowrap;margin:0 0 34px;font-family:var(--px);font-size:15px;letter-spacing:2px;padding:7px 0}
-.n12-tick span{display:inline-block;padding-right:24px;animation:n12tick 22s linear infinite}
-.n12-tick b{color:#efc221;font-weight:400}.n12-tick em{color:#29aa4a;font-style:normal}
 @keyframes n12tick{to{transform:translateX(-100%)}}
-.n12-grid{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start}
-.n12-dev{flex:0 1 440px;min-width:0;width:100%;display:flex;flex-direction:column;gap:16px}
-.n12-lcd{background:var(--bg);color:var(--ink);border:6px solid #2b3627;outline:3px solid var(--bg);padding:10px 12px 12px;font-family:var(--px);box-shadow:0 0 0 9px var(--ink),0 0 40px 8px rgba(199,240,216,.18)}
-.n12-top{display:flex;align-items:center;gap:8px;font-size:17px;letter-spacing:1px}
-.n12-top .pill{background:var(--ink);color:var(--bg);font-size:12px;padding:1px 10px}
-.n12-top .bpm{font-size:11px;margin-left:auto}
-.n12-top .lvl{width:12px;height:12px;border:2px solid var(--ink)}
-.n12-top .lvl.on{background:var(--ink)}
-.n12-meter{height:5px;background:#b5e2c4;margin-top:6px;position:relative;overflow:hidden}
-.n12-meter i{position:absolute;left:0;top:0;bottom:0;width:0;background:#29aa4a;transition:width .08s linear}
-.n12-meter.hot i{background:#de3029}
-.n12-meter.out{margin-top:3px}
-.n12-meter.out i{background:#efc221}
-.n12-meter.out b{position:absolute;right:0;top:0;bottom:0;width:7%;background:#e9b9a6}
-.n12-meter.out.clip b{background:#de3029}
-.n12-rows{margin-top:10px;display:flex;flex-direction:column;gap:3px;min-height:218px}
-.n12-row{display:grid;grid-template-columns:6px 18px 36px minmax(0,1fr);align-items:center;gap:6px;font-size:11px;height:24px}
-.n12-row .sel{width:5px;height:18px}.n12-row.is-sel .sel{background:var(--ink)}
-.n12-ic{width:18px;height:18px;display:block}.n12-ic svg{width:18px;height:18px;display:block}
-.n12-ic.hit{background:var(--ink);color:var(--bg)}
-.n12-cells{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px}
-.n12-cells i{height:14px;background:#b5e2c4}
-.n12-cells i.on{background:var(--ink)}
-.n12-cells i{position:relative}.n12-cells i.ph::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2px 0 0 -2px;background:var(--ink)}.n12-cells i.on.ph::after{background:var(--bg)}
-.n12-row.muted .n12-cells i.on{background:#80a488}
-.n12-row.muted .tag{color:#80a488}
-.n12-row.muted{animation:n12mute .25s steps(2)}
 @keyframes n12mute{50%{transform:translateX(3px)}}
-.n12-roll{display:none;margin-top:10px;min-height:218px}
-.n12-lcd.roll .n12-rows{display:none}.n12-lcd.roll .n12-roll{display:block}
-.n12-roll .oct{font-size:11px;margin:0 0 6px 24px}
-.n12-roll .g{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px;margin-left:24px}
-.n12-roll .g i{height:14px;background:#b5e2c4}.n12-roll .g i.on{background:var(--ink)}.n12-roll .g i.ph{background:#80a488}
-.n12-msg{margin-top:10px;border-top:2px solid var(--ink);padding-top:6px;font-size:11px;letter-spacing:1px;min-height:20px;white-space:nowrap;overflow:hidden}
-.n12-keys{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.n12-key{font-family:var(--px);font-size:16px;min-width:86px;min-height:52px;border:3px solid var(--bg);background:transparent;color:var(--bg);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
-.n12-key.down,.n12-key:active{background:var(--bg);color:var(--ink);transform:translateY(2px)}
-.n12-key.home{border-style:dashed;margin-left:auto}
-.n12-hint{font-size:13px;color:#a9d3b8;margin:0}
-.n12-cards{flex:1 1 380px;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
-.n12-card{border:3px solid var(--bg);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
-.n12-card h3{color:var(--bg);font-size:17px;margin:0}
-.n12-card p{margin:0;font-size:14px;line-height:1.55}
-.n12-card .demo{height:10px;background:rgba(199,240,216,.18);position:relative;overflow:hidden}
-.n12-card .demo i{position:absolute;left:0;top:0;bottom:0;background:#29aa4a;animation:n12cpu 3.2s steps(16) infinite,n12red 3.2s steps(1) infinite}
-.n12-card .demo.out i{background:#efc221;animation:n12out 1.9s steps(12) infinite}
-.n12-card .demo.out b{position:absolute;right:0;top:0;bottom:0;width:8%;background:#de3029;animation:n12clip 1.9s steps(1) infinite}
 @keyframes n12cpu{0%{width:30%}40%{width:55%}70%{width:88%}100%{width:30%}}@keyframes n12red{0%,58%{background:#29aa4a}59%,78%{background:#de3029}79%,100%{background:#29aa4a}}
 @keyframes n12out{0%{width:20%}30%{width:93%}100%{width:30%}}
 @keyframes n12clip{0%,27%{opacity:.25}28%,40%{opacity:1}41%,100%{opacity:.25}}
-.n12-card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;font-size:14px}
-.n12-card li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px}
-.n12-card li b{font-family:var(--px);font-size:12px;font-weight:400;color:#efc221;padding-top:2px}
-.n12-card.wide{grid-column:1/-1}
-.n12-card.roll{border-style:dashed;flex-direction:row;align-items:center;gap:16px}
-.n12-card.roll .k{font-family:var(--px);font-size:13px;border:2px solid var(--bg);padding:6px 10px;white-space:nowrap}
-@media (max-width:520px){.n12-card li{grid-template-columns:minmax(0,1fr);gap:0}.n12-card.roll{flex-direction:column;align-items:flex-start}.n12-key{min-width:72px}}
-@media (prefers-reduced-motion:reduce){.n12-stamp,.n12-tick span,.n12-card .demo i,.n12-card .demo b,.n12-row.muted{animation:none}.n12-card .demo i{width:55%}}
 
+.hero-pair{flex:1 1 420px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0}.hero-pair img{width:100%;height:auto;border-radius:6%;border:0}
+.hero .copy{max-width:none}
+.new-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;margin:0 0 36px;align-items:start}.new-grid figure{margin:0}.new-grid img{width:100%;height:auto;border-radius:6%}
+.new-grid .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{border:2px solid var(--ink);padding:18px}.card p{margin:0}
+@media (max-width:820px){.new-grid,.new-grid .cards{grid-template-columns:minmax(0,1fr)}}
 /* ---- Fala: the Beyond Presets look, same colours and letters as the app's screen ---- */
 :root{--bg:#fffcf0;--panel:#fcd757;--line:#d9d5c6;--ink:#2f2d28;--text:#2f2d28;--dim:#5e5b52;--dark:#2f2d28;--glow:#eefc57;--off:#5e5b52;--lime:#eefc57;--coral:#fc7a57;--pixel:'Hanken Grotesk',system-ui,sans-serif;--px:var(--pixel);--mono:'Hanken Grotesk',system-ui,sans-serif;--name:'Asimovian','Hanken Grotesk',system-ui,sans-serif}
 body{font-size:17px;font-weight:500}
@@ -220,18 +152,19 @@ a{text-underline-offset:3px}
 .console{background:#fff;overflow:hidden}.console .left{border-width:2px}
 .lcd{background:var(--glow);font-weight:700;border-width:2px}
 .warn{background:var(--panel);border-style:solid;border-color:var(--ink)}
-.steps li::before{border-radius:12px;border-width:2px;background:var(--ink);color:var(--glow);border-color:var(--ink);font-weight:700}
+.steps>li::before{border-radius:12px;border-width:2px;background:var(--ink);color:var(--glow);border-color:var(--ink);font-weight:700}
+.lcd .bars{display:none}.steps li{border-radius:18px;border-width:2px}.order li{border-radius:10px;border-width:2px}
 .checks .mark{border-radius:8px;font-weight:700}.checks .ok .mark{background:var(--ink);color:var(--glow)}
 kbd{border-radius:8px;border-width:2px;background:#fff;padding:2px 8px;font-size:14px}
 code{border-radius:6px;background:#f3eedb}
-figure img,.gal img,.shot img,.device img,.hero-boot img,.toc img{image-rendering:auto;border-radius:18px;border:0}
+figure img,.gal img,.shot img,.device img,.hero-boot img,.toc img{image-rendering:auto;border-radius:6%;border:0}
 .device{border-radius:28px;border:0}.keys span,.net span,.led{border-radius:4px;border-color:var(--ink)}
 .keys span.on,.net span.on{box-shadow:none}
 .panel{border-radius:22px;border:0;color:var(--bg)}
 .panel .bar button,.panel .tog{border-radius:10px;color:var(--bg);border-color:var(--bg);font-weight:700}
 .panel .bar button[aria-pressed="true"]{background:var(--glow);color:var(--ink);border-color:var(--glow)}
 .fn button,.blk button,.wht button{color:var(--bg);border-color:var(--ink);font-weight:700}
-.fn span,.note{color:var(--line)}
+.fn span,.device .note{color:var(--line)}.note{color:var(--dim)}.lcd{color:var(--ink)!important}.panel .lcd{padding:8px 16px}.toc a,.box{border-radius:12px;border-width:2px}
 .faq details{border-bottom:2px solid var(--line)}
 table{font-size:16px}th,td{border-bottom:1px solid var(--line)}th{border-bottom:2px solid var(--ink)}
 @media (max-width:480px){h1{font-size:46px}}
@@ -242,8 +175,7 @@ table{font-size:16px}th,td{border-bottom:1px solid var(--line)}th{border-bottom:
   <div class="wrap">
     <svg width="26" height="26" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="4" y="0" width="4" height="1"/><rect x="2" y="1" width="2" height="1"/><rect x="8" y="1" width="2" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="7" y="3" width="2" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="6" y="4" width="2" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="5" y="5" width="2" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="2" y="10" width="2" height="1"/><rect x="8" y="10" width="2" height="1"/><rect x="4" y="11" width="4" height="1"/></svg>
     <a class="name" href="#top">Lost Hours</a>
-    <nav aria-label="Sections"><a href="#new">New in 1.3</a><a href="#symbols">Symbols</a><a href="#modes">Modes</a><a href="#menu">Screens</a><a href="#manual">Manual</a><a href="#install">Install</a></nav>
-    <svg width="16" height="23" viewBox="0 0 7 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="3" height="1" fill="currentColor"/><rect x="0" y="1" width="7" height="9" fill="currentColor"/><rect x="1" y="2" width="5" height="7" fill="#c7f0d8"/><rect x="2" y="3" width="3" height="1" fill="currentColor"/><rect x="2" y="5" width="3" height="1" fill="currentColor"/><rect x="2" y="7" width="3" height="1" fill="currentColor"/></svg>
+    <nav aria-label="Sections"><a href="#new">New in 1.4</a><a href="#symbols">Symbols</a><a href="#modes">Modes</a><a href="#menu">Screens</a><a href="#manual">Manual</a><a href="#install">Install</a></nav>
   </div>
 </header>
 
@@ -251,88 +183,60 @@ table{font-size:16px}th,td{border-bottom:1px solid var(--line)}th{border-bottom:
 <section class="hero">
   <div class="wrap grid">
     <div class="copy">
-      <p class="kicker">TRIBAL HYPNOTIC TECHNO FIRMWARE · M-VAVE FM-1</p>
-      <h1>TRIBAL<br>MIKE</h1>
-      <p class="lead">Your FM-1, dressed as the phone everyone<a href="#footnote" class="star" aria-label="footnote">*</a> had. Eight layers of a tribal hypnotic techno track, patterns you reshape while they loop, live effects, two shades of green and a symbol for every layer. Tested and working on the M-VAVE FM-1 <span style="white-space:nowrap">(FCC ID: 2ARCP-FM1)</span>.</p>
+      <p class="kicker">TRIBAL HYPNOTIC TECHNO FIRMWARE · M-VAVE FM-1 · FORMERLY TRIBAL MIKE</p>
+      <h1>Lost<br>Hours</h1>
+      <p class="lead">Put a loop on and look up three hours later. Eight layers of a tribal hypnotic techno track, patterns you reshape while they loop, live effects and a screen with one thing in focus. Version 1.0.0 passed its tests on the M-VAVE FM-1 <span style="white-space:nowrap">(FCC ID: 2ARCP-FM1)</span>; 1.4 keeps its sound and draws every screen anew.</p>
       <div class="btns">
         <a class="btn primary" href="#install">Install</a>
         <a class="btn" href="#manual">Manual</a>
       </div>
-      <ul class="meta"><li>Version 1.3.2</li><li>Free and open source (GPL-3.0)</li><li>Built on FM1 Open V14</li><li>Installs from Chrome or Edge</li></ul>
+      <ul class="meta"><li>Version 1.4.0</li><li>Free and open source (GPL-3.0)</li><li>Built on FM1 Open V14</li><li>Installs from Chrome or Edge</li></ul>
     </div>
-    <figure class="hero-boot">
-      <img src="assets/boot-hero.png?v=67e760d5" width="240" height="240" alt="Lost Hours boot screen: a mesh of tribal triangles with the name, version 1.3.2 and Orion-Musica in the middle">
-      <figcaption>BOOT · Lost Hours 1.3.2</figcaption>
-    </figure>
-    <div class="hero-art">
-      <img src="assets/lcd-hero.png?v=71767358" width="720" height="346" alt="Green LCD screen: pixel picture of a hand turning a knob on the M-VAVE FM-1">
-    </div>
+    <figure class="hero-pair"><img src="assets/boot.png" width="480" height="480" alt="Start screen: the octopus with jack plugs for hands, Lost Hours, Beyond Presets, 1.4.0"><img src="assets/live.png" width="480" height="480" alt="ARRANGE page: Tribal perc in focus as a tall coral row between seven thin yellow layers, the four knobs Rumble, Crush, Filter and BPM below"></figure>
     </div>
   </div>
 </section>
 
-<section id="new" class="new12" aria-labelledby="n12-h">
+<section id="new">
   <div class="wrap">
-    <div class="n12-head">
-      <span class="n12-stamp" aria-hidden="true">NEW 1.3.2</span>
-      <h2 id="n12-h">See the load. Hear the level. Mute on the fly.</h2>
-    </div>
-    <div class="n12-tick" aria-hidden="true"><span><em>■ CPU LOAD BAR</em> &nbsp; <b>■ OUTPUT METER</b> &nbsp; ■ OCT− MUTE &nbsp; ■ OCT+ ONLY THIS ONE &nbsp; ■ HOLD BOTH: SILENCE &nbsp; ■ PIANO ROLL: OCTAVES AS BEFORE &nbsp;</span><span><em>■ CPU LOAD BAR</em> &nbsp; <b>■ OUTPUT METER</b> &nbsp; ■ OCT− MUTE &nbsp; ■ OCT+ ONLY THIS ONE &nbsp; ■ HOLD BOTH: SILENCE &nbsp; ■ PIANO ROLL: OCTAVES AS BEFORE &nbsp;</span></div>
-    <div class="n12-grid">
-      <div class="n12-dev">
-        <div class="n12-lcd" id="n12-lcd" role="img" aria-label="Animated ARRANGE screen: a green CPU load bar and a yellow output meter under the header, eight layers being muted and unmuted with OCT− and OCT+.">
-          <div class="n12-top"><span>ARRANGE</span><span class="pill">LIVE</span><span class="bpm">128 BPM</span><span class="lvl" id="n12-lvl"></span></div>
-          <div class="n12-meter" id="n12-cpu"><i></i></div>
-          <div class="n12-meter out" id="n12-out"><i></i><b></b></div>
-          <div class="n12-rows" id="n12-rows"></div>
-          <div class="n12-roll"><p class="oct" id="n12-oct">OCT 3</p><div class="g" id="n12-g"></div></div>
-          <div class="n12-msg" id="n12-msg">ALL LAYERS PLAYING</div>
-        </div>
-        <div class="n12-keys">
-          <button type="button" class="n12-key" data-k="1" aria-label="OCT minus">OCT−</button>
-          <button type="button" class="n12-key" data-k="2" aria-label="OCT plus">OCT+</button>
-          <button type="button" class="n12-key home" data-k="h" aria-label="HOME: piano roll on or off">HOME</button>
-        </div>
-        <p class="n12-hint">Try it: tap or hold OCT− and OCT+, or press both. HOME opens the PIANO ROLL.</p>
-      </div>
-      <div class="n12-cards">
-        <div class="n12-card"><h3>CPU load · green</h3><div class="demo"><i></i></div><p>A green bar on the line under the header grows with the engine's load. From 80 % it turns red, so you see when a set is getting heavy.</p></div>
-        <div class="n12-card"><h3>Output level · yellow</h3><div class="demo out"><i></i><b></b></div><p>Right under it, a yellow bar shows what leaves the FM-1, after the MASTER knob. Its red end lights when the output gets too hot.</p></div>
-        <div class="n12-card wide"><h3>Mute with OCT− and OCT+</h3>
-          <ul>
-            <li><b>OCT− TAP</b><span>Mutes the selected layer. Tap again to bring it back.</span></li>
-            <li><b>OCT− HOLD</b><span>Mutes it only while you hold.</span></li>
-            <li><b>OCT+ TAP</b><span>Mutes every layer except the selected one. Tap again for all back.</span></li>
-            <li><b>OCT+ HOLD</b><span>Only the selected layer plays while you hold.</span></li>
-            <li><b>BOTH HOLD</b><span>Everything quiet while you hold. Let go: back where you were.</span></li>
-          </ul>
-          <p>A muted layer turns pale and shows a crossed-out speaker.</p>
-        </div>
-        <div class="n12-card wide"><h3>New knobs · ACCENT and TONE ONE</h3>
-          <ul>
-            <li><b>RHYTHM K1</b><span>ACCENT: louder quarter notes, softer steps in between, for the selected layer.</span></li>
-            <li><b>SPACE K1</b><span>TONE ONE: darker or brighter for the selected layer only. The global filter is now called LO/HI ALL.</span></li>
-          </ul>
-        </div>
-        <div class="n12-card wide roll"><span class="k">PIANO ROLL [HOME]</span><p>Inside the PIANO ROLL, OCT− and OCT+ work as before: they move the view one octave down or up. They mute nothing there.</p></div>
+    <h2>New name, new screens</h2>
+    <p class="sub">Tribal Mike is now Lost Hours. Every page is drawn anew in the Beyond Presets style, for the FM-1's small 240 × 240 screen: nothing smaller than you can read at arm's length, and the layer you work on is always the biggest thing.</p>
+    <div class="new-grid">
+      <figure><img src="assets/solo.png" width="480" height="480" loading="lazy" alt="Acid machine playing alone: its row is tall and coral, the seven muted layers are grey"></figure>
+      <div class="cards">
+        <div class="card"><h3>One layer in focus</h3><p>The name bar says which layer you hold. Its row is tall and coral, the other seven are thin and yellow, muted ones grey.</p></div>
+        <div class="card"><h3>Lime is now</h3><p>The playing bar and step run through the rows in lime. A lamp at the start of each row lights with every hit.</p></div>
+        <div class="card"><h3>Load and level</h3><p>Two thin lines above the knobs: the engine's load in lime, coral from 80 %, and the output level after MASTER in yellow, with a coral end when it gets too hot.</p></div>
+        <div class="card"><h3>Every page, not just one</h3><p>Mixer, envelope, LFO, FM operators, 303, 808, steps, effects, lists and questions all follow the same rules.</p></div>
       </div>
     </div>
+    <h3>Mute with OCT− and OCT+</h3>
+    <div class="tablewrap"><table>
+      <tbody>
+        <tr><td>OCT− tap</td><td>Mutes the selected layer. Tap again to bring it back.</td></tr>
+        <tr><td>OCT− hold</td><td>Mutes it only while you hold.</td></tr>
+        <tr><td>OCT+ tap</td><td>Mutes every layer except the selected one. Tap again for all back.</td></tr>
+        <tr><td>OCT+ hold</td><td>Only the selected layer plays while you hold.</td></tr>
+        <tr><td>Both, held</td><td>Everything quiet while you hold. Let go: back where you were.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Inside the PIANO ROLL, OCT− and OCT+ move the view one octave down or up.</p>
   </div>
 </section>
 
 <section id="symbols">
   <div class="wrap">
     <h2>Eight layers, eight symbols</h2>
-    <p class="sub">The eight tracks are the eight layers of a tribal hypnotic techno track: drone, kick, tribal percussion, glitch noise, acid, a deep drone, shakers and wood. Every layer has its own techno symbol at the start of its ARRANGE row. It flips to inverse on every hit, so you see the groove move.</p>
-    <ul class="syms"><li class="sym"><svg width="56" height="56" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="2" y="0" width="2" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="8" y="11" width="2" height="1"/></svg><b>1 DARK MATTER</b><span>Sine wave · the held drone</span></li><li class="sym"><svg width="56" height="56" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="5" y="2" width="2" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="4" y="5" width="4" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="5" y="7" width="2" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="4" y="9" width="4" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="2" y="11" width="8" height="1"/></svg><b>2 SUB ENGINE</b><span>Speaker · the kick that moves the cone</span></li><li class="sym"><svg width="56" height="56" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="1" y="4" width="10" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="0" y="6" width="12" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="11" y="8" width="1" height="1"/><rect x="0" y="9" width="1" height="1"/><rect x="11" y="9" width="1" height="1"/><rect x="0" y="10" width="1" height="1"/><rect x="11" y="10" width="1" height="1"/><rect x="1" y="11" width="10" height="1"/></svg><b>3 TRIBAL PERC</b><span>Drum and sticks · the drums</span></li><li class="sym"><svg width="56" height="56" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="6" y="0" width="4" height="1"/><rect x="5" y="1" width="4" height="1"/><rect x="4" y="2" width="4" height="1"/><rect x="3" y="3" width="4" height="1"/><rect x="2" y="4" width="7" height="1"/><rect x="5" y="5" width="3" height="1"/><rect x="4" y="6" width="3" height="1"/><rect x="3" y="7" width="3" height="1"/><rect x="2" y="8" width="2" height="1"/><rect x="1" y="9" width="2" height="1"/><rect x="0" y="10" width="2" height="1"/><rect x="0" y="11" width="1" height="1"/></svg><b>4 GLITCH NOISE</b><span>Lightning bolt · the glitch</span></li><li class="sym"><svg width="56" height="56" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="3" y="0" width="6" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="3" y="3" width="2" height="1"/><rect x="7" y="3" width="2" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="3" y="4" width="2" height="1"/><rect x="7" y="4" width="2" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="11" y="8" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="4" y="9" width="4" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="3" y="11" width="6" height="1"/></svg><b>5 ACID MACHINE</b><span>Acid smiley · the acid house face</span></li><li class="sym"><svg width="56" height="56" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="2" y="0" width="7" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="3" y="2" width="5" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="4" y="4" width="3" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="6" y="6" width="2" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="11" y="8" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="4" y="9" width="4" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="3" y="11" width="6" height="1"/></svg><b>6 DEEP DRONE</b><span>Spiral · the drone that pulls you in</span></li><li class="sym"><svg width="56" height="56" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="4" y="0" width="4" height="1"/><rect x="3" y="1" width="6" height="1"/><rect x="2" y="2" width="3" height="1"/><rect x="7" y="2" width="3" height="1"/><rect x="2" y="3" width="2" height="1"/><rect x="5" y="3" width="2" height="1"/><rect x="8" y="3" width="2" height="1"/><rect x="2" y="4" width="3" height="1"/><rect x="7" y="4" width="3" height="1"/><rect x="3" y="5" width="6" height="1"/><rect x="4" y="6" width="4" height="1"/><rect x="5" y="7" width="2" height="1"/><rect x="5" y="8" width="2" height="1"/><rect x="5" y="9" width="2" height="1"/><rect x="5" y="10" width="2" height="1"/><rect x="4" y="11" width="4" height="1"/></svg><b>7 SHAKER DUST</b><span>Maraca · the shaker</span></li><li class="sym"><svg width="56" height="56" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="0" y="1" width="2" height="1"/><rect x="0" y="2" width="2" height="1"/><rect x="4" y="2" width="2" height="1"/><rect x="0" y="3" width="2" height="1"/><rect x="4" y="3" width="2" height="1"/><rect x="8" y="3" width="2" height="1"/><rect x="0" y="4" width="2" height="1"/><rect x="4" y="4" width="2" height="1"/><rect x="8" y="4" width="2" height="1"/><rect x="0" y="5" width="2" height="1"/><rect x="4" y="5" width="2" height="1"/><rect x="8" y="5" width="2" height="1"/><rect x="0" y="6" width="2" height="1"/><rect x="4" y="6" width="2" height="1"/><rect x="8" y="6" width="2" height="1"/><rect x="0" y="7" width="2" height="1"/><rect x="4" y="7" width="2" height="1"/><rect x="8" y="7" width="2" height="1"/><rect x="0" y="8" width="12" height="1"/><rect x="0" y="9" width="1" height="1"/><rect x="11" y="9" width="1" height="1"/><rect x="0" y="10" width="1" height="1"/><rect x="11" y="10" width="1" height="1"/></svg><b>8 WOOD SPIRIT</b><span>Wooden bars · log drum and kalimba</span></li></ul>
+    <p class="sub">The eight tracks are the eight layers of a tribal hypnotic techno track: drone, kick, tribal percussion, glitch noise, acid, a deep drone, shakers and wood. Every layer has its own symbol, shown large next to its name while you work on it.</p>
+    <ul class="syms"><li class="sym"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3.1 22.5L2.5 27.7L8.4 28.0L9.3 27.5L10.3 23.7L12.6 20.7L14.9 19.6L18.1 20.2L20.6 22.7L22.3 27.8L26.7 28.6L28.0 34.3L30.6 38.9L34.4 42.1L38.4 43.5L43.5 43.2L48.1 40.8L51.8 36.2L53.6 30.5L53.2 28.1L47.3 28.1L45.7 32.3L43.9 34.9L41.1 36.4L38.6 36.1L35.4 33.3L33.7 28.2L29.2 27.4L27.7 21.0L24.9 16.5L21.6 13.9L17.6 12.5L13.1 12.6L8.5 14.7L5.3 18.0Z"/></svg><b>1 DARK MATTER</b><span>Sine wave · the held drone</span></li><li class="sym"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M27.3 31.4L24.4 33.2L23.6 36.5L25.4 39.4L28.7 40.3L31.6 38.5L32.4 35.1L30.6 32.3ZM13.4 3.1L11.2 5.3L10.1 8.6L10.1 47.4L11.0 50.4L13.1 52.6L16.5 53.8L39.5 53.8L42.6 52.9L44.8 50.7L45.9 47.4L45.9 8.6L45.0 5.6L42.9 3.4L39.5 2.2L16.5 2.2ZM27.2 23.5L32.1 24.1L36.4 26.8L39.2 30.5L40.4 35.1L39.7 40.0L37.1 44.2L33.3 47.0L28.8 48.2L23.9 47.5L19.6 44.9L16.8 41.2L15.6 36.6L16.3 31.7L18.9 27.4L22.7 24.6ZM27.8 7.8L31.4 9.0L32.9 10.6L33.7 13.2L32.5 16.9L30.8 18.4L28.2 19.1L24.6 17.9L23.1 16.2L22.3 13.7L23.5 10.0L25.2 8.5Z"/></svg><b>2 SUB ENGINE</b><span>Speaker · the kick that moves the cone</span></li><li class="sym"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5.2 1.8L4.5 3.1L5.0 4.8L18.8 17.9L18.3 18.6L8.3 21.7L5.4 24.0L4.6 25.5L9.0 49.8L9.9 50.4L46.7 50.2L51.4 25.5L50.6 24.0L47.7 21.7L37.9 18.7L37.3 17.9L50.6 5.2L51.5 3.6L50.8 1.8L49.6 1.2L47.9 1.7L30.0 17.9L25.4 17.7L8.4 1.9L7.0 1.2Z"/></svg><b>3 TRIBAL PERC</b><span>Drum and sticks · the drums</span></li><li class="sym"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M32.9 2.5L10.9 30.5L11.6 31.4L24.6 31.4L25.5 32.0L22.0 53.4L45.1 23.2L44.4 22.4L31.4 22.4L30.5 21.8L33.2 3.9Z"/></svg><b>4 GLITCH NOISE</b><span>Lightning bolt · the glitch</span></li><li class="sym"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M26.7 2.2L21.6 3.0L17.3 4.5L12.9 7.1L8.8 10.8L6.1 14.4L3.9 19.0L2.5 24.1L2.2 29.2L3.0 34.4L4.5 38.7L7.1 43.1L10.8 47.2L14.4 49.9L19.0 52.1L24.1 53.5L29.2 53.8L34.4 53.0L38.7 51.5L43.1 48.9L47.2 45.2L49.9 41.6L52.1 37.0L53.5 31.9L53.8 26.8L53.0 21.6L51.5 17.3L48.9 12.9L45.2 8.8L41.6 6.1L37.0 3.9L31.9 2.5ZM15.1 36.1L18.6 34.3L22.5 38.5L27.4 40.3L30.3 40.0L32.9 38.9L37.5 34.3L40.3 35.3L40.9 36.3L38.8 39.8L35.6 42.6L31.6 44.4L27.2 44.9L23.5 44.1L19.9 42.2L16.9 39.4ZM36.4 14.6L39.0 15.9L40.4 20.1L39.4 24.9L37.0 26.9L34.4 25.5L33.0 21.3L33.9 16.5ZM19.0 14.6L21.6 15.9L23.0 20.1L22.1 24.9L19.6 26.9L17.0 25.5L15.6 21.3L16.6 16.5Z"/></svg><b>5 ACID MACHINE</b><span>Acid smiley · the acid house face</span></li><li class="sym"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M27.4 24.1L24.9 25.6L24.1 28.6L25.6 31.1L28.6 31.9L31.1 30.4L31.9 27.4L30.4 24.9ZM26.8 3.4L18.0 5.5L14.0 7.7L10.1 11.1L6.9 15.2L4.8 19.8L3.6 24.1L3.4 29.2L5.5 38.0L7.7 42.0L11.1 45.9L15.2 49.1L19.7 51.2L24.1 52.4L29.2 52.6L36.8 51.0L39.5 49.8L39.8 48.6L37.2 44.5L30.5 46.4L24.0 46.1L18.1 43.7L13.6 39.7L10.3 33.6L9.5 26.9L10.9 20.7L13.9 15.9L17.4 12.8L21.4 10.6L25.5 9.6L30.5 9.6L35.3 10.9L39.7 13.6L42.4 16.3L45.1 20.7L46.3 26.7L40.9 32.8L40.3 32.8L40.7 25.6L40.2 24.2L39.3 23.9L34.8 25.8L34.6 29.7L32.7 32.9L30.5 34.3L27.7 34.8L25.5 34.3L23.1 32.7L21.7 30.5L21.2 27.7L23.1 23.3L27.8 20.7L27.8 15.6L26.5 15.2L23.4 16.0L19.4 18.4L16.9 21.5L15.6 24.4L15.4 30.7L16.5 33.8L18.4 36.6L21.5 39.1L24.4 40.4L27.2 40.9L31.6 40.4L34.5 39.1L37.6 36.7L40.0 39.6L42.9 39.6L51.7 29.8L52.6 25.8L51.5 20.6L49.6 16.0L44.2 9.5L40.5 6.7L36.2 4.8L31.9 3.6Z"/></svg><b>6 DEEP DRONE</b><span>Spiral · the drone that pulls you in</span></li><li class="sym"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M27.2 1.1L21.4 2.7L17.0 6.3L14.2 11.5L13.4 17.1L14.3 21.3L16.3 25.3L19.2 28.3L23.9 31.2L24.1 52.1L25.8 54.4L28.6 54.9L30.7 54.0L31.9 52.1L32.1 31.2L37.2 28.0L40.3 24.4L42.0 20.4L42.6 15.4L41.2 9.7L37.7 5.0L32.8 2.0ZM24.8 7.8L26.8 8.3L28.0 10.2L27.5 12.3L25.6 13.4L23.6 12.9L22.4 11.1L22.9 9.0Z"/></svg><b>7 SHAKER DUST</b><span>Maraca · the shaker</span></li><li class="sym"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1.1 48.7L1.7 51.5L3.9 52.6L49.8 52.6L51.5 52.1L52.6 49.8L52.1 47.1L49.8 45.9L3.9 45.9L2.3 46.5ZM43.1 21.3L41.5 21.8L40.4 23.6L40.3 40.9L41.7 43.2L45.4 43.7L47.0 43.1L48.1 41.4L48.2 24.1L46.8 21.7ZM30.8 15.7L29.2 16.2L28.0 18.5L28.0 40.9L29.4 43.2L33.0 43.7L34.7 43.1L35.8 40.9L35.8 18.5L34.4 16.1ZM18.5 10.1L16.9 10.6L15.7 12.9L15.7 40.9L17.1 43.2L20.7 43.7L22.3 43.1L23.5 40.9L23.5 12.9L22.1 10.5ZM6.2 4.5L4.5 5.0L3.4 7.3L3.4 40.9L4.8 43.2L8.4 43.7L10.0 43.1L11.2 40.9L11.2 7.3L9.8 4.9Z"/></svg><b>8 WOOD SPIRIT</b><span>Wooden bars · log drum and kalimba</span></li></ul>
   </div>
 </section>
 
 <section id="modes">
   <div class="wrap">
     <h2>Four modes on one slider</h2>
-    <p class="sub">Hold HOME on ARRANGE and turn K1: a slider picks what K1 to K4 do. LIVE puts the master effects and the tempo under your fingers. RHYTHM opens with ACCENT, GROOVE with the LO/HI ALL filter, SPACE with TONE ONE for the selected layer. Hold EDIT in RHYTHM, GROOVE or SPACE to put any parameter on any knob; release to save. SELECT picks the layer, PRESETS its preset, ALGORITHM the length.</p>
-    <ul class="modes"><li class="mode"><b>LIVE</b><span>K1 RUMBLE<br>K2 CRUSH<br>K3 LO/HI ALL<br>K4 BPM</span></li><li class="mode"><b>RHYTHM</b><span>K1 ACCENT<br>K2 HITS<br>K3 ROTATE<br>K4 CHANCE</span></li><li class="mode"><b>GROOVE</b><span>K1 LO/HI ALL<br>K2 GATE<br>K3 SWING<br>K4 CHANCE</span></li><li class="mode"><b>SPACE</b><span>K1 TONE ONE<br>K2 CUTOFF<br>K3 PUNCH<br>K4 THROW</span></li></ul>
+    <p class="sub">Hold HOME on ARRANGE and turn K1: a slider picks what K1 to K4 do. LIVE puts the master effects and the tempo under your fingers. RHYTHM opens with ACCENT, GROOVE with FILTER, SPACE with TONE for the selected layer. Hold EDIT in RHYTHM, GROOVE or SPACE to put any parameter on any knob; release to save. SELECT picks the layer, PRESETS its preset, ALGORITHM the length.</p>
+    <ul class="modes"><li class="mode"><b>LIVE</b><span>K1 RUMBLE<br>K2 CRUSH<br>K3 FILTER<br>K4 BPM</span></li><li class="mode"><b>RHYTHM</b><span>K1 ACCENT<br>K2 HITS<br>K3 ROTATE<br>K4 PROB</span></li><li class="mode"><b>GROOVE</b><span>K1 FILTER<br>K2 GATE<br>K3 SWING<br>K4 PROB</span></li><li class="mode"><b>SPACE</b><span>K1 TONE<br>K2 CUTOFF<br>K3 PUNCH<br>K4 THROW</span></li></ul>
   </div>
 </section>
 
@@ -340,7 +244,7 @@ table{font-size:16px}th,td{border-bottom:1px solid var(--line)}th{border-bottom:
   <div class="wrap">
     <h2>Menu</h2>
     <p class="sub">Screens from the real firmware, rendered by its own drawing code.</p>
-    <div class="gal"><figure><img src="assets/live.png?v=7ceb4163" width="240" height="240" alt="2-1 LIVE screen" loading="lazy"><figcaption><b>2-1 LIVE</b><span>RUMBLE, CRUSH, LO/HI ALL and BPM on K1 to K4.</span></figcaption></figure><figure><img src="assets/rhythm.png?v=e219bd44" width="240" height="240" alt="2-2 RHYTHM screen" loading="lazy"><figcaption><b>2-2 RHYTHM</b><span>ACCENT, Euclidean HITS, ROTATE and CHANCE.</span></figcaption></figure><figure><img src="assets/groove.png?v=80df22e4" width="240" height="240" alt="2-3 GROOVE screen" loading="lazy"><figcaption><b>2-3 GROOVE</b><span>GATE, SWING and CHANCE: the feel of the loop.</span></figcaption></figure><figure><img src="assets/space.png?v=7312e51e" width="240" height="240" alt="2-4 SPACE screen" loading="lazy"><figcaption><b>2-4 SPACE</b><span>TONE ONE per layer, CUTOFF, PUNCH and a dub THROW.</span></figcaption></figure><figure><img src="assets/map-edit.png?v=3c682c98" width="240" height="240" alt="2-5 EDIT screen" loading="lazy"><figcaption><b>2-5 EDIT</b><span>Hold EDIT, turn a knob, release to keep your own map.</span></figcaption></figure><figure><img src="assets/solo.png?v=d3889080" width="240" height="240" alt="2-6 SOLO screen" loading="lazy"><figcaption><b>2-6 SOLO</b><span>OCT+ tap: only the selected layer plays.</span></figcaption></figure><figure><img src="assets/boot.png?v=da1b2996" width="240" height="240" alt="1-1 BOOT screen" loading="lazy"><figcaption><b>1-1 BOOT</b><span>Lost Hours on a mesh of tribal triangles, for about 3 seconds.</span></figcaption></figure><figure><img src="assets/menu.png?v=7cce2e0c" width="240" height="240" alt="1-2 PROJECT screen" loading="lazy"><figcaption><b>1-2 PROJECT</b><span>SAVE opens the menu: save, load project, load preset, new.</span></figcaption></figure></div>
+    <div class="gal"><figure><img src="assets/live.png" width="240" height="240" alt="2-1 LIVE screen" loading="lazy"><figcaption><b>2-1 LIVE</b><span>RUMBLE, CRUSH, FILTER and BPM on K1 to K4.</span></figcaption></figure><figure><img src="assets/rhythm.png" width="240" height="240" alt="2-2 RHYTHM screen" loading="lazy"><figcaption><b>2-2 RHYTHM</b><span>ACCENT, Euclidean HITS, ROTATE and PROB.</span></figcaption></figure><figure><img src="assets/groove.png" width="240" height="240" alt="2-3 GROOVE screen" loading="lazy"><figcaption><b>2-3 GROOVE</b><span>GATE, SWING and PROB: the feel of the loop.</span></figcaption></figure><figure><img src="assets/space.png" width="240" height="240" alt="2-4 SPACE screen" loading="lazy"><figcaption><b>2-4 SPACE</b><span>TONE per layer, CUTOFF, PUNCH and a dub THROW.</span></figcaption></figure><figure><img src="assets/map-edit.png" width="240" height="240" alt="2-5 EDIT screen" loading="lazy"><figcaption><b>2-5 EDIT</b><span>Hold EDIT, turn a knob, release to keep your own map.</span></figcaption></figure><figure><img src="assets/solo.png" width="240" height="240" alt="2-6 SOLO screen" loading="lazy"><figcaption><b>2-6 SOLO</b><span>OCT+ tap: only the selected layer plays.</span></figcaption></figure><figure><img src="assets/boot.png" width="240" height="240" alt="1-1 BOOT screen" loading="lazy"><figcaption><b>1-1 BOOT</b><span>The octopus, for about 3 seconds. Any key skips it.</span></figcaption></figure><figure><img src="assets/menu.png" width="240" height="240" alt="1-2 PROJECT screen" loading="lazy"><figcaption><b>1-2 PROJECT</b><span>SAVE opens the menu: save, load project, load preset, new.</span></figcaption></figure></div>
   </div>
 </section>
 
@@ -357,18 +261,15 @@ table{font-size:16px}th,td{border-bottom:1px solid var(--line)}th{border-bottom:
     <div class="chapter" id="m-screen">
       <h3 class="ch">1 · The ARRANGE screen</h3>
       <div class="split">
-        <figure class="shot"><img src="assets/m-arrange.png?v=7ceb4163" width="320" height="320" alt="ARRANGE screen in LIVE mode with eight layers" loading="lazy"><figcaption>ARRANGE in LIVE mode, all eight layers playing.</figcaption></figure>
+        <figure class="shot"><img src="assets/m-arrange.png" width="320" height="320" alt="ARRANGE screen in LIVE mode with eight layers" loading="lazy"><figcaption>ARRANGE in LIVE mode, all eight layers playing.</figcaption></figure>
         <ol class="callouts">
-          <li><b>Header.</b> Mode name (inverted box), tempo in BPM, and a square that lights up whenever any track is loud.</li>
-          <li><b>Layer symbol.</b> One per layer. It flips to inverse on every hit, so you can see which layers are firing.</li>
-          <li><b>CPU load bar.</b> The line under the header fills from the left with the engine's load: green, red from 80 %.</li>
+          <li><b>Name bar.</b> The selected layer with its symbol; grey with a cross when it is muted. Messages such as <code>NOT ON DX7</code> take over the bar for a moment.</li>
+          <li><b>Meters.</b> Two thin lines above the knobs. Lime: the engine's load, coral from 80 %. Yellow: the output level after MASTER, coral at the end when it is too hot.</li>
           <li><b>PIANO ROLL.</b> A short HOME tap swaps the overview for the selected layer's piano roll: 16 steps of the playing section by 11 rows (kit parts on 808 layers, semitones on DX7 layers). ALGORITHM moves the row marker, the 16 white keys switch steps on that row, SELECT changes the layer, HOME goes back.</li>
-          <li><b>Layer tag.</b> <code>DRK</code>, <code>SUB</code>, <code>MTL</code>, <code>GHO</code>, <code>ACD</code>, <code>LOP</code>, <code>IND</code>, <code>ERR</code>. The selected layer has a bar on the left edge.</li>
-          <li><b>Bars.</b> 16 cells = 16 bars of 4 steps, grouped in 4 sections. Filled: the bar has notes. Light: empty bar. A small square in the middle: the bar playing now. Thin frame: beyond the track's length.</li>
-          <li><b>Right column.</b> Track length in steps. In GROOVE mode it shows the track's CHANCE instead.</li>
-          <li><b>Zoom strip.</b> The 16 steps of the section the selected track is playing, one cell per step. The playing step carries a small square in its middle.</li>
+          <li><b>Rows.</b> Eight layers from top to bottom. The selected one is tall and coral, the others are thin and yellow, muted ones grey. The lamp at the left lights with every hit.</li>
+          <li><b>Bars.</b> 16 cells = 16 bars of 4 steps, grouped in 4 sections. Filled: the bar has notes. Dark: empty bar. Lime: the bar playing now. No cell: beyond the track's length.</li>
+          <li><b>Steps.</b> The 16 steps of the section the selected layer is playing, under the rows. The playing step is lime.</li>
           <li><b>Knob row.</b> K1 to K4: the four parameters of the mode, names and values.</li>
-          <li><b>Hint line.</b> Short reminders and warnings, for example <code>NOT ON DX7</code>.</li>
         </ol>
       </div>
     </div>
@@ -386,9 +287,9 @@ table{font-size:16px}th,td{border-bottom:1px solid var(--line)}th{border-bottom:
         </tbody>
       </table>
       <div class="split two">
-        <figure class="shot"><img src="assets/m-mode.png?v=1da7a529" width="240" height="240" alt="Mode slider showing RHYTHM: ACCENT HITS ROTATE CHANCE" loading="lazy"><figcaption>HOME held, K1 turned: the slider names the mode and its four knobs.</figcaption></figure>
-        <figure class="shot"><img src="assets/m-preset.png?v=b816089f" width="240" height="240" alt="Preset pop-up showing SUB ENGINE 03" loading="lazy"><figcaption>PRESETS turned: layer and preset number.</figcaption></figure>
-        <figure class="shot"><img src="assets/m-roll.png?v=1b8cf851" width="240" height="240" alt="PIANO ROLL of the ACID MACHINE layer: 16 steps by 11 rows, octave shown above the grid" loading="lazy"><figcaption>HOME tap: the PIANO ROLL of the selected layer.</figcaption></figure>
+        <figure class="shot"><img src="assets/m-mode.png" width="240" height="240" alt="Mode card: Turn K1, Space, with four marks and the four knobs of that mode below" loading="lazy"><figcaption>HOME held, K1 turned: a lime card names the mode, the four fields below show its knobs.</figcaption></figure>
+        <figure class="shot"><img src="assets/m-preset.png" width="240" height="240" alt="Yellow card over the Tribal perc rows: Preset 1 of 8" loading="lazy"><figcaption>PRESETS turned: the preset number of the layer.</figcaption></figure>
+        <figure class="shot"><img src="assets/m-roll.png" width="240" height="240" alt="PIANO ROLL of the Tribal perc layer: 16 steps by 11 rows" loading="lazy"><figcaption>HOME tap: the PIANO ROLL of the selected layer.</figcaption></figure>
       </div>
     </div>
 
@@ -432,8 +333,8 @@ table{font-size:16px}th,td{border-bottom:1px solid var(--line)}th{border-bottom:
       <p>Three layers are DX7 (an M-VAVE factory voice under the ADSR overlay, which the ENV page edits), three are 808 kits, one is the 303 and one the PSG noise engine. Every key plays: on an 808 layer the 27 keys play the whole kit, on a DX7 layer they play notes. Each track keeps its own MIDI channel (SEQ 8/8 TRACK ROLE).</p>
       <p class="note"><b>All eight tracks on.</b> Other FM-1 apps can leave tracks switched off (Burnt Toast turns tracks 5 to 8 OFF in SEQ 8/8 TRACK ROLE, and the setting stays in the FM-1's memory). Lost Hours turns every OFF track back on at start-up.</p>
       <div class="split two">
-        <figure class="shot"><img src="assets/menu.png?v=7cce2e0c" width="240" height="240" alt="SAVE menu: save project, load project, load preset, new project" loading="lazy"><figcaption>SAVE: the project menu.</figcaption></figure>
-        <figure class="shot"><img src="assets/load-preset.png?v=8b564187" width="240" height="240" alt="LOAD TEMPLATE list showing set 01 FIRE DRUM" loading="lazy"><figcaption>3 LOAD TEMPLATE: the factory sets.</figcaption></figure>
+        <figure class="shot"><img src="assets/menu.png" width="240" height="240" alt="SAVE menu: save project, load project, load preset, new project" loading="lazy"><figcaption>SAVE: the project menu.</figcaption></figure>
+        <figure class="shot"><img src="assets/load-preset.png" width="240" height="240" alt="LOAD TEMPLATE list showing set 01 FIRE DRUM" loading="lazy"><figcaption>3 LOAD TEMPLATE: the factory sets.</figcaption></figure>
       </div>
       <h4>The sixteen factory sets</h4>
       <p>Tribal and hypnotic: deep kicks, tribal percussion, glitch noise, acid and shakers over dark drones. Every set uses its own preset on every layer, and the DARK MATTER and DEEP DRONE harmony and the WOOD SPIRIT line are pulled against the A minor floor, a Phrygian half step up, a fourth or a flat seventh. Tempos run from 126 to 136 BPM, most with some swing.</p>
@@ -456,7 +357,7 @@ table{font-size:16px}th,td{border-bottom:1px solid var(--line)}th{border-bottom:
         <li>Load a factory set (SAVE → 3 LOAD TEMPLATE, choose, PLAY). Open the mixer (GLO tap) and mute everything but DARK MATTER.</li>
         <li>Bring the layers in from top to bottom, one every 8 or 16 bars, for example DEEP DRONE, SUB ENGINE, SHAKER DUST, TRIBAL PERC, DARK MATTER, ACID MACHINE, WOOD SPIRIT, GLITCH NOISE.</li>
         <li>Change presets on layers that are muted, then unmute them: the change lands silently.</li>
-        <li>For a breakdown, mute down to SUB ENGINE alone (or pull LO/HI ALL left), then bring the layers back one by one.</li>
+        <li>For a breakdown, mute down to SUB ENGINE alone (or pull FILTER left), then bring the layers back one by one.</li>
       </ol>
       <p class="note">A preset replaces that track's sound and pattern; HOME + SAVE undoes it. If the FM-1 has no memory left for the new sound, <code>NO MEMORY FOR SOUND</code> appears and the track keeps its old one.</p>
       <h4>Lights</h4>
@@ -469,82 +370,82 @@ table{font-size:16px}th,td{border-bottom:1px solid var(--line)}th{border-bottom:
       <ul class="tight">
         <li><b>K1 RUMBLE</b> adds the classic techno rumble: the low end of the whole mix (mostly the kick) smeared into a rolling tail that ducks under each kick. OFF … 100 %.</li>
         <li><b>K2 CRUSH</b> bit and sample-rate crusher on the whole mix. OFF … 100 %.</li>
-        <li><b>K3 LO/HI ALL</b> one knob filter on the whole mix. Left of 0 (−1 … −100) a low cut that takes the bass away, up to 1.6 kHz; right of 0 (+1 … +100) a high cut that closes down to 200 Hz. 0 is OFF. K1 of GROOVE is the same filter.</li>
+        <li><b>K3 FILTER</b> one knob filter on the whole mix. Left of 0 (−1 … −100) a low cut that takes the bass away, up to 1.6 kHz; right of 0 (+1 … +100) a high cut that closes down to 200 Hz. 0 is OFF. K1 of GROOVE is the same filter.</li>
         <li><b>K4 BPM</b> the tempo. <code>EXT</code> when the FM-1 follows MIDI clock.</li>
       </ul>
       <p class="note">The live effects act on the whole mix, are not saved and start OFF after power-on.</p>
       <div class="split">
-        <figure class="shot"><img src="assets/m-rhythm.png?v=9d2e5a69" width="320" height="320" alt="RHYTHM mode: ACCENT 4, HITS, ROTATE, CHANCE" loading="lazy"><figcaption>RHYTHM: ACCENT, HITS, ROTATE and CHANCE.</figcaption></figure>
+        <figure class="shot"><img src="assets/m-rhythm.png" width="320" height="320" alt="RHYTHM mode: Accent, Hits, Rotate, Prob" loading="lazy"><figcaption>RHYTHM: ACCENT, HITS, ROTATE and PROB.</figcaption></figure>
         <div>
           <h4>RHYTHM · pattern</h4>
           <ul class="tight">
             <li><b>K1 ACCENT</b> OFF … 8: the quarter notes of the selected layer get louder, the steps in between softer. Tribal push without changing the pattern; OFF brings it back.</li>
             <li><b>K2 HITS</b> spreads N hits evenly over the track (Euclidean). Turn left to the end for <b>ORIG</b>: your own written notes, untouched.</li>
             <li><b>K3 ROTATE</b> shifts the pattern around the loop. Same hits, new accent.</li>
-            <li><b>K4 CHANCE</b> probability that each step plays, the same as in GROOVE.</li>
+            <li><b>K4 PROB</b> probability that each step plays, the same as in GROOVE.</li>
           </ul>
           <p class="note">Melodic tracks keep their notes: HITS reuses the pitches you wrote. On drum tracks HITS acts on the drum part selected in the step editor.</p>
         </div>
       </div>
       <div class="split">
-        <figure class="shot"><img src="assets/m-chance.png?v=80df22e4" width="320" height="320" alt="GROOVE mode with CHANCE values in the right column" loading="lazy"><figcaption>GROOVE: CHANCE per track in the right column.</figcaption></figure>
+        <figure class="shot"><img src="assets/m-chance.png" width="320" height="320" alt="GROOVE mode: Filter, Gate, Swing 12 %, Prob 88 %" loading="lazy"><figcaption>GROOVE: the feel of the selected layer.</figcaption></figure>
         <div>
           <h4>GROOVE · feel</h4>
           <ul class="tight">
             <li><b>K2 GATE</b> note length for every step of the track, 1/16 to full. Melodic tracks only.</li>
             <li><b>K3 SWING</b> global swing of the sequencer: all tracks.</li>
-            <li><b>K4 CHANCE</b> probability that each step plays: 100 %, 88 % … 12 %. Great for hats and ghost notes.</li>
+            <li><b>K4 PROB</b> probability that each step plays: 100 %, 88 % … 12 %. Great for hats and ghost notes.</li>
           </ul>
           <h4>SPACE · sound and depth</h4>
           <ul class="tight">
-            <li><b>K1 TONE ONE</b> −8 … +8: darker or brighter for the selected layer only. 303: filter; 808: Tone of kick and snare, Tune of the rest; DX7: modulator levels (from the next note). Not on GLITCH NOISE.</li>
+            <li><b>K1 TONE</b> −8 … +8: darker or brighter for the selected layer only. 303: filter; 808: Tone of kick and snare, Tune of the rest; DX7: modulator levels (from the next note). Not on GLITCH NOISE.</li>
             <li><b>K2 CUTOFF</b> filter offset ±99 for the 303 (ACID MACHINE).</li>
             <li><b>K3 PUNCH</b> decay of the amp envelope. DX7 tracks only; switches the envelope on if the patch had it off.</li>
             <li><b>K4 THROW</b> dub throw: raises the delay send while you turn and drops back 1.5 s after you stop.</li>
           </ul>
         </div>
       </div>
-      <figure class="shot inline"><img src="assets/m-space.png?v=7312e51e" width="240" height="240" alt="SPACE mode on the ARRANGE page" loading="lazy"><figcaption>SPACE: CUTOFF for the 303, PUNCH for DX7 envelopes, THROW for dub throws.</figcaption></figure>
+      <figure class="shot inline"><img src="assets/m-space.png" width="240" height="240" alt="SPACE mode on the ARRANGE page" loading="lazy"><figcaption>SPACE: CUTOFF for the 303, PUNCH for DX7 envelopes, THROW for dub throws.</figcaption></figure>
     </div>
 
     <div class="chapter" id="m-user">
       <h3 class="ch">6 · Your own knob map</h3>
       <div class="split">
-        <figure class="shot"><img src="assets/m-map-edit.png?v=9f6569e3" width="320" height="320" alt="EDIT held: changed knobs marked with stars" loading="lazy"><figcaption>EDIT held: changed knobs carry a <code>*</code>.</figcaption></figure>
+        <figure class="shot"><img src="assets/m-map-edit.png" width="320" height="320" alt="EDIT held: a lime card says Turn K1 to K4; the changed knobs are lime" loading="lazy"><figcaption>EDIT held: changed knobs turn lime.</figcaption></figure>
         <ol class="tight">
           <li>Hold <b>HOME</b> and turn <b>K1</b> to <b>RHYTHM</b>, <b>GROOVE</b> or <b>SPACE</b>.</li>
-          <li><b>Hold EDIT</b> and turn <b>K1</b>, <b>K2</b>, <b>K3</b> or <b>K4</b>. Each click steps to the next of the sixteen parameters; the knob label at the bottom shows the pick with a <code>*</code>.</li>
+          <li><b>Hold EDIT</b> and turn <b>K1</b>, <b>K2</b>, <b>K3</b> or <b>K4</b>. Each click steps to the next of the sixteen parameters; the knob's field shows the pick and turns lime.</li>
           <li><b>Let go of EDIT</b> to keep the map (<b>SAVED</b>). Press <b>PLAY while holding EDIT</b> to throw the changes away.</li>
         </ol>
       </div>
       <ul class="tight">
         <li>Picking a parameter another knob already has swaps the two knobs.</li>
         <li>Changing the map never changes the sound or the patterns.</li>
-        <li>Parameter order: HITS, ROTATE, ACCENT, GATE, SWING, CHANCE, CUTOFF, TONE ONE, PUNCH, THROW, REVERB, VOLUME, RUMBLE, CRUSH, LO/HI ALL, BPM. REVERB and VOLUME are reached only this way.</li>
-        <li>LIVE stays fixed. A good live map for SPACE: <b>LO/HI ALL · HITS · CHANCE · THROW</b>.</li>
+        <li>Parameter order: HITS, ROTATE, ACCENT, GATE, SWING, PROB, CUTOFF, TONE, PUNCH, THROW, REVERB, LEVEL, RUMBLE, CRUSH, FILTER, BPM. REVERB and LEVEL are reached only this way.</li>
+        <li>LIVE stays fixed. A good live map for SPACE: <b>FILTER · HITS · PROB · THROW</b>.</li>
       </ul>
       <h4>Mute, solo and meters</h4>
       <ul class="tight">
         <li><b>OCT−</b> tap mutes the selected layer; tap again to bring it back. Hold it to mute only while held.</li>
         <li><b>OCT+</b> tap mutes every other layer; tap again to bring them back. Hold it to mute them only while held.</li>
         <li>Hold <b>OCT− and OCT+</b> together: everything is quiet while you hold.</li>
-        <li>A muted layer is drawn pale with a crossed-out speaker.</li>
+        <li>A muted layer is grey and its name bar shows a cross.</li>
         <li>In the PIANO ROLL, OCT− / OCT+ move the view an octave instead.</li>
-        <li>Under the header: the green bar is the CPU load, the yellow one the output level after MASTER. Its red end lights when the output is too hot.</li>
+        <li>Above the knobs: the lime line is the CPU load, the yellow one the output level after MASTER. Its coral end shows when the output is too hot.</li>
       </ul>
     </div>
 
     <div class="chapter" id="m-recipes">
       <h3 class="ch">7 · Recipes</h3>
       <div class="recipes">
-        <div class="recipe"><h4>Rumble drop</h4><ol><li>LIVE: K3 LO/HI ALL left to −60 for 8 bars.</li><li>K1 RUMBLE up to 60–80 %.</li><li>Snap K3 back to OFF on the one.</li></ol></div>
+        <div class="recipe"><h4>Rumble drop</h4><ol><li>LIVE: K3 FILTER left to −60 for 8 bars.</li><li>K1 RUMBLE up to 60–80 %.</li><li>Snap K3 back to OFF on the one.</li></ol></div>
         <div class="recipe"><h4>Find the kick</h4><ol><li>SELECT 2 SUB ENGINE.</li><li>Turn PRESETS while it plays.</li><li>Stop on the one that fits the room.</li></ol></div>
-        <div class="recipe"><h4>Ticks that breathe</h4><ol><li>SELECT 3 TRIBAL PERC, HITS → 8 or 16.</li><li>GROOVE: CHANCE 62–75 %.</li><li>Add a little SWING.</li></ol></div>
+        <div class="recipe"><h4>Ticks that breathe</h4><ol><li>SELECT 3 TRIBAL PERC, HITS → 8 or 16.</li><li>GROOVE: PROB 62–75 %.</li><li>Add a little SWING.</li></ol></div>
         <div class="recipe"><h4>Slow hypnotic drift</h4><ol><li>Write a melody in the step editor (SEQ).</li><li>Back on ARRANGE: ALGORITHM → 64 steps.</li><li>RHYTHM: ROTATE a step or two every 16 bars.</li></ol></div>
-        <div class="recipe"><h4>Breakdown</h4><ol><li>Select SUB ENGINE and hold OCT+: only the kick is left.</li><li>LIVE: K3 LO/HI ALL right to +70: the top closes.</li><li>Let go of OCT+ and turn K3 → OFF to drop back in.</li></ol></div>
+        <div class="recipe"><h4>Breakdown</h4><ol><li>Select SUB ENGINE and hold OCT+: only the kick is left.</li><li>LIVE: K3 FILTER right to +70: the top closes.</li><li>Let go of OCT+ and turn K3 → OFF to drop back in.</li></ol></div>
         <div class="recipe"><h4>Dub throw</h4><ol><li>SPACE on GLITCH NOISE.</li><li>Flick K4 THROW right on the last beat.</li><li>It returns by itself after 1.5 s.</li></ol></div>
         <div class="recipe"><h4>Phasing lengths</h4><ol><li>Track A at 64, track B at 48.</li><li>They line up again only every 192 steps.</li><li>Keep SUB ENGINE at 16 as the anchor.</li></ol></div>
-        <div class="recipe"><h4>Crushed tops</h4><ol><li>LIVE: K2 CRUSH to 40 %.</li><li>K3 LO/HI ALL to −40: only the crushed top end is left.</li><li>Ride it for 8 bars, then both back to OFF.</li></ol></div>
+        <div class="recipe"><h4>Crushed tops</h4><ol><li>LIVE: K2 CRUSH to 40 %.</li><li>K3 FILTER to −40: only the crushed top end is left.</li><li>Ride it for 8 bars, then both back to OFF.</li></ol></div>
       </div>
     </div>
 
@@ -558,16 +459,16 @@ table{font-size:16px}th,td{border-bottom:1px solid var(--line)}th{border-bottom:
           <tr><td>ACCENT</td><td>RHYTHM</td><td><code>OFF</code>, <code>4</code></td><td>OFF … 8</td><td>all tracks</td></tr>
           <tr><td>GATE</td><td>GROOVE</td><td><code>50%</code></td><td>6 … 100 %</td><td>melodic tracks</td></tr>
           <tr><td>SWING</td><td>GROOVE</td><td><code>50%</code></td><td>sequencer range</td><td>whole song</td></tr>
-          <tr><td>CHANCE</td><td>RHYTHM, GROOVE</td><td><code>75%</code></td><td>12 … 100 % in eighths</td><td>all tracks</td></tr>
-          <tr><td>TONE ONE</td><td>SPACE</td><td><code>0</code>, <code>+3</code>, <code>−8</code></td><td>−8 … +8</td><td>not PSG</td></tr>
+          <tr><td>PROB</td><td>RHYTHM, GROOVE</td><td><code>75%</code></td><td>12 … 100 % in eighths</td><td>all tracks</td></tr>
+          <tr><td>TONE</td><td>SPACE</td><td><code>0</code>, <code>+3</code>, <code>−8</code></td><td>−8 … +8</td><td>not PSG</td></tr>
           <tr><td>CUTOFF</td><td>SPACE</td><td><code>+12</code></td><td>±99</td><td>not DX7</td></tr>
           <tr><td>PUNCH</td><td>SPACE</td><td>decay or <code>PATCH</code></td><td>envelope range</td><td>DX7 only</td></tr>
           <tr><td>THROW</td><td>SPACE</td><td><code>OFF</code> or %</td><td>0 … 100 %</td><td>all tracks</td></tr>
           <tr><td>REVERB</td><td>by EDIT</td><td><code>40%</code></td><td>0 … 100 %</td><td>all tracks</td></tr>
-          <tr><td>VOLUME</td><td>by EDIT</td><td>level</td><td>engine range</td><td>all tracks</td></tr>
+          <tr><td>LEVEL</td><td>by EDIT</td><td>level</td><td>engine range</td><td>all tracks</td></tr>
           <tr><td>RUMBLE</td><td>LIVE</td><td><code>OFF</code> or %</td><td>0 … 100 %</td><td>whole mix</td></tr>
           <tr><td>CRUSH</td><td>LIVE</td><td><code>OFF</code> or %</td><td>0 … 100 %</td><td>whole mix</td></tr>
-          <tr><td>LO/HI ALL</td><td>LIVE; K1 of GROOVE</td><td><code>OFF</code>, <code>−40</code>, <code>+60</code></td><td>−100 low cut … +100 high cut</td><td>whole mix</td></tr>
+          <tr><td>FILTER</td><td>LIVE; K1 of GROOVE</td><td><code>OFF</code>, <code>−40</code>, <code>+60</code></td><td>−100 low cut … +100 high cut</td><td>whole mix</td></tr>
           <tr><td>BPM</td><td>LIVE</td><td>tempo or <code>EXT</code></td><td>sequencer range</td><td>whole song</td></tr>
         </tbody>
       </table>
@@ -599,7 +500,7 @@ table{font-size:16px}th,td{border-bottom:1px solid var(--line)}th{border-bottom:
   <div class="wrap">
     <h2>Install on your FM-1</h2>
     <p class="sub">Everything runs in the browser over USB-MIDI: no drivers, no apps. The original V15 firmware is built into the installer, so you can always go back.</p>
-    <p class="warn"><strong>TESTED.</strong> Lost Hours passed its tests on the M-VAVE FM-1 <span style="white-space:nowrap">(FCC ID: 2ARCP-FM1)</span>. As with any firmware update, back up first and keep the FM-1 powered and connected until the installer says it is done.</p>
+    <p class="warn"><strong>1.4 · NEW SCREENS.</strong> Version 1.0.0 (then called Tribal Mike) passed its tests on the M-VAVE FM-1 <span style="white-space:nowrap">(FCC ID: 2ARCP-FM1)</span>. 1.4 keeps its sound and draws every screen anew; it passes host tests that run the real screen code. As with any firmware update, back up first and keep the FM-1 powered and connected until the installer says it is done.</p>
     <div class="console">
       <div class="left">
         <div class="lcd" aria-live="polite">
@@ -651,9 +552,8 @@ table{font-size:16px}th,td{border-bottom:1px solid var(--line)}th{border-bottom:
 <footer>
   <div class="wrap">
 
-    <span>Lost Hours 1.3.2 · a project by <a href="https://github.com/orion-musica">Orion-Musica</a> · GPL-3.0 with the FM1 SDK linking exception · see THIRD_PARTY.md for all credits</span>
-    <span>Not affiliated with M-VAVE or any phone maker · no phone maker's logo or name is used</span>
-  <p class="footnote" id="footnote">* Well, everyone old enough to remember it like I do: monophonic ringtones, Snake high scores, texts squeezed into 160 characters and a battery that lasted a week. Hello, fellow veterans of the mobile revolution.</p>
+    <span>Lost Hours 1.4.0 · a project by <a href="https://github.com/orion-musica">Orion-Musica</a> · GPL-3.0 with the FM1 SDK linking exception · see THIRD_PARTY.md for all credits</span>
+    <span>Not affiliated with M-VAVE</span>
   </div>
 </footer>
 
@@ -686,125 +586,6 @@ table{font-size:16px}th,td{border-bottom:1px solid var(--line)}th{border-bottom:
   else { state = 'READY'; note = 'Connect the FM-1 and press START.'; start.setAttribute('aria-disabled', 'false'); }
   $('state').textContent = state;
   $('state-note').textContent = note;
-})();
-</script>
-<script>
-(function () {
-  var lcd = document.getElementById('n12-lcd'); if (!lcd) return;
-  var ICONS = ["<svg width=\"18\" height=\"18\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"2\" y=\"0\" width=\"2\" height=\"1\"/><rect x=\"1\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"5\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"5\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"5\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"6\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"6\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"7\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"7\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"8\" y=\"11\" width=\"2\" height=\"1\"/></svg>", "<svg width=\"18\" height=\"18\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"2\" y=\"0\" width=\"8\" height=\"1\"/><rect x=\"1\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"5\" y=\"2\" width=\"2\" height=\"1\"/><rect x=\"10\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"7\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"5\" width=\"4\" height=\"1\"/><rect x=\"10\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"8\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"5\" y=\"7\" width=\"2\" height=\"1\"/><rect x=\"8\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"9\" width=\"4\" height=\"1\"/><rect x=\"10\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"11\" width=\"8\" height=\"1\"/></svg>", "<svg width=\"18\" height=\"18\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"0\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"9\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"8\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"4\" width=\"10\" height=\"1\"/><rect x=\"0\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"6\" width=\"12\" height=\"1\"/><rect x=\"0\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"11\" width=\"10\" height=\"1\"/></svg>", "<svg width=\"18\" height=\"18\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"6\" y=\"0\" width=\"4\" height=\"1\"/><rect x=\"5\" y=\"1\" width=\"4\" height=\"1\"/><rect x=\"4\" y=\"2\" width=\"4\" height=\"1\"/><rect x=\"3\" y=\"3\" width=\"4\" height=\"1\"/><rect x=\"2\" y=\"4\" width=\"7\" height=\"1\"/><rect x=\"5\" y=\"5\" width=\"3\" height=\"1\"/><rect x=\"4\" y=\"6\" width=\"3\" height=\"1\"/><rect x=\"3\" y=\"7\" width=\"3\" height=\"1\"/><rect x=\"2\" y=\"8\" width=\"2\" height=\"1\"/><rect x=\"1\" y=\"9\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"10\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"11\" width=\"1\" height=\"1\"/></svg>", "<svg width=\"18\" height=\"18\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"3\" y=\"0\" width=\"6\" height=\"1\"/><rect x=\"2\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"9\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"3\" width=\"2\" height=\"1\"/><rect x=\"7\" y=\"3\" width=\"2\" height=\"1\"/><rect x=\"11\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"4\" width=\"2\" height=\"1\"/><rect x=\"7\" y=\"4\" width=\"2\" height=\"1\"/><rect x=\"11\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"9\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"9\" width=\"4\" height=\"1\"/><rect x=\"10\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"9\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"11\" width=\"6\" height=\"1\"/></svg>", "<svg width=\"18\" height=\"18\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"2\" y=\"0\" width=\"7\" height=\"1\"/><rect x=\"1\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"9\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"2\" width=\"5\" height=\"1\"/><rect x=\"10\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"8\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"4\" width=\"3\" height=\"1\"/><rect x=\"9\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"7\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"9\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"6\" y=\"6\" width=\"2\" height=\"1\"/><rect x=\"9\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"5\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"9\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"9\" width=\"4\" height=\"1\"/><rect x=\"10\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"9\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"11\" width=\"6\" height=\"1\"/></svg>", "<svg width=\"18\" height=\"18\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"4\" y=\"0\" width=\"4\" height=\"1\"/><rect x=\"3\" y=\"1\" width=\"6\" height=\"1\"/><rect x=\"2\" y=\"2\" width=\"3\" height=\"1\"/><rect x=\"7\" y=\"2\" width=\"3\" height=\"1\"/><rect x=\"2\" y=\"3\" width=\"2\" height=\"1\"/><rect x=\"5\" y=\"3\" width=\"2\" height=\"1\"/><rect x=\"8\" y=\"3\" width=\"2\" height=\"1\"/><rect x=\"2\" y=\"4\" width=\"3\" height=\"1\"/><rect x=\"7\" y=\"4\" width=\"3\" height=\"1\"/><rect x=\"3\" y=\"5\" width=\"6\" height=\"1\"/><rect x=\"4\" y=\"6\" width=\"4\" height=\"1\"/><rect x=\"5\" y=\"7\" width=\"2\" height=\"1\"/><rect x=\"5\" y=\"8\" width=\"2\" height=\"1\"/><rect x=\"5\" y=\"9\" width=\"2\" height=\"1\"/><rect x=\"5\" y=\"10\" width=\"2\" height=\"1\"/><rect x=\"4\" y=\"11\" width=\"4\" height=\"1\"/></svg>", "<svg width=\"18\" height=\"18\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"0\" y=\"1\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"2\" width=\"2\" height=\"1\"/><rect x=\"4\" y=\"2\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"3\" width=\"2\" height=\"1\"/><rect x=\"4\" y=\"3\" width=\"2\" height=\"1\"/><rect x=\"8\" y=\"3\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"4\" width=\"2\" height=\"1\"/><rect x=\"4\" y=\"4\" width=\"2\" height=\"1\"/><rect x=\"8\" y=\"4\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"5\" width=\"2\" height=\"1\"/><rect x=\"4\" y=\"5\" width=\"2\" height=\"1\"/><rect x=\"8\" y=\"5\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"6\" width=\"2\" height=\"1\"/><rect x=\"4\" y=\"6\" width=\"2\" height=\"1\"/><rect x=\"8\" y=\"6\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"7\" width=\"2\" height=\"1\"/><rect x=\"4\" y=\"7\" width=\"2\" height=\"1\"/><rect x=\"8\" y=\"7\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"8\" width=\"12\" height=\"1\"/><rect x=\"0\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"10\" width=\"1\" height=\"1\"/></svg>", "<svg width=\"18\" height=\"18\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"5\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"2\" width=\"2\" height=\"1\"/><rect x=\"3\" y=\"3\" width=\"3\" height=\"1\"/><rect x=\"7\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"4\" width=\"5\" height=\"1\"/><rect x=\"8\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"5\" width=\"5\" height=\"1\"/><rect x=\"9\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"6\" width=\"5\" height=\"1\"/><rect x=\"8\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"7\" width=\"3\" height=\"1\"/><rect x=\"7\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"8\" width=\"2\" height=\"1\"/><rect x=\"5\" y=\"9\" width=\"1\" height=\"1\"/></svg>"];
-  var TAGS = ['DRK','SUB','PRC','GLT','ACD','DRN','SHK','WOD'];
-  /* 16-step hit patterns (x = hit) and bar cells (x = bar holds notes) */
-  var HITS = ['x...............','x...x...x...x...','..x..x.x..x..xx.','.......x.....x..','x.x.xx.x.x.xx.x.','x...............','.x.x.x.x.x.x.x.x','x..x..x...x..x..'];
-  var BARS = ['xxxxxxxxxxxxxxxx','xxxxxxxxxxxxxxxx','x.xxx.xxx.xxx.xx','.x.x.xx..x.x.xx.','xxxx.xxxxxxx.xxx','xxxxxxxxxxxxxxxx','xx.xxx.xxx.xxx.x','x.xx.xx.x.xx.xxx'];
-  var GAIN = [.25,1,.45,.3,.55,.3,.25,.35];
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var rowsEl = document.getElementById('n12-rows'), rows = [];
-  for (var t = 0; t < 8; t++) {
-    var r = document.createElement('div'); r.className = 'n12-row';
-    r.innerHTML = '<span class="sel"></span><span class="n12-ic"></span><span class="tag">' + TAGS[t] + '</span><span class="n12-cells"></span>';
-    var cells = r.querySelector('.n12-cells'), list = [];
-    for (var c = 0; c < 16; c++) { var i = document.createElement('i'); if (BARS[t][c] === 'x') i.className = 'on'; cells.appendChild(i); list.push(i); }
-    rowsEl.appendChild(r);
-    rows.push({ el: r, ic: r.querySelector('.n12-ic'), cells: list, icon: -1, hit: 0, ph: -1 });
-  }
-  var g = document.getElementById('n12-g'), gcells = [];
-  for (var k = 0; k < 128; k++) { var gi = document.createElement('i'); g.appendChild(gi); gcells.push(gi); }
-  var MEL = [0, -1, 3, -1, 5, -1, 3, 7, 0, -1, 3, -1, 6, 5, 3, -1];
-  var cpuEl = document.getElementById('n12-cpu'), outEl = document.getElementById('n12-out');
-  var cpuBar = cpuEl.firstChild, outBar = outEl.firstChild, lvl = document.getElementById('n12-lvl');
-  var msg = document.getElementById('n12-msg'), octEl = document.getElementById('n12-oct');
-  var keys = { 1: document.querySelector('.n12-key[data-k="1"]'), 2: document.querySelector('.n12-key[data-k="2"]') };
-  /* the firmware's mute keys: tap latches, hold only while held, both = all quiet */
-  var sel = 2, latch = 0, held = 0, both = false, downAt = 0, roll = false, oct = 3, muted = 0;
-  var SEL = function () { return 1 << sel; };
-  function want() {
-    return held === 3 ? 255 : held === 1 ? latch | SEL() : held === 2 ? latch | (255 & ~SEL()) : latch;
-  }
-  function press(k, now) {
-    keys[k].classList.add('down');
-    if (roll) { oct = Math.max(0, Math.min(7, oct + (k === 2 ? 1 : -1))); say('PIANO ROLL: OCT' + (k === 2 ? '+' : '−') + ' → OCT ' + oct); return; }
-    if (!held) { downAt = now; both = false; }
-    held |= k; if (held === 3) both = true;
-    say(held === 3 ? 'OCT− + OCT+ HELD: ALL QUIET' : k === 1 ? 'OCT−: ' + TAGS[sel] + ' QUIET' : 'OCT+: ONLY ' + TAGS[sel]);
-  }
-  function release(k, now) {
-    keys[k].classList.remove('down');
-    if (roll || !(held & k)) return;
-    var was = held; held &= ~k;
-    if (!held) {
-      if (!both && now - downAt < 400) {
-        latch = was === 1 ? latch ^ SEL() : latch === (255 & ~SEL()) ? 0 : 255 & ~SEL();
-        say(was === 1 ? (latch & SEL() ? 'OCT− TAP: ' + TAGS[sel] + ' MUTED' : 'OCT− TAP: ' + TAGS[sel] + ' BACK') :
-            (latch ? 'OCT+ TAP: ONLY ' + TAGS[sel] + ' PLAYS' : 'OCT+ TAP: ALL BACK'));
-      } else say('RELEASED: BACK AS BEFORE');
-    }
-  }
-  function home() { roll = !roll; lcd.classList.toggle('roll', roll); say(roll ? 'HOME: PIANO ROLL · OCT KEYS = OCTAVE' : 'HOME: BACK TO ARRANGE'); }
-  function say(t) { msg.textContent = t; }
-  /* the demo plays itself until someone presses a key */
-  var SCRIPT = [
-    [2200, 'say', 'ALL LAYERS PLAYING'], [140, 'p', 1], [2600, 'r', 1], [140, 'p', 1], [2000, 'r', 1],
-    [140, 'p', 2], [2800, 'r', 2], [140, 'p', 2], [2000, 'r', 2],
-    [2400, 'p', 1], [1600, 'r', 1], [2400, 'p', 2], [1600, 'r', 2],
-    [120, 'p', 1], [2400, 'p', 2], [80, 'r', 2], [1800, 'r', 1],
-    [1400, 'sel', 4], [140, 'p', 2], [2600, 'r', 2], [140, 'p', 2], [1600, 'r', 2],
-    [1800, 'h'], [160, 'p', 2], [900, 'r', 2], [160, 'p', 2], [900, 'r', 2], [160, 'p', 1], [900, 'r', 1], [160, 'p', 1], [1400, 'r', 1], [1600, 'h'], [400, 'sel', 2]
-  ];
-  var auto = !reduce, ai = 0, aNext = 0, userUntil = 0;
-  function runScript(now) {
-    if (!auto || now < userUntil || now < aNext) return;
-    var s = SCRIPT[ai]; ai = (ai + 1) % SCRIPT.length;
-    if (s[1] === 'p') press(s[2], now); else if (s[1] === 'r') release(s[2], now);
-    else if (s[1] === 'h') home(); else if (s[1] === 'sel') { sel = s[2]; say('SELECT: ' + TAGS[sel]); }
-    else say(s[2]);
-    aNext = now + s[0];
-  }
-  function user(now) {
-    if (auto) { auto = false; held = 0; latch = 0; keys[1].classList.remove('down'); keys[2].classList.remove('down'); if (roll) home(); }
-    userUntil = now + 1e9;
-  }
-  document.querySelectorAll('.n12-key').forEach(function (b) {
-    var k = b.dataset.k;
-    function dn(e) { e.preventDefault(); var n = performance.now(); user(n); if (k === 'h') home(); else press(+k, n); }
-    function up(e) { if (k !== 'h') release(+k, performance.now()); }
-    b.addEventListener('pointerdown', dn); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up);
-    b.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) dn(e); });
-    b.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') up(e); });
-  });
-  var STEP = 60000 / 128 / 4, energy = 0, cpu = 35, last = -1, t0 = performance.now();
-  function frame(now) {
-    runScript(now);
-    var el = Math.max(0, now - t0), step = Math.floor(el / STEP) % 64, s16 = step % 16, bar = Math.floor(step / 4) % 16;
-    muted = want();
-    var on = 0, newStep = step !== last; last = step;
-    for (var t = 0; t < 8; t++) {
-      var R = rows[t], m = (muted >> t) & 1;
-      R.el.classList.toggle('muted', !!m); R.el.classList.toggle('is-sel', t === sel);
-      var ic = m ? 8 : t; if (R.icon !== ic) { R.ic.innerHTML = ICONS[ic]; R.icon = ic; }
-      if (newStep) { R.hit = HITS[t][s16] === 'x' && BARS[t][bar] === 'x'; if (R.hit && !m) energy += GAIN[t]; }
-      R.ic.classList.toggle('hit', !!(R.hit && !m && el % STEP < STEP * .6));
-      if (R.ph !== bar) { if (R.ph >= 0) R.cells[R.ph].classList.remove('ph'); R.cells[bar].classList.add('ph'); R.ph = bar; }
-      if (!m) on++;
-    }
-    if (roll) {
-      for (var c = 0; c < 16; c++) for (var y = 0; y < 8; y++) {
-        var n = MEL[c], row = 7 - (n - (oct - 3) * 4 + 1);
-        gcells[y * 16 + c].className = n >= 0 && row === y ? 'on' : c === s16 ? 'ph' : '';
-      }
-      octEl.textContent = 'OCT ' + oct;
-    }
-    energy *= .86;
-    var level = Math.min(1, energy * .9 + (on ? .05 : 0));
-    var spike = Math.sin(now / 2300) > .93 && on > 6;
-    cpu += ((22 + on * 6.5 + (spike ? 30 : 0)) - cpu) * .08;
-    cpuBar.style.width = cpu.toFixed(1) + '%'; cpuEl.classList.toggle('hot', cpu >= 80);
-    outBar.style.width = (level * 100).toFixed(1) + '%'; outEl.classList.toggle('clip', level > .93);
-    lvl.classList.toggle('on', level > .45);
-    if (!reduce || userUntil) requestAnimationFrame(frame); else looping = false;
-  }
-  var looping = true;
-  frame(performance.now());
-  document.querySelectorAll('.n12-key').forEach(function (b) { ['pointerdown','keydown'].forEach(function (ev) { b.addEventListener(ev, function () { if (!looping) { looping = true; requestAnimationFrame(frame); } }); }); });
 })();
 </script>
 </body>

@@ -51,8 +51,8 @@ section{padding:52px 0;border-bottom:1px solid var(--line)}
 .warn{border:3px dashed var(--ink);padding:16px 18px;background:var(--bg);font-size:15px}
 .warn strong{font-family:var(--pixel);font-weight:700;letter-spacing:1px}
 .steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:14px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;border:3px solid var(--ink);padding:16px;background:var(--panel)}
-.steps li::before{content:counter(s);font-family:var(--pixel);font-size:30px;font-weight:700;line-height:1;text-align:center;background:var(--ink);color:var(--bg);padding:10px 0;height:fit-content}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;border:3px solid var(--ink);padding:16px;background:var(--panel)}
+.steps>li::before{content:counter(s);font-family:var(--pixel);font-size:30px;font-weight:700;line-height:1;text-align:center;background:var(--ink);color:var(--bg);padding:10px 0;height:fit-content}
 .steps p{margin:0;font-size:15px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .card{border:3px solid var(--ink);padding:18px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--text);background:var(--bg)}
@@ -84,18 +84,19 @@ a{text-underline-offset:3px}
 .console{background:#fff;overflow:hidden}.console .left{border-width:2px}
 .lcd{background:var(--glow);font-weight:700;border-width:2px}
 .warn{background:var(--panel);border-style:solid;border-color:var(--ink)}
-.steps li::before{border-radius:12px;border-width:2px;background:var(--ink);color:var(--glow);border-color:var(--ink);font-weight:700}
+.steps>li::before{border-radius:12px;border-width:2px;background:var(--ink);color:var(--glow);border-color:var(--ink);font-weight:700}
+.lcd .bars{display:none}.steps li{border-radius:18px;border-width:2px}.order li{border-radius:10px;border-width:2px}
 .checks .mark{border-radius:8px;font-weight:700}.checks .ok .mark{background:var(--ink);color:var(--glow)}
 kbd{border-radius:8px;border-width:2px;background:#fff;padding:2px 8px;font-size:14px}
 code{border-radius:6px;background:#f3eedb}
-figure img,.gal img,.shot img,.device img,.hero-boot img,.toc img{image-rendering:auto;border-radius:18px;border:0}
+figure img,.gal img,.shot img,.device img,.hero-boot img,.toc img{image-rendering:auto;border-radius:6%;border:0}
 .device{border-radius:28px;border:0}.keys span,.net span,.led{border-radius:4px;border-color:var(--ink)}
 .keys span.on,.net span.on{box-shadow:none}
 .panel{border-radius:22px;border:0;color:var(--bg)}
 .panel .bar button,.panel .tog{border-radius:10px;color:var(--bg);border-color:var(--bg);font-weight:700}
 .panel .bar button[aria-pressed="true"]{background:var(--glow);color:var(--ink);border-color:var(--glow)}
 .fn button,.blk button,.wht button{color:var(--bg);border-color:var(--ink);font-weight:700}
-.fn span,.note{color:var(--line)}
+.fn span,.device .note{color:var(--line)}.note{color:var(--dim)}.lcd{color:var(--ink)!important}.toc a,.box{border-radius:12px;border-width:2px}
 .faq details{border-bottom:2px solid var(--line)}
 table{font-size:16px}th,td{border-bottom:1px solid var(--line)}th{border-bottom:2px solid var(--ink)}
 @media (max-width:480px){h1{font-size:46px}}
@@ -116,7 +117,7 @@ table{font-size:16px}th,td{border-bottom:1px solid var(--line)}th{border-bottom:
     <p class="kicker">OFFICIAL INSTALLER · M-VAVE FM-1</p>
     <h1>Install Lost Hours</h1>
     <p class="lead">Free, open-source hypnotic techno firmware for the FM-1. Everything happens in your browser over USB-MIDI: no drivers, no apps. The original V15 firmware is built into the installer, so you can always go back.</p>
-    <div class="warn"><strong>TESTED.</strong> Lost Hours passed its tests on the M-VAVE FM-1 <span style="white-space:nowrap">(FCC ID: 2ARCP-FM1)</span>. As with any firmware update, back up first and keep the FM-1 powered and connected until the installer says it is done.</div>
+    <div class="warn"><strong>1.4 · NEW SCREENS.</strong> Version 1.0.0 (then called Tribal Mike) passed its tests on the M-VAVE FM-1 <span style="white-space:nowrap">(FCC ID: 2ARCP-FM1)</span>. 1.4 keeps its sound and draws every screen anew; it passes host tests that run the real screen code. As with any firmware update, back up first and keep the FM-1 powered and connected until the installer says it is done.</div>
   </div>
 </header>
 
@@ -222,7 +223,7 @@ table{font-size:16px}th,td{border-bottom:1px solid var(--line)}th{border-bottom:
 <footer>
   <div class="wrap">
     <span>Lost Hours by Orion-Musica, part of Beyond Presets · code written together with Claude · built on FM1 Open</span>
-    <span>GPL-3.0 · not affiliated with M-VAVE · no phone maker's logo or name is used</span>
+    <span>GPL-3.0 · not affiliated with M-VAVE</span>
   </div>
 </footer>
 

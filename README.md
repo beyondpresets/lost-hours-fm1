@@ -2,34 +2,35 @@
 
 # Lost Hours
 
-**Tribal hypnotic techno firmware for the M-VAVE FM-1, styled after a two-tone phone screen.**
+**Tribal hypnotic techno firmware for the M-VAVE FM-1, part of Beyond Presets. Formerly Tribal Mike.**
 
 [![build](https://github.com/orion-musica/3310_FM-1/actions/workflows/build.yml/badge.svg)](https://github.com/orion-musica/3310_FM-1/actions/workflows/build.yml)
 ![license](https://img.shields.io/badge/license-GPL--3.0%20%2B%20SDK%20exception-2f2d28)
 ![device](https://img.shields.io/badge/device-M--VAVE%20FM--1-2f2d28)
-![version](https://img.shields.io/badge/version-1.3.2-43523d)
-![status](https://img.shields.io/badge/status-tested%20on%20FM--1-2f2d28)
+![version](https://img.shields.io/badge/version-1.4.0-2f2d28)
 
 [**Website & web installer**](https://orion-musica.github.io/3310_FM-1/) ·
 [Install](#installation) ·
-[Manual](#using-tribal-mike) ·
+[Manual](#using-lost-hours) ·
 [Build](#building-from-source) ·
 [Design](#design-concepts) ·
 [License](#license)
 
-<img src="docs/assets/rhythm.png" width="360" alt="Lost Hours ARRANGE page in RHYTHM mode: eight tracks, each with a techno symbol and sixteen bar cells">
+<img src="docs/assets/rhythm.png" width="360" alt="Lost Hours ARRANGE page in RHYTHM mode: the selected layer as a tall row between seven thin ones, sixteen bars each">
 
 </div>
 
 ---
 
 > [!NOTE]
-> **Lost Hours 1.3.2. Version 1.0.0 passed its tests on the M-VAVE FM-1 (FCC ID: 2ARCP-FM1).** As with any firmware update,
+> **Lost Hours 1.4.0: new name, new screens.** Version 1.0.0 passed its tests on the M-VAVE FM-1 (FCC ID: 2ARCP-FM1);
+> 1.4 keeps its sound and passes host tests that run its real screen code. As with any firmware update,
 > back up your FM-1 before you install it. The web installer can always put the stock V15 back.
 
 ## Contents
 
-- [What is Lost Hours](#what-is-tribal-mike)
+- [What is Lost Hours](#what-is-lost-hours)
+- [Version 1.4.0](#version-140)
 - [Version 1.3.2](#version-132)
 - [Version 1.3.1](#version-131)
 - [Version 1.2](#version-12)
@@ -37,7 +38,7 @@
 - [Features](#features)
 - [Screens](#screens)
 - [Installation](#installation)
-- [Using Lost Hours](#using-tribal-mike)
+- [Using Lost Hours](#using-lost-hours)
 - [Parameter reference](#parameter-reference)
 - [What is not (yet) possible](#what-is-not-yet-possible)
 - [Building from source](#building-from-source)
@@ -53,8 +54,8 @@
 
 Lost Hours is a free, open-source firmware for the **M-VAVE FM-1** pocket FM synthesizer. It turns the FM-1
 into an eight-layer arranger for tribal hypnotic techno: deep kicks, tribal percussion, glitches,
-acid, shakers and wood over dark drones. Everything is drawn in two shades of
-green on a pale LCD background, like the phone screens of the early 2000s.
+acid, shakers and wood over dark drones. Everything is drawn in the **Fala 240**
+screen style of Beyond Presets: large letters, five strong colours, the layer you work on in focus.
 
 Lost Hours is built on **FM1 Open V14**, M-VAVE's open firmware. The sound engine and the sequencer are
 M-VAVE's own, so timing and sound are exactly as on FM1 Open. Lost Hours adds a new **ARRANGE** page with
@@ -62,14 +63,22 @@ four knob modes, eight hypnotic-techno layers with their own presets, live maste
 a PIANO ROLL for every layer, a symbol for every layer, a CPU load bar and a SNAKE light show on the keys.
 Everything FM1 Open can do keeps working.
 
-No phone maker's logo or name is used anywhere.
+## Version 1.4.0
+
+- **New name: Lost Hours** (formerly TRIBAL MIKE, before that HYPNOTIC MIKE). The download files keep their old
+  names (`HYPNOTIC-MIKE.fwsc`, `INSTALL-HYPNOTIC-MIKE.bat`) so existing links keep working.
+- **New screens on every page** in the Fala 240 style: smooth outline letters, nothing smaller than 18 px, coral for
+  values, lime for what plays or is selected, yellow name bar, grey for muted.
+- **ARRANGE:** the selected layer is a tall row and its name fills the bar; its steps and the two meters sit below.
+- **Knob names** fit the bigger letters: LO/HI ALL is now FILTER, TONE ONE is TONE, CHANCE is PROB, VOLUME is LEVEL.
+- **New start screen:** the Beyond Presets octopus.
+- `tools/host/build.sh` runs the real screens on a computer and saves pictures of them.
 
 ## Version 1.3.2
 
 - **Count-in on REC:** pressed while the sequencer is stopped, REC counts four metronome beats in and then
   starts from the top with recording on. It switches the sequencer's COUNT IN setting on for this.
-- **New name: TRIBAL MIKE** (formerly HYPNOTIC MIKE). The download files keep their old names
-  (`HYPNOTIC-MIKE.fwsc`, `INSTALL-HYPNOTIC-MIKE.bat`) so existing links keep working.
+- **New name: TRIBAL MIKE** (formerly HYPNOTIC MIKE).
 - **New boot screen:** a full-screen mesh of tribal triangles (outlined, nested, hatched) with the name,
   the version and Orion-Musica in the middle. It stays about 3 seconds; any key skips it.
 
@@ -113,19 +122,19 @@ The first stable release, tested on the M-VAVE FM-1 (FCC ID: 2ARCP-FM1). It cont
 
 **ARRANGE page**
 
-- All eight layers on one screen: a techno symbol, the layer tag and up to 16 bar cells per track,
-  grouped in four sections of four bars.
-- The bar that is playing carries a small square in its middle (light on a full cell, dark on an empty one). A zoom strip shows the playing section of the selected track.
-- Every track symbol flips to inverse on each hit. A square in the header pulses with the overall level.
-  Both are two-frame animations that follow the music.
-- **CPU load bar** on the line under the header: it grows from the left with the engine's load, green,
-  and turns red from 80 %.
+- All eight layers on one screen: up to 16 bar cells per track, grouped in four sections of four bars. The
+  selected layer is a tall coral row and its name and symbol fill the bar at the top; the others are thin and yellow.
+- The bar that is playing is lime in every row. Under the rows, 16 cells show the steps of the playing section of the
+  selected track.
+- A lamp at the start of each row lights with every hit of that layer.
+- **Meters** above the knobs: a lime line for the engine's load, coral from 80 %, and a yellow one for the output
+  level after MASTER, with a coral end when it gets too hot.
 - **PIANO ROLL:** a short tap on **HOME** swaps the eight-track overview for the selected layer's piano
   roll: the 16 steps of the playing section by 11 rows (the kit's parts on an 808 layer, semitones
   from the lowest note on a DX7 layer). **ALGORITHM** moves the row marker, the 16 white keys switch
   steps on that row on and off (and still play the sound). **SELECT** changes the layer, another HOME
   tap returns to the overview
-  **OCT− / OCT+** move the view an octave down or up (the octave shows above the grid); in the piano
+  **OCT− / OCT+** move the view an octave down or up (the octave shows in the name bar); in the piano
   roll they do not mute.
 
 **Eight layers, each with its own presets**
@@ -165,21 +174,21 @@ turns every OFF track back on at start-up.
 
 | Mode | K1 | K2 | K3 | K4 |
 |---|---|---|---|---|
-| **LIVE** | RUMBLE | CRUSH | LO/HI ALL | BPM |
-| **RHYTHM** | ACCENT | HITS | ROTATE | CHANCE |
-| **GROOVE** | LO/HI ALL | GATE | SWING | CHANCE |
-| **SPACE** | TONE ONE | CUTOFF | PUNCH | THROW |
+| **LIVE** | RUMBLE | CRUSH | FILTER | BPM |
+| **RHYTHM** | ACCENT | HITS | ROTATE | PROB |
+| **GROOVE** | FILTER | GATE | SWING | PROB |
+| **SPACE** | TONE | CUTOFF | PUNCH | THROW |
 
 - **Live master effects** on the whole mix: **RUMBLE** smears the low end (mostly the kick) into a
-  rolling tail that ducks under each kick; **CRUSH** is a bit and sample-rate crusher; **LO/HI ALL** is
+  rolling tail that ducks under each kick; **CRUSH** is a bit and sample-rate crusher; **FILTER** is
   a one-knob filter, low cut left of zero (to 1.6 kHz) and high cut right of zero (to 200 Hz).
 
 - **Euclidean HITS** spread any number of hits evenly over the track. Turning left past zero returns to
   your own hand-written pattern (**ORIG**).
 - **ACCENT** makes the quarter notes of the selected layer louder and the steps in between softer.
   OFF brings the pattern's own velocities back.
-- **TONE ONE** makes the selected layer darker (left) or brighter (right). The FM-1's sound engine is
-  closed and only hands over the finished mix, so a real filter per layer is not possible. TONE ONE
+- **TONE** makes the selected layer darker (left) or brighter (right). The FM-1's sound engine is
+  closed and only hands over the finished mix, so a real filter per layer is not possible. TONE
   uses each layer's own controls instead; see the parameter reference.
 - **THROW** is a dub-delay throw: it raises the delay send while you turn and returns it to where it was
   1.5 seconds after you stop.
@@ -194,12 +203,9 @@ turns every OFF track back on at start-up.
 
 **Look**
 
-- Two-tone LCD palette: background `#c7f0d8`, pixels `#43523d`.
-- Boot screen: **Lost Hours** with its version and Orion-Musica on a full-screen mesh of tribal
-  triangles. It stays about 3 seconds; any key skips it.
+- Fala 240 palette: ink `#2f2d28`, cream `#fffcf0`, yellow `#fcd757`, lime `#eefc57`, coral `#fc7a57`, slate and grey.
+- Boot screen: the Beyond Presets octopus, **Lost Hours** and the version, for about 3 seconds; any key skips it.
 - Eight layer symbols: sine wave, speaker, drum and sticks, lightning bolt, acid smiley, spiral, maraca and wooden bars.
-- **Meters under the header:** the green bar is the CPU load (red from 80 %). The yellow bar under it is
-  the output level after the MASTER knob; its last part is red and lights when the output gets too hot.
 
 **Mute and solo with OCT− / OCT+**
 
@@ -212,7 +218,7 @@ turns every OFF track back on at start-up.
 | **OCT− + OCT+** (hold) | Every layer, only while you hold. |
 
 - A hold is longer than 0.4 s. When you let go, everything returns to how it was before the hold.
-- A muted layer is drawn pale and shows a crossed-out speaker instead of its symbol.
+- A muted layer is grey, and its name bar shows a cross instead of its symbol.
 
 ## Screens
 
@@ -222,7 +228,7 @@ Screens rendered from the real firmware code in the host simulator:
 |:---:|:---:|:---:|
 | <img src="docs/assets/live.png" width="240" alt="ARRANGE in LIVE mode"> | <img src="docs/assets/rhythm.png" width="240" alt="ARRANGE in RHYTHM mode"> | <img src="docs/assets/groove.png" width="240" alt="ARRANGE in GROOVE mode"> |
 | **SPACE** | **EDIT: changing a knob** | **OCT− tap: PRC muted** |
-| <img src="docs/assets/space.png" width="240" alt="ARRANGE in SPACE mode"> | <img src="docs/assets/map-edit.png" width="240" alt="Knob map being edited with EDIT held"> | <img src="docs/assets/mute.png" width="240" alt="PRC layer muted, drawn pale with a mute icon"> |
+| <img src="docs/assets/space.png" width="240" alt="ARRANGE in SPACE mode"> | <img src="docs/assets/map-edit.png" width="240" alt="Knob map being edited with EDIT held"> | <img src="docs/assets/mute.png" width="240" alt="Tribal perc muted: its row and name bar are grey"> |
 | **OCT+ tap: only ACD plays** | | |
 | <img src="docs/assets/solo.png" width="240" alt="Only ACD playing, all other layers muted"> | | |
 
@@ -294,7 +300,7 @@ buttons work as in FM1 Open.
 | **SELECT** | Choose the layer (1–8). |
 | **PRESETS** | Next / previous preset of the selected layer: sound and pattern. HOME + SAVE undoes it. |
 | **ALGORITHM** | Track length: 16, 32, 48 or 64 steps. |
-| **HOME (hold) + K1** | Mode slider: LIVE, RHYTHM, GROOVE or SPACE. The name shows inverted in the header. |
+| **HOME (hold) + K1** | Mode slider: LIVE, RHYTHM, GROOVE or SPACE. A lime card shows the name. |
 | **K1 – K4** | The four parameters of the current mode. |
 | **REC** | Recording on / off. With the sequencer stopped: four metronome beats, then play from the top while recording. |
 | **OCT− (tap / hold)** | Mute the selected layer (stays / while held). |
@@ -302,8 +308,7 @@ buttons work as in FM1 Open.
 | **OCT− + OCT+ (hold)** | Mute everything while held. |
 | **EDIT + PRESETS** | Change the selected track's engine (DX7, 303, 808, PSG, Pluck, Sampler). |
 
-Each row shows the layer's symbol, its tag and its length; the selected layer has a bar at the left
-edge. Turning PRESETS shows the layer and the new preset number for a moment.
+The bar at the top names the selected layer. Turning PRESETS shows the new preset number for a moment.
 
 ### Playing live
 
@@ -311,13 +316,13 @@ edge. Turning PRESETS shows the layer and the new preset number for a moment.
 2. Bring the layers in from top to bottom, one every 8 or 16 bars.
    Select a muted layer and tap OCT− twice to bring it in, or tap OCT+ again for all at once.
 3. Change presets on muted layers, then unmute them.
-4. Ride LO/HI ALL, RUMBLE and CRUSH in LIVE mode; select SUB ENGINE and hold OCT+ for a breakdown; hold OCT− + OCT+ for a full stop.
+4. Ride FILTER, RUMBLE and CRUSH in LIVE mode; select SUB ENGINE and hold OCT+ for a breakdown; hold OCT− + OCT+ for a full stop.
 
 ### Changing the knob map of a mode
 
 1. Hold **HOME** and turn **K1** to **RHYTHM**, **GROOVE** or **SPACE**.
 2. **Hold EDIT** and turn **K1**, **K2**, **K3** or **K4** to step through the fourteen parameters. The knob labels at
-   the bottom show your picks; a changed knob is marked with `*`.
+   the bottom show your picks; a changed knob turns lime.
 3. **Release EDIT** to keep the new map (**SAVED**), or press **PLAY while holding EDIT** to cancel
    (**CANCELLED**).
 
@@ -335,16 +340,16 @@ edge. Turning PRESETS shows the layer and the new preset number for a moment.
 | **ACCENT** | RHYTHM | OFF … 8 | Steps on the quarter notes get up to 40 louder, the steps in between up to two thirds softer. Fixed to the grid, so it also works with HITS and ROTATE. OFF restores the velocities. |
 | **GATE** | GROOVE | 1 … 15 | Note length of every step. Melodic tracks only. |
 | **SWING** | GROOVE | engine range | Global swing of the sequencer. |
-| **CHANCE** | RHYTHM, GROOVE | 12 % … 100 % | Probability that a step plays, in eighths. |
-| **TONE ONE** | SPACE | −8 … +8 | Darker or brighter for one layer. 303: filter cutoff. 808: Tone of kick and snare, Tune of the other parts. DX7: level of the modulators that sound (heard from the next note, so a held drone changes slowly). Not on PSG (GLITCH NOISE). The change is written into the sound and saved with the project. |
+| **PROB** | RHYTHM, GROOVE | 12 % … 100 % | Probability that a step plays, in eighths. |
+| **TONE** | SPACE | −8 … +8 | Darker or brighter for one layer. 303: filter cutoff. 808: Tone of kick and snare, Tune of the other parts. DX7: level of the modulators that sound (heard from the next note, so a held drone changes slowly). Not on PSG (GLITCH NOISE). The change is written into the sound and saved with the project. |
 | **CUTOFF** | SPACE | ±99 | Filter cutoff of the 303 (ACID MACHINE). No effect on DX7, 808 and PSG tracks. |
 | **PUNCH** | SPACE | engine range | Decay of the amp envelope. DX7 tracks only; switches the envelope on if needed. |
 | **THROW** | SPACE | 0 … 15 | Raises the delay send while you turn; the old value comes back 1.5 s after you stop. |
 | **REVERB** | by EDIT only | 0 … 15 | Reverb send of the track. |
-| **VOLUME** | by EDIT only | engine range | Track volume. |
+| **LEVEL** | by EDIT only | engine range | Track volume. |
 | **RUMBLE** | LIVE | OFF … 100 % | Rolling low-end tail made from the whole mix's low band (mostly the kick), ducked under each kick. Whole mix. |
 | **CRUSH** | LIVE | OFF … 100 % | Bit depth (15 down to 5 bits) and sample-rate (down to about 7 kHz) reduction. Whole mix. |
-| **LO/HI ALL** | LIVE; K1 of GROOVE | −100 … OFF … +100 | Left: 12 dB/oct low cut from 25 Hz to 1.6 kHz. Right: 12 dB/oct high cut from 16 kHz to 200 Hz. Whole mix. |
+| **FILTER** | LIVE; K1 of GROOVE | −100 … OFF … +100 | Left: 12 dB/oct low cut from 25 Hz to 1.6 kHz. Right: 12 dB/oct high cut from 16 kHz to 200 Hz. Whole mix. |
 | **BPM** | LIVE | sequencer range | Tempo; shows `EXT` when following MIDI clock. |
 
 When a parameter does not apply to the selected track, a short notice explains why, for example
@@ -418,9 +423,11 @@ $env:FM1_SOURCE_URL = 'https://github.com/orion-musica/3310_FM-1/archive/refs/he
 |---|---|
 | `app/hlv.inc` | **The ARRANGE module:** modes, parameters, map editing, mute/solo, meters, layer symbols, the mode slider, the SNAKE light show and drawing. |
 | `app/presets.c`, `app/hypno.h` | The eight tribal hypnotic layers, their preset recipes and the sixteen factory sets. |
-| `app/audio_output.c` | Output stage with the live master effects (RUMBLE, CRUSH, LO/HI ALL). |
-| `app/screen.c` | FM1 Open's panel code with small hooks: the LCD palette, the ARRANGE page, the boot screen and button routing. |
+| `app/audio_output.c` | Output stage with the live master effects (RUMBLE, CRUSH, FILTER). |
+| `app/screen.c` | FM1 Open's panel code with small hooks: the Fala 240 pages, the ARRANGE page, the boot screen and button routing. |
 | `app/` (rest) | FM1 Open application code: audio, MIDI, projects, samples, presets. |
+| `app/fala/`, `tools/fala/` | The Fala 240 drawing code shared by the Beyond Presets apps, its letters and icons (`make.sh` rebuilds them). |
+| `tools/host/` | Runs the real screens on a computer and saves pictures (`sh tools/host/build.sh`). |
 | `sdk/` | FM1 SDK: build script, engine library, headers, packaging tools, stock V15 recovery image. |
 | `web/`, `third_party/` | Browser simulator engine and synth sources. |
 | `docs/` | Website, installer page, downloads and screenshots (GitHub Pages). |
@@ -445,8 +452,8 @@ $env:FM1_SOURCE_URL = 'https://github.com/orion-musica/3310_FM-1/archive/refs/he
 - **Live effects** run in the audio interrupt from RAM in 32-bit integer arithmetic: two one-pole
   stages per filter, a sample-and-hold crusher, and for RUMBLE a low band fed into two combs at
   11 kHz with a level follower that ducks the tail under the kick.
-- **Track symbols** are 12 × 12 one-bit bitmaps in `app/hlv.inc`, drawn as runs of pixels in a 14 × 14
-  box. On a hit, the box turns dark and the symbol light.
+- **Letters and symbols** are outlines (`app/fala/fala_font.h`), filled with smooth edges by `app/fala/fala.h` one
+  strip at a time.
 - **Testing.** A host harness compiles the real `screen.c` against a fake engine with AddressSanitizer
   and UndefinedBehaviorSanitizer, simulates knob turns and button presses, and writes every screen as an
   image. The screenshots in this README come from it.
@@ -510,5 +517,5 @@ FM1 Open; see [LICENSE.md](LICENSE.md). The engine in `sdk/lib/libfm1_engine.a` 
 under its own terms, and the boot and recovery resources are Apache-2.0; see
 [THIRD_PARTY.md](THIRD_PARTY.md). If you share a firmware built from this code, share its source too.
 
-Lost Hours is a community project. It is not affiliated with or endorsed by M-VAVE or any phone maker.
+Lost Hours is a community project. It is not affiliated with or endorsed by M-VAVE.
 Installing custom firmware is at your own risk.
