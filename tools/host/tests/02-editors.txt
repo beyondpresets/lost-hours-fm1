@@ -1,0 +1,77 @@
+# Every editor page, on a DX7 layer.
+boot
+wait 3000
+tap 6
+wait 700
+shot quick
+button 6 1
+wait 900
+button 6 0
+wait 300
+shot fm-edit
+turn 1 1
+wait 300
+shot fm-2
+turn 1 1
+wait 300
+shot fm-3
+hit 3
+wait 300
+shot fm-op
+tap 8
+wait 900
+tap 4
+wait 300
+shot env
+tap 8
+wait 900
+tap 5
+wait 300
+shot lfo
+tap 8
+wait 900
+tap 2
+wait 300
+shot fx
+tap 8
+wait 900
+tap 11
+wait 300
+shot steps
+turn 1 1
+wait 300
+shot step
+button 11 1
+wait 900
+button 11 0
+wait 300
+shot actions
+tap 8
+wait 900
+tap 10
+wait 300
+button 10 1
+wait 900
+button 10 0
+wait 300
+shot arp
+tap 8
+wait 900
+button 7 1
+turn 2 1
+wait 300
+shot mixer
+button 7 0
+wait 300
+turn 0 1
+tap 6
+wait 500
+shot tone-808
+turn 0 1
+turn 0 1
+turn 0 1
+wait 500
+shot tone-303
+tap 5
+wait 400
+shot lfo-303

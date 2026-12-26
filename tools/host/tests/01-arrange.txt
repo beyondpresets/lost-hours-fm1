@@ -1,0 +1,79 @@
+# Lost Hours: start screen, the ARRANGE page in every mode, mute, piano roll, menus.
+startup 600
+shot boot
+wait 3000
+tap 9
+wait 300
+turn 0 1
+turn 0 1
+tap 9
+wait 300
+tap 12
+wait 900
+tap 12
+wait 2500
+shot live
+tap 12
+wait 1500
+shot playing
+button 8 1
+turn 2 1
+wait 100
+shot mode
+button 8 0
+wait 1000
+shot rhythm
+button 6 1
+wait 700
+turn 2 1
+wait 200
+shot edit
+button 6 0
+wait 1000
+turn 0 1
+turn 0 1
+wait 300
+shot track3
+turn 6 1
+wait 200
+shot preset
+wait 1200
+tap 0
+wait 900
+shot mute
+tap 0
+wait 700
+tap 8
+wait 1200
+shot roll
+turn 0 1
+wait 600
+shot roll-acid
+turn 0 1
+turn 0 1
+wait 900
+shot roll-dx7
+tap 8
+wait 900
+tap 9
+wait 400
+shot menu
+turn 0 1
+turn 0 1
+tap 9
+wait 400
+shot templates
+tap 8
+wait 400
+tap 9
+wait 300
+turn 0 1
+turn 0 1
+turn 0 1
+tap 9
+wait 300
+shot new
+tap 8
+tap 8
+wait 400
+shot home

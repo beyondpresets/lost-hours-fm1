@@ -1,12 +1,13 @@
-# HYPNOTIC MIKE: build the firmware and the installer site in the cloud (GitHub Actions).
+# LOST HOURS: build the firmware and the installer site in the cloud (GitHub Actions).
 # Runs on every push to main, or by hand: Actions > build > Run workflow.
-# Result: the "HYPNOTIC MIKE" download (firmware, installer, checksum) and, if GitHub Pages
+# Result: the "LOST HOURS" download (firmware, installer, checksum) and, if GitHub Pages
 # is set to "GitHub Actions", the live site with a ready installer.
 name: build
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -23,7 +24,7 @@ jobs:
         timeout-minutes: 40
         run: ./tools/ci/Install-JieLi.ps1
 
-      - name: Build HYPNOTIC MIKE (firmware + installer + site)
+      - name: Build LOST HOURS (firmware + installer + site)
         shell: pwsh
         timeout-minutes: 30
         run: |
@@ -40,7 +41,7 @@ jobs:
           $all = & $nm --print-size --size-sort --radix=d $elf
           Write-Host '--- 100 largest symbols ---'
           $all | Select-Object -Last 100 | ForEach-Object { Write-Host $_ }
-          Write-Host '--- HYPNOTIC MIKE / screen symbols ---'
+          Write-Host '--- LOST HOURS / screen symbols ---'
           $all | Select-String 'hlv|boot_draw|screen|paint|draw|text|glyph|font' | Select-Object -Last 80 | ForEach-Object { Write-Host $_ }
 
       - name: App size and heap report
@@ -69,6 +70,7 @@ jobs:
 
   pages:
     needs: build
+    if: github.ref == 'refs/heads/main' # pull requests build, only main goes live
     runs-on: ubuntu-latest
     permissions:
       pages: write

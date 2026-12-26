@@ -1,17 +1,17 @@
-# TRIBAL MIKE – firmware dla M-VAVE FM-1 (faza 1)
+# Lost Hours – firmware dla M-VAVE FM-1 (faza 1)
 
-Wersja HASTA LA VISTA w stylu dwukolorowego ekranu klasycznego telefonu: zielonkawe tło LCD, ciemne piksele,
-ekran startowy z paskami zasięgu i baterii. Bez logo i nazwy producenta telefonu. Funkcje są identyczne jak w HASTA LA VISTA.
+Wersja HASTA LA VISTA w stylu Fala 240 (Beyond Presets): duże litery, pięć mocnych kolorów,
+ekran startowy z ośmiornicą. Dawniej TRIBAL MIKE i HYPNOTIC MIKE. Funkcje są identyczne jak w HASTA LA VISTA.
 
 Fork FM1 Open V14. Silnik dźwięku i sekwencer pozostają oryginalne (zamknięta biblioteka M-VAVE),
-więc timing jest dokładny. TRIBAL MIKE dodaje własny ekran ARRANGE, monochromatyczny wygląd i ekran startowy.
+więc timing jest dokładny. Lost Hours dodaje własny ekran ARRANGE, wygląd Fala 240 i ekran startowy.
 
 ## Co się zmieniło w kodzie
 
 | Plik | Zmiana |
 |---|---|
 | `app/hlv.inc` | **Nowy.** Cały moduł ARRANGE (wspólny z HASTA LA VISTA): ekran ARRANGE, 4 tryby, parametry, edycja USER, animacje. |
-| `app/screen.c` | Małe haki: paleta LCD (BACK/TEXT/DIM/PANEL), nowa strona `HLV`, ekran startowy, SEQ otwiera ARRANGE, start na ARRANGE. |
+| `app/screen.c` | Małe haki: ekrany Fala 240, nowa strona `HLV`, ekran startowy, SEQ otwiera ARRANGE, start na ARRANGE. |
 
 Wszystkie oryginalne funkcje FM1 Open zostają (HOME, edycja kroków, FM, mikser, projekty, MIDI, Bluetooth).
 
@@ -30,7 +30,7 @@ Wszystkie oryginalne funkcje FM1 Open zostają (HOME, edycja kroków, FM, mikser
 | Tryb | K2 | K3 | K4 |
 |---|---|---|---|
 | RHYTHM | HITS (euklidesowe rozłożenie; w lewo do końca = ORIG) | ROTATE | MUTATE (lewo ERODE, prawo EVOLVE, środek HOLD) |
-| GROOVE | GATE (tylko ścieżki melodyczne) | SWING (globalny) | CHANCE (100% … 12%) |
+| GROOVE | GATE (tylko ścieżki melodyczne) | SWING (globalny) | PROB (100% … 12%) |
 | SPACE | CUTOFF (bez DX7) | PUNCH (decay ADSR, tylko DX7) | THROW (delay send na czas kręcenia) |
 | USER | własny wybór z 11 parametrów | | |
 

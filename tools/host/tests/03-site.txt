@@ -1,0 +1,48 @@
+# The pictures on the website (docs/assets): the modes, solo and a new knob map.
+startup 600
+wait 3000
+tap 9
+wait 300
+turn 0 1
+turn 0 1
+tap 9
+wait 300
+tap 12
+wait 1600
+turn 0 1
+turn 0 1
+wait 700
+shot live
+button 8 1
+turn 2 1
+button 8 0
+wait 1100
+turn 2 4
+wait 400
+shot rhythm
+button 8 1
+turn 2 1
+button 8 0
+wait 1100
+turn 5 -3
+wait 500
+shot groove
+button 8 1
+turn 2 1
+wait 200
+shot slider
+button 8 0
+turn 0 1
+turn 0 1
+wait 1200
+shot space
+button 6 1
+wait 700
+turn 3 2
+wait 200
+shot map-edit
+button 6 0
+wait 1300
+tap 1
+wait 900
+shot solo
