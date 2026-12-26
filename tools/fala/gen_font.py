@@ -31,6 +31,60 @@ def contours(font, ch):
             out.append(cur)
     return font['hmtx'][cmap[ord(ch)]][0] / em, [[(x / em, y / em, o) for x, y, o in c] for c in out]
 
+def refit(c, tol):
+    """The same outline with as few quadratic curves as the tolerance (in em) allows."""
+    import numpy as np
+    n = len(c)
+    k = next((i for i in range(n) if c[i][2]), None)
+    if k is None: return c
+    c = c[k:] + c[:k] + [c[k]]
+    pts, i = [c[0][:2]], 1                       # dense polyline; hard[i]: a corner or a line end
+    segs, at = [], c[0][:2]
+    while i < len(c):
+        if c[i][2]: segs.append((at, None, c[i][:2])); at = c[i][:2]; i += 1; continue
+        q, e = c[i][:2], c[i + 1]
+        if e[2]: end = e[:2]; i += 2
+        else: end = ((q[0] + e[0]) / 2, (q[1] + e[1]) / 2); i += 1
+        segs.append((at, q, end)); at = end
+    segs = [g for g in segs if abs(g[0][0] - g[2][0]) + abs(g[0][1] - g[2][1]) > 1e-6]
+    def ang(a, b): return np.arctan2(b[1] - a[1], b[0] - a[0])
+    ins = [ang(g[1] or g[0], g[2]) for g in segs]; outs = [ang(g[0], g[1] or g[2]) for g in segs]
+    m = len(segs)
+    corner = [abs((outs[i] - ins[i - 1] + np.pi) % (2 * np.pi) - np.pi) > .35 or (segs[i][1] is None) != (segs[i - 1][1] is None) for i in range(m)]
+    if not any(corner): corner[0] = True
+    first = corner.index(True)
+    segs, corner = segs[first:] + segs[:first], corner[first:] + corner[:first]
+    out, i = [], 0
+    while i < m:
+        j = i + 1
+        while j < m and not corner[j]: j += 1
+        run = segs[i:j]; i = j
+        if run[0][1] is None and len(run) == 1: out.append((*run[0][0], 1)); continue
+        p = [run[0][0]]
+        for a, q, b in run:
+            for t in np.linspace(0, 1, 13)[1:]:
+                p.append(b if q is None else tuple((1 - t) ** 2 * a[d] + 2 * t * (1 - t) * q[d] + t * t * b[d] for d in (0, 1))) if q is not None or t == 1 else None
+        p = np.array(p); lo = 0
+        while lo < len(p) - 1:
+            best = None
+            for hi in range(len(p) - 1, lo, -1):
+                w = p[lo:hi + 1]
+                L = np.r_[0, np.cumsum(np.hypot(*np.diff(w, axis=0).T))]; t = L / L[-1]
+                if len(w) < 3: best = (hi, None); break
+                for _ in range(3):
+                    b = 2 * t * (1 - t); base = np.outer((1 - t) ** 2, w[0]) + np.outer(t ** 2, w[-1])
+                    q = (b[:, None] * (w - base)).sum(0) / (b ** 2).sum()
+                    dense = np.linspace(0, 1, 60); cur = np.outer((1 - dense) ** 2, w[0]) + np.outer(2 * dense * (1 - dense), q) + np.outer(dense ** 2, w[-1])
+                    d2 = ((w[:, None] - cur[None]) ** 2).sum(2); t = dense[d2.argmin(1)]; t[0], t[-1] = 0, 1
+                if d2.min(1).max() ** .5 <= tol: best = (hi, q); break
+            hi, q = best
+            out.append((*p[lo], 1))
+            if q is not None: out.append((*q, 0))
+            lo = hi
+    return out if len(out) < n else c[:-1]
+
+FIT = 0
+LOOSE = 2  # units of 1/200 em an outline may move to save a point
 def tidy(c):
     """Quantise, start on the curve, drop repeated, collinear and implied points."""
     if not any(p[2] for p in c):
@@ -46,15 +100,17 @@ def tidy(c):
         changed = False
         for i in range(1, len(q)):
             a, b, d = q[i - 1], q[i], q[(i + 1) % len(q)]
+            if LOOSE > 2 and b[2] and a[2] and abs(a[0] - b[0]) + abs(a[1] - b[1]) <= LOOSE - 1:
+                q.pop(i); changed = True; break
             if not b[2]: continue
             if a[2] and d[2] and abs((b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0])) <= max(abs(d[0] - a[0]), abs(d[1] - a[1])) * .5:
                 q.pop(i); changed = True; break
-            if not a[2] and not d[2] and abs(a[0] + d[0] - 2 * b[0]) <= 2 and abs(a[1] + d[1] - 2 * b[1]) <= 2:
+            if not a[2] and not d[2] and abs(a[0] + d[0] - 2 * b[0]) <= LOOSE * 2 - 2 and abs(a[1] + d[1] - 2 * b[1]) <= LOOSE * 2 - 2:
                 q.pop(i); changed = True; break
     return q
 
 def pack(adv, cs):
-    cs = [q for q in (tidy(c) for c in cs) if len(q) > 2]
+    cs = [q for q in (tidy(refit(c, FIT) if FIT else c) for c in cs) if len(q) > 2]
     d = [min(255, round(adv * U)), len(cs)]
     for q in cs:
         assert len(q) < 256, len(q)
@@ -90,8 +146,8 @@ def table(name, glyphs):
     lines.append('static const fa_font %s = {"%s", %s_start, %s_data};' % (name, chars, name, name))
     return '\n'.join(lines), len(data) + 2 * len(starts) + len(glyphs) + 13
 
-ap = argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('--asimovian', default=''); ap.add_argument('--hanken', default=''); ap.add_argument('--icons')
-a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('--asimovian', default=''); ap.add_argument('--hanken', default=''); ap.add_argument('--icons'); ap.add_argument('--loose', type=int, default=2); ap.add_argument('--fit', type=float, default=0)
+a = ap.parse_args(); LOOSE = a.loose; FIT = a.fit
 A, H = TTFont(HERE + '/asimovian.woff2'), TTFont(HERE + '/hanken700.woff2')
 parts, total = [], 0
 for name, font, chars in (('fa_name', A, a.asimovian), ('fa_label', H, a.hanken)):

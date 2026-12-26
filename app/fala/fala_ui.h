@@ -5,6 +5,12 @@
 #define FALA_UI_H
 #include "fala.h"
 
+/* Names use Asimovian; one with a letter that this app did not pack uses Hanken. */
+static __attribute__((unused)) const fa_font *fa_face(const char *s)
+{
+    for (; *s; ++s) if (*s != ' ' && !strchr(fa_name.chars, *s)) return &fa_label;
+    return &fa_name;
+}
 /* The yellow name bar, x 4 to 4 + w, y 4 to 48. right may be 0. */
 static __attribute__((noinline, unused)) void fa_bar(int w, const char *name, const char *right)
 {
@@ -13,8 +19,10 @@ static __attribute__((noinline, unused)) void fa_bar(int w, const char *name, co
     fa_box(4, 4, w, 44, 14, FA_YELLOW);
     fa_nice(line, name, sizeof line);
     int room = w - 20 - (right ? fa_width(&fa_label, 20, right) + 8 : 0), size = 28;
-    while (size > 20 && fa_width(&fa_name, size, line) > room) size -= 2;
-    fa_text(&fa_name, size, 14, 36, line, FA_INK, 0);
+    const fa_font *face = fa_face(line);
+    if (face == &fa_label) size = 24;
+    while (size > 18 && fa_width(face, size, line) > room) size -= 2;
+    fa_text(face, size, 14, 36, line, FA_INK, 0);
     if (right) fa_text(&fa_label, 20, w - 6, 34, right, FA_INK, 2);
 }
 /* A message in the place of the name bar. */
@@ -34,6 +42,7 @@ static __attribute__((noinline, unused)) void fa_chip(unsigned i, const char *la
     fa_box(x, y, 114, 29, 0, FA_INK);
     fa_box(x, y, 114, 29, 10, color);
     fa_nice(line, label, sizeof line);
+    if (!strcmp(value, "OFF")) value = "Off";
     int big = fa_width(&fa_label, 20, value) > 66 ? 18 : 20, room = 96 - fa_width(&fa_label, big, value);
     for (unsigned n = (unsigned)strlen(line); n && fa_width(&fa_label, 18, line) > room;) line[--n] = 0; /* cut the name, never the value */
     if (strlen(line) < 3U && strlen(label) > 2U) line[0] = 0;

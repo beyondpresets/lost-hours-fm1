@@ -67,7 +67,7 @@ static void pg_word(const char *word, const char *line, uint16_t color)
     paint_fill(0, PG_TOP, 240, PG_H, BACK);
     fa_box(4, PG_TOP, 232, PG_H, 18, color);
     fa_nice(nice, word, sizeof nice);
-    fa_text(&fa_name, 36, 120, PG_TOP + (line[0] ? 58 : 70), nice, FA_INK, 1);
+    fa_text(fa_face(nice), 36, 120, PG_TOP + (line[0] ? 58 : 70), nice, FA_INK, 1);
     fa_nice(nice, line, sizeof nice);
     fa_text(&fa_label, 20, 120, PG_TOP + 92, nice, FA_INK, 1);
 }

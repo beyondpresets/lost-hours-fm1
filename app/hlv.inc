@@ -697,7 +697,7 @@ static void hlv_draw_box(void)
     fa_nice(nice, top, sizeof nice);
     fa_text(&fa_label, 20, 120, 80, nice, FA_INK, 1);
     fa_nice(nice, mid, sizeof nice);
-    fa_text(&fa_name, 36, 120, 120, nice, FA_INK, 1);
+    fa_text(fa_face(nice), 32, 120, 120, nice, FA_INK, 1);
     fa_text(&fa_label, 18, 120, 150, line, FA_INK, 1);
     if (kind == HLV_NOTE_MODE)
         for (unsigned i = 0; i < HLV_MODES; ++i) fa_box(72 + (int)i * 25, i == hlv_mode ? 137 : 142, 21, i == hlv_mode ? 16 : 6, 3, FA_INK);
