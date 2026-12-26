@@ -4,12 +4,12 @@
 
 **Tribal hypnotic techno firmware for the M-VAVE FM-1, part of Beyond Presets. Formerly Tribal Mike.**
 
-[![build](https://github.com/orion-musica/3310_FM-1/actions/workflows/build.yml/badge.svg)](https://github.com/orion-musica/3310_FM-1/actions/workflows/build.yml)
+[![build](https://github.com/beyondpresets/lost-hours-fm1/actions/workflows/build.yml/badge.svg)](https://github.com/beyondpresets/lost-hours-fm1/actions/workflows/build.yml)
 ![license](https://img.shields.io/badge/license-GPL--3.0%20%2B%20SDK%20exception-2f2d28)
 ![device](https://img.shields.io/badge/device-M--VAVE%20FM--1-2f2d28)
 ![version](https://img.shields.io/badge/version-1.4.0-2f2d28)
 
-[**Website & web installer**](https://orion-musica.github.io/3310_FM-1/) ·
+[**Website & web installer**](https://beyondpresets.github.io/lost-hours-fm1/) ·
 [Install](#installation) ·
 [Manual](#using-lost-hours) ·
 [Build](#building-from-source) ·
@@ -264,7 +264,7 @@ The symbol belongs to the track number, not to the sound: change the preset and 
 
 ### Install with the web installer
 
-1. Open the [**installer page**](https://orion-musica.github.io/3310_FM-1/install/). Its ready check
+1. Open the [**installer page**](https://beyondpresets.github.io/lost-hours-fm1/install/). Its ready check
    should show **READY**.
 2. Switch the FM-1 on, connect it, press **START INSTALLER** and then **Connect device**. Allow MIDI and
    SysEx when the browser asks.
@@ -276,7 +276,7 @@ The symbol belongs to the track number, not to the sound: change the preset and 
 
 Each build also comes as a single offline HTML installer (`flasher.html`) and as a bare firmware
 package (`HYPNOTIC-MIKE.fwsc`) with its SHA-256 checksum. You find them in the
-[Actions](https://github.com/orion-musica/3310_FM-1/actions) artifacts and on the website.
+[Actions](https://github.com/beyondpresets/lost-hours-fm1/actions) artifacts and on the website.
 
 ### Going back to stock
 
@@ -406,7 +406,7 @@ $env:FM1_PI32_TOOLCHAIN = 'C:\JL\pi32'
 .\sdk\Build.ps1 -FirmwareOnly -Toolchain $env:FM1_PI32_TOOLCHAIN
 
 # Distribution package + website in docs\
-$env:FM1_SOURCE_URL = 'https://github.com/orion-musica/3310_FM-1/archive/refs/heads/main.zip'
+$env:FM1_SOURCE_URL = 'https://github.com/beyondpresets/lost-hours-fm1/archive/refs/heads/main.zip'
 .\tools\Make-Site.ps1
 ```
 
@@ -492,7 +492,7 @@ in the firmware today.** The other screens use FM1 Open's own pages for now.
 
 ## Contributing
 
-Bug reports and ideas are welcome in [Issues](https://github.com/orion-musica/3310_FM-1/issues). For a
+Bug reports and ideas are welcome in [Issues](https://github.com/beyondpresets/lost-hours-fm1/issues). For a
 bug, please include:
 
 - what you did and what you expected;
