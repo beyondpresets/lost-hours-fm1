@@ -4,30 +4,16 @@
 #include "version.h"
 #include "fm1_engine_control.h"
 #include <string.h>
+/* FALA 240 colours; pages without their own Fala layout use them too. */
 enum {
-    /* HYPNOTIC MIKE: two-tone monochrome LCD. Light green-grey ground, dark pixels. */
-    BACK = 0xc79b,   /* LCD ground  #c7f0d8 */
-    PANEL = 0xaeb7,  /* off cells   #aed4ba */
-    TEXT = 0x4287,   /* pixels      #43523d */
-    ACCENT = 0x4287,
-    DIM = 0x8531,    /* half tone   #87a68e */
-    GREEN = 0x4287,
-    AMBER = 0x4287
+    BACK = 0x3165,   /* ink    #2f2d28 */
+    PANEL = 0x5aca,  /* slate  #5e5b52 */
+    TEXT = 0xffdd,   /* cream  #fffcf0 */
+    ACCENT = 0xefcb, /* lime   #eefc57 */
+    DIM = 0xd6b8,    /* grey   #d9d5c6 */
+    GREEN = 0xefcb,
+    AMBER = 0xfeab   /* yellow #fcd757 */
 };
-/* Five columns per glyph, bit 0 at the top. Digits followed by uppercase. */
-static const uint8_t font[36][5] = {
-    {0x3e, 0x51, 0x49, 0x45, 0x3e}, {0, 0x42, 0x7f, 0x40, 0},       {0x42, 0x61, 0x51, 0x49, 0x46},
-    {0x21, 0x41, 0x45, 0x4b, 0x31}, {0x18, 0x14, 0x12, 0x7f, 0x10}, {0x27, 0x45, 0x45, 0x45, 0x39},
-    {0x3c, 0x4a, 0x49, 0x49, 0x30}, {0x01, 0x71, 0x09, 0x05, 0x03}, {0x36, 0x49, 0x49, 0x49, 0x36},
-    {0x06, 0x49, 0x49, 0x29, 0x1e}, {0x7e, 0x11, 0x11, 0x11, 0x7e}, {0x7f, 0x49, 0x49, 0x49, 0x36},
-    {0x3e, 0x41, 0x41, 0x41, 0x22}, {0x7f, 0x41, 0x41, 0x22, 0x1c}, {0x7f, 0x49, 0x49, 0x49, 0x41},
-    {0x7f, 0x09, 0x09, 0x09, 0x01}, {0x3e, 0x41, 0x49, 0x49, 0x7a}, {0x7f, 0x08, 0x08, 0x08, 0x7f},
-    {0, 0x41, 0x7f, 0x41, 0},       {0x20, 0x40, 0x41, 0x3f, 0x01}, {0x7f, 0x08, 0x14, 0x22, 0x41},
-    {0x7f, 0x40, 0x40, 0x40, 0x40}, {0x7f, 0x02, 0x0c, 0x02, 0x7f}, {0x7f, 0x04, 0x08, 0x10, 0x7f},
-    {0x3e, 0x41, 0x41, 0x41, 0x3e}, {0x7f, 0x09, 0x09, 0x09, 0x06}, {0x3e, 0x41, 0x51, 0x21, 0x5e},
-    {0x7f, 0x09, 0x19, 0x29, 0x46}, {0x46, 0x49, 0x49, 0x49, 0x31}, {0x01, 0x01, 0x7f, 0x01, 0x01},
-    {0x3f, 0x40, 0x40, 0x40, 0x3f}, {0x1f, 0x20, 0x40, 0x20, 0x1f}, {0x3f, 0x40, 0x38, 0x40, 0x3f},
-    {0x63, 0x14, 0x08, 0x14, 0x63}, {0x07, 0x08, 0x70, 0x08, 0x07}, {0x61, 0x51, 0x49, 0x45, 0x43}};
 /* Compose the final pixels before touching the LCD. Sixteen rows cost 7,680
  * bytes; unchanged bands and unchanged horizontal margins are not transferred.
  * A page change never exposes the temporary background clear on the panel. */
@@ -64,64 +50,9 @@ static __attribute__((noinline)) void paint_fill(unsigned x, unsigned y, unsigne
         for (unsigned col = x; col < right; ++col)
             paint_pixels[(row - paint_top) * (paint_end - paint_x) + col - paint_x] = color;
 }
-static const uint8_t punctuation[][6] = {
-    {45,8,8,8,8,8}, {47,0x60,0x18,6,1,0}, {43,8,8,0x3e,8,8},
-    {35,0x14,0x7f,0x14,0x7f,0x14}, {37,0x63,0x13,8,0x64,0x63},
-    {62,0x41,0x22,0x14,8,0}, {63,2,1,0x51,9,6},
-    {33,0,0,0x5f,0,0}, {34,0,7,0,7,0}, {36,0x24,0x2a,0x7f,0x2a,0x12},
-    {38,0x36,0x49,0x55,0x22,0x50}, {39,0,5,3,0,0}, {40,0,0x1c,0x22,0x41,0},
-    {41,0,0x41,0x22,0x1c,0}, {42,0x14,8,0x3e,8,0x14}, {44,0,0x50,0x30,0,0},
-    {46,0,0x60,0x60,0,0}, {58,0,0x36,0x36,0,0}, {59,0,0x56,0x36,0,0},
-    {60,8,0x14,0x22,0x41,0}, {61,0x14,0x14,0x14,0x14,0x14},
-    {64,0x32,0x49,0x79,0x41,0x3e}, {91,0,0x7f,0x41,0x41,0},
-    {92,1,6,0x18,0x60,0}, {93,0,0x41,0x41,0x7f,0}, {94,4,2,1,2,4},
-    {95,0x40,0x40,0x40,0x40,0x40}, {96,0,1,2,4,0}, {123,0,8,0x36,0x41,0},
-    {124,0,0,0x7f,0,0}, {125,0,0x41,0x36,8,0}, {126,8,4,8,0x10,8}
-};
-static void text(unsigned x, unsigned y, const char *s, unsigned scale, uint16_t color,
-                 uint16_t background)
-{
-    if (!s || !scale || scale > 4 || x >= FM1_SCREEN_WIDTH ||
-        y >= FM1_SCREEN_HEIGHT || 7U * scale > FM1_SCREEN_HEIGHT - y) return;
-    unsigned w = 6U * scale, h = 7U * scale;
-    if (paint_rendering && (y >= paint_top + PAINT_ROWS || y + h <= paint_top)) return;
-    if (!paint_rendering) {
-        unsigned n = (unsigned)strlen(s), available = (FM1_SCREEN_WIDTH - x) / w;
-        if (n > available) n = available;
-        if (n) paint_mark(x, y, n * w, h);
-        return;
-    }
-    for (; *s && x + w <= FM1_SCREEN_WIDTH; ++s, x += w) {
-        if (x >= paint_end) break;
-        if (x + w <= paint_x) continue;
-        char letter = *s >= 'a' && *s <= 'z' ? (char)(*s - 'a' + 'A') : *s;
-        static const uint8_t blank[5] = {0};
-        const uint8_t *shape = blank;
-        if (*s >= '0' && *s <= '9')
-            shape = font[*s - '0'];
-        else if (letter >= 'A' && letter <= 'Z')
-            shape = font[10 + letter - 'A'];
-        else if (*s != ' ')
-            for (unsigned i = 0; i < sizeof punctuation / sizeof punctuation[0]; ++i)
-                if ((uint8_t)*s == punctuation[i][0]) {
-                    shape = punctuation[i] + 1;
-                    break;
-                }
-        unsigned first_row = y < paint_top ? paint_top : y;
-        unsigned end_row = y + h < paint_top + PAINT_ROWS ? y + h : paint_top + PAINT_ROWS;
-        unsigned first_col = x < paint_x ? paint_x : x;
-        unsigned end_col = x + w < paint_end ? x + w : paint_end;
-        unsigned stride = paint_end - paint_x;
-        for (unsigned row = first_row; row < end_row; ++row) {
-            unsigned mask = 1U << ((row - y) / scale);
-            uint16_t *pixel = paint_pixels + (row - paint_top) * stride + first_col - paint_x;
-            for (unsigned col = first_col; col < end_col; ++col) {
-                unsigned column = (col - x) / scale;
-                *pixel++ = column < 5U && (shape[column] & mask) ? color : background;
-            }
-        }
-    }
-}
+#define FA_MARKING (!paint_rendering)
+#define FA_MARK paint_mark
+#include "fala/fala_ui.h"
 /* Eight tracks stay visible on HOME. SEQ maps the sixteen white keys to one
  * quarter of the 64-step pattern. All drawing and edits run on app_control. */
 enum { OVERVIEW, STEPS, FM_EDIT, FM_ENV, FM_LFO, TONE_EDIT, MIX, BLE, PROJECT, NAME, EFFECTS, SOURCE, ACTIONS, STEP_EDIT, RHYTHM, FM_QUICK, PRESET_BROWSER, ARP_EDIT, STARTUP, HLV, FILES };
@@ -130,8 +61,9 @@ enum { OCT_DOWN, OCT_UP, FX, SCL, ENV, LFO, EDIT, GLO, HOME, SAVE, ARP, SEQ, PLA
 /* HYPNOTIC MIKE ARRANGE page (hlv.inc). */
 struct groove_view;
 static void hlv_init(void);
+static unsigned hlv_box_active(void);
 static void hlv_draw(const struct groove_view v[8]);
-static const uint16_t colors[8] = {0x4287, 0x4287, 0x4287, 0x4287, 0x4287, 0x4287, 0x4287, 0x4287}; /* HYPNOTIC MIKE: one ink */
+static const uint16_t colors[8] = {FA_CORAL, FA_YELLOW, FA_ORANGE, FA_CREAM, FA_CORAL, FA_YELLOW, FA_ORANGE, FA_CREAM};
 static const uint8_t white_keys[16] = {0, 2, 4, 6, 7, 9, 11, 12, 14, 16, 18, 19, 21, 23, 24, 26};
 /* FM1 EDIT key IDs 15,17,19,22,24,27,29,31,34,36 minus 14. */
 static const uint8_t edit_keys[10] = {1, 3, 5, 8, 10, 13, 15, 17, 20, 22};
@@ -140,7 +72,7 @@ static const struct fm_page {
     uint8_t parameter[4], per_operator;
 } fm_pages[] = {
     /* Preserve the FM edit page and knob order. */
-    {"TUNE/LVL", {"DETUNE", "COARSE", "FINE", "OUT LVL"}, {20, 18, 19, 16}, 1},
+    {"TUNING", {"DETUNE", "COARSE", "FINE", "LEVEL"}, {20, 18, 19, 16}, 1},
     {"OP RATES", {"RATE 1", "RATE 2", "RATE 3", "RATE 4"}, {0, 1, 2, 3}, 1},
     {"OP LEVELS", {"LEVEL 1", "LEVEL 2", "LEVEL 3", "LEVEL 4"}, {4, 5, 6, 7}, 1},
     {"SENS/OSC", {"AM SENS", "VELOC", "MODE", ""}, {14, 15, 17, 255}, 1},
@@ -148,9 +80,9 @@ static const struct fm_page {
     {"CURVES", {"L CURVE", "R CURVE", "RATE SC", ""}, {11, 12, 13, 255}, 1},
     {"PITCH RATES", {"RATE 1", "RATE 2", "RATE 3", "RATE 4"}, {126, 127, 128, 129}, 0},
     {"PITCH LEVELS", {"LEVEL 1", "LEVEL 2", "LEVEL 3", "LEVEL 4"}, {130, 131, 132, 133}, 0},
-    {"COMMON", {"ALG", "FDBACK", "OSC SYNC", "TRANS"}, {134, 135, 136, 144}, 0},
-    {"LFO", {"WAVE", "SPEED", "PMD", "AMD"}, {142, 137, 139, 140}, 0},
-    {"LFO MOD", {"DELAY", "P SENS", "LFO SYNC", "OSC SYNC"}, {138, 143, 141, 136}, 0}};
+    {"COMMON", {"ALG", "FEEDB", "OSC", "TRANS"}, {134, 135, 136, 144}, 0},
+    {"LFO wave", {"WAVE", "SPEED", "P mod", "A mod"}, {142, 137, 139, 140}, 0},
+    {"LFO mod", {"DELAY", "P SENS", "SYNC", "OSC"}, {138, 143, 141, 136}, 0}};
 static const char *const source_names[] = {"DX7 FM", "BASS 303", "DRUM 808", "PSG", "PLUCK", "SAMPLER"};
 static const char *const actions[] = {"STEP DETAILS", "RHYTHM / RECORD", "COPY STEP", "COPY PAGE", "COPY TRACK",
     "PASTE STEP", "PASTE PAGE", "PASTE TRACK", "CLEAR STEP", "CLEAR PAGE", "CLEAR TRACK",
@@ -166,7 +98,6 @@ static unsigned music_page, subpage_return, project_return, rec_before_press, ef
 static unsigned seq_page, arp_page;
 static unsigned boot_active, boot_phase;
 static uint32_t boot_started;
-static const char *const seq_pages[] = {"1/8 BASIC", "2/8 STEP DETAILS", "3/8 RHYTHM/REC", "4/8 LOCKS", "5/8 SYNC / LOOP", "6/8 MIDI TRACK", "7/8 MIDI ROUTING", "8/8 TRACK ROLE"};
 static unsigned rec_down, rec_used;
 static uint32_t rec_ms;
 static int octave;
@@ -211,6 +142,8 @@ static uint32_t arp_ms;
 static char project_stored[13];
 static int project_stored_result;
 static uint32_t project_drawn_revision;
+/* The four names of the list on screen. */
+static char preset_names[4][13];
 static void project_refresh(void)
 {
     if (project_factory) {
@@ -224,6 +157,11 @@ static void project_refresh(void)
 }
 static void preset_refresh(void)
 {
+    for (unsigned i = 0; i < 4; ++i) {
+        project_slot = (preset_slot & ~3U) + i; project_factory = preset_bank;
+        project_refresh();
+        memcpy(preset_names[i], project_stored_result ? "-           " : project_stored, 13);
+    }
     project_slot = preset_slot;
     project_factory = preset_bank;
     project_refresh();
@@ -351,14 +289,6 @@ static __attribute__((noinline)) void decimal(char out[12], int value, unsigned 
         n /= 10;
     }
 }
-/* Share numeric painting across pages instead of expanding it at every call. */
-static __attribute__((noinline)) void number(unsigned x, unsigned y, int value, unsigned digits, unsigned scale,
-                   uint16_t foreground, uint16_t background)
-{
-    char out[12];
-    decimal(out, value, digits);
-    text(x, y, out, scale, foreground, background);
-}
 static void note_name(unsigned note, char out[12])
 {
     static const char names[] = "CCDDEFFGGAAB";
@@ -378,50 +308,12 @@ static uint32_t signature(uint32_t seed, const void *bytes, unsigned n)
         seed = seed * 33U + p[i];
     return seed;
 }
-static void frame(unsigned x, unsigned y, unsigned w, unsigned h, uint16_t color)
-{
-    paint_fill(x, y, w, 1, color);
-    paint_fill(x, y + h - 1, w, 1, color);
-    paint_fill(x, y, 1, h, color);
-    paint_fill(x + w - 1, y, 1, h, color);
-}
-static void line(int x, int y, int end_x, int end_y, uint16_t color)
-{
-    if (paint_rendering && ((y < end_y ? y : end_y) >= (int)(paint_top + PAINT_ROWS) ||
-        (y > end_y ? y : end_y) < (int)paint_top)) return;
-    /* Algorithm wires are axis-aligned: one LCD window covers the whole wire. */
-    if (x == end_x) {
-        paint_fill((unsigned)x, (unsigned)(y < end_y ? y : end_y), 1,
-                        (unsigned)(y < end_y ? end_y - y + 1 : y - end_y + 1), color);
-        return;
-    }
-    if (y == end_y) {
-        paint_fill((unsigned)(x < end_x ? x : end_x), (unsigned)y,
-                        (unsigned)(x < end_x ? end_x - x + 1 : x - end_x + 1), 1, color);
-        return;
-    }
-    int dx = end_x > x ? end_x - x : x - end_x, dy = end_y > y ? y - end_y : end_y - y;
-    int sx = x < end_x ? 1 : -1, sy = y < end_y ? 1 : -1, error = dx + dy;
-    for (;;) {
-        paint_fill((unsigned)x, (unsigned)y, 1, 1, color);
-        if (x == end_x && y == end_y)
-            break;
-        int twice = 2 * error;
-        if (twice >= dy) {
-            error += dy;
-            x += sx;
-        }
-        if (twice <= dx) {
-            error += dx;
-            y += sy;
-        }
-    }
-}
 #ifdef FM1_HOST_TEST
 static char web_knobs[4][2][16];
 #endif
-static void knob(unsigned col, const char *label, const char *value, uint16_t color)
+static void knob_note(unsigned col, const char *label, const char *value)
 {
+    (void)col; (void)label; (void)value;
 #ifdef FM1_HOST_TEST
     if (col < 4) {
         memset(web_knobs[col], 0, sizeof web_knobs[col]);
@@ -431,79 +323,21 @@ static void knob(unsigned col, const char *label, const char *value, uint16_t co
         memcpy(web_knobs[col][1], value, n);
     }
 #endif
-    if (paint_rendering && (paint_top >= 227 || paint_top + PAINT_ROWS <= 195)) return;
-    uint32_t sig =
-        signature(signature(color, label, (unsigned)strlen(label)), value, (unsigned)strlen(value));
-    if (cache->foot_cache[col] == sig)
-        return;
-    cache->foot_cache[col] = sig;
-    unsigned x = 6 + 59 * col;
-    paint_fill(x, 195, 54, 32, BACK);
-    paint_fill(x, 195, 54, 2, color);
-    text(x, 200, label, 1, TEXT, BACK);
-    text(x, 212, value, strlen(value) <= 4 ? 2 : 1, color, BACK);
 }
-static __attribute__((noinline)) void header(const struct groove_view *v)
+static __attribute__((noinline)) void knob(unsigned col, const char *label, const char *value, uint16_t color)
 {
-    if (paint_rendering && paint_top >= 30) return;
-    unsigned paused = !v->playing && !groove_sequence_rewound();
-    unsigned count = (groove_sequence_count_in() + 3U) / 4U;
-    if (count > 4) count = 4;
-    uint32_t sig = v->tempo | ((uint32_t)v->play_step << 10) |
-        ((uint32_t)v->playing << 16) | (writing << 17) |
-        ((uint32_t)v->clock_mode << 18) | ((uint32_t)v->clock_state << 19) | (step_follow << 22) | (groove_arp_enabled(track) << 23) |
-        ((uint32_t)(v->sequence_length >> 4) << 24) | (groove_project_dirty() << 27) | (paused << 28) | (count << 29);
-    if (sig == cache->header_cache)
-        return;
-    uint32_t previous = cache->header_cache, changed = sig ^ previous;
-    unsigned first = previous == ~0U;
-    cache->header_cache = sig;
-    if (first) {
-        paint_fill(0, 0, 240, 30, BACK);
-        text(122, 7, "/", 1, DIM, BACK);
-    }
-    if (first || (changed & (1U << 27)))
-        text(165, 19, groove_project_dirty() ? "*" : " ", 1, AMBER, BACK);
-    if (first || (changed & (7U << 24)))
-        number(128, 7, v->sequence_length, 2, 1, DIM, BACK);
-    /* Fixed-width glyphs replace their own background; a moving playhead
-     * only updates its two digits and, at a page boundary, two indicators. */
-    if (first || (changed & 1023U)) {
-        if (v->clock_mode && !v->tempo)
-            text(8, 8, "---", 2, DIM, BACK);
-        else
-            number(8, 8, v->tempo, 3, 2, TEXT, BACK);
-    }
-    if (first || (changed & (7U << 18))) {
-        paint_fill(45, 15, 32, 7, BACK);
-        text(45, 15, !v->clock_mode ? "BPM" : v->clock_state == GROOVE_CLOCK_LOST
-            ? "LOST" : v->clock_state == GROOVE_CLOCK_LOCKED ? (groove_midi_setting(track,6) == 1 ? "USB" : groove_midi_setting(track,6) == 2 ? "BLE" : groove_midi_setting(track,6) == 3 ? "DIN" : "EXT") : "WAIT",
-            1, v->clock_state == GROOVE_CLOCK_LOST ? AMBER : DIM, BACK);
-    }
-    if (first || (changed & ((1U << 16) | (1U << 28))))
-        text(80, 7, v->playing ? "PLAY " : paused ? "PAUSE" : "STOP ", 1,
-             v->playing ? GREEN : paused ? AMBER : DIM, BACK);
-    if (first || (changed & (63U << 10)))
-        number(110, 7, v->play_step + 1, 2, 1, TEXT, BACK);
-    for (unsigned i = 0; i < 4; ++i) {
-        unsigned active = v->playing && i == v->play_step / 16;
-        unsigned was_active = (previous & (1U << 16)) && i == ((previous >> 14) & 3U);
-        if (first || active != was_active || (changed & (7U << 24)))
-            paint_fill(80 + i * 16, 20, 12, 3, active ? GREEN : i * 16 < v->sequence_length ? PANEL : BACK);
-    }
-    if (first || (changed & (1U << 22)))
-        text(142, 7, step_follow ? "FOLLOW" : "EDIT  ", 1, step_follow ? GREEN : AMBER, BACK);
-    if (first || (changed & ((1U << 16) | (1U << 17) | (1U << 23) | (7U << 29)))) {
-        uint16_t color = writing ? AMBER : PANEL;
-        paint_fill(181, 7, 51, 16, color);
-        char counting[] = "CNT 4"; counting[4] = (char)('0' + count);
-        text(192, 12, writing ? count ? counting : v->playing ? "REC" : "STEP"
-             : groove_arp_enabled(track) ? "ARP" : "LIVE", 1, writing ? BACK : TEXT, color);
-    }
+    (void)color;
+    knob_note(col, label, value);
+    unsigned y = 174 + (col >> 1) * 33;
+    if (paint_rendering && (y >= paint_top + PAINT_ROWS || y + 29 <= paint_top)) return;
+    uint32_t sig = signature(signature(col, label, (unsigned)strlen(label)), value, (unsigned)strlen(value));
+    if (cache->foot_cache[col] == sig) return;
+    cache->foot_cache[col] = sig;
+    fa_chip(col, label, value, label[0] ? FA_CREAM : FA_SLATE);
 }
 static void step_knob(unsigned col, unsigned bank)
 {
-    static const char *const labels[] = {"VELOCITY", "GATE", "PROB", "CHORD", "TIE", "LOCK", "VALUE", "NOTE"};
+    static const char *const labels[] = {"VELO", "GATE", "PROB", "CHORD", "TIE", "LOCK", "VALUE", "NOTE"};
     unsigned setting = bank * 4 + col, v = groove_step_setting(track, cursor, setting);
     char value[12];
     if (setting == 1) { decimal(value, v ? v == 15 ? 100 : (v * 100 + 8) / 16 : 50, 1); strcat(value, "%"); }
@@ -538,170 +372,12 @@ static void sequence_length_adjust(int delta)
     groove_sequence_length_set(track, length);
     cursor %= groove_sequence_length(track);
 }
-static __attribute__((noinline)) void steps(const struct groove_view *v)
-{
-    if (paint_rendering && (paint_top >= 184 || paint_top + PAINT_ROWS <= 32)) return;
-    unsigned first = step_first(v);
-    uint32_t title = track | (drum << 3) | (first << 7) | (writing << 13) |
-        ((uint32_t)v->sequence_length << 14) | ((uint32_t)v->next_length << 21);
-    if (title != cache->title_cache) {
-        cache->title_cache = title;
-        paint_fill(0, 32, 240, 34, BACK);
-        text(8, 35, "T", 1, colors[track], BACK);
-        number(14, 35, track + 1, 1, 1, colors[track], BACK);
-        text(30, 35,
-             groove_pad_count(track) != 0                ? groove_pad_name(track, drum)
-             : groove_source_type(track) == GROOVE_303   ? "303 STEPS"
-             : groove_source_type(track) == GROOVE_PSG   ? "PSG STEPS"
-             : groove_source_type(track) == GROOVE_PLUCK ? "PLUCK STEPS"
-                                                         : "DX7 STEPS",
-             1, TEXT, BACK);
-        unsigned pending = v->sequence_length != v->next_length;
-        text(174, 35, pending ? "NEXT" : "LEN ", 1, pending ? AMBER : DIM, BACK);
-        number(204, 35, v->next_length, 2, 1, pending ? AMBER : colors[track], BACK);
-        for (unsigned p = 0; p < 4; ++p) {
-            uint16_t bg = p == first / 16 ? colors[track] : p * 16 < v->sequence_length ? PANEL : BACK;
-            paint_fill(8 + p * 57, 50, 53, 14, bg);
-            number(19 + p * 57, 54, p * 16 + 1, 2, 1, p == first / 16 ? BACK : DIM, bg);
-            text(31 + p * 57, 54, "-", 1, p == first / 16 ? BACK : DIM, bg);
-            number(37 + p * 57, 54, p * 16 + 16, 2, 1, p == first / 16 ? BACK : DIM, bg);
-        }
-    }
-    uint64_t lane = groove_pad_count(track) != 0 ? groove_drum_steps(track, drum) : v->active_steps;
-    for (unsigned i = 0; i < 16; ++i) {
-        unsigned step = first + i;
-        unsigned x = 8 + (i % 4) * 57, y = 72 + (i / 4) * 29;
-        if (paint_rendering && (y >= paint_top + PAINT_ROWS || y + 25 <= paint_top)) continue;
-        unsigned on = (unsigned)((lane >> step) & 1U), head = v->playing && v->play_step == step;
-        uint32_t sig = step | (on << 6) | (head << 7) | ((step == cursor) << 8) |
-                       ((uint32_t)frame_step_notes[i] << 9) | (track << 16) | (drum << 19);
-        if (sig == cache->tile_cache[i])
-            continue;
-        cache->tile_cache[i] = sig;
-        uint16_t bg = on ? colors[track] : PANEL, fg = on ? BACK : TEXT;
-        paint_fill(x, y, 53, 25, bg);
-        if (step == cursor)
-            frame(x, y, 53, 25, TEXT);
-        if (head)
-            paint_fill(x, y, 53, 3, GREEN);
-        number(x + 5, y + 5, step + 1, 2, 1, fg, bg);
-        char label[12];
-        if (!on)
-            strcpy(label, "-");
-        else if (groove_pad_count(track) != 0)
-            strcpy(label, "HIT");
-        else
-            note_name(frame_step_notes[i], label);
-        text(x + 25, y + 14, label, 1, fg, bg);
-    }
-}
 static unsigned fm_parameter(unsigned col)
 {
     const struct fm_page *p = &fm_pages[fm_group];
     if (p->parameter[col] == 255)
         return 255;
     return p->parameter[col] + (p->per_operator ? (5 - op) * 21 : 0);
-}
-static void algorithm_draw(unsigned algorithm, unsigned muted);
-static __attribute__((noinline, cold, minsize)) void fm_draw(const uint8_t patch[156], const struct groove_fm_controls *controls)
-{
-    if (paint_rendering && (paint_top >= 192 || paint_top + PAINT_ROWS <= 32)) return;
-    const struct fm_page *p = &fm_pages[fm_group];
-    /* Titles, diagrams and the summary row have independent damage. Editing
-     * a number never retransmits an unchanged operator diagram. */
-    uint32_t title = track | (op << 3) | (fm_group << 6) |
-                     ((uint32_t)controls->operators << 10);
-    uint32_t shape = patch[134] | (op << 5) | ((uint32_t)controls->operators << 8);
-    if (page == FM_ENV)
-        shape = signature(controls->enabled, controls->envelope, 4);
-    else if (page == FM_EDIT &&
-             (fm_group == 1 || fm_group == 2 || fm_group == 6 || fm_group == 7)) {
-        unsigned offset = op == 6 ? 126 : (5 - op) * 21;
-        shape = signature(op, patch + offset, 8);
-    } else if (page == FM_LFO)
-        memcpy(&shape, patch + 141, 3);
-    if (cache->title_cache != title) {
-        cache->title_cache = title;
-        paint_fill(0, 32, 240, 40, BACK);
-        text(8, 35, "T", 1, colors[track], BACK);
-        number(14, 35, track + 1, 1, 1, colors[track], BACK);
-        text(30, 35, "DX7", 1, TEXT, BACK);
-        text(64, 35, page == FM_ENV ? "AMP ENV" : p->title, 1, colors[track], BACK);
-        if (page == FM_EDIT) {
-            number(206, 35, operator_page[track][op] + 1, 1, 1, TEXT, BACK);
-            text(212, 35, op < 6 ? "/6" : op == 6 ? "/2" : "/1", 1, DIM, BACK);
-        }
-        for (unsigned i = 0; i < 6; ++i) {
-            uint16_t bg = i == op && page == FM_EDIT ? colors[track] : PANEL;
-            paint_fill(8 + i * 38, 51, 34, 16, bg);
-            uint16_t fg = bg == colors[track] ? BACK : TEXT;
-            text(13 + i * 38, 56, controls->operators & (1U << i) ? "X " : "OP", 1, fg, bg);
-            number(25 + i * 38, 56, i + 1, 1, 1, fg, bg);
-        }
-    }
-    uint32_t context = track | (fm_group << 3) | (page << 7) | ((op == 6U) << 11);
-    if (cache->middle_shape != shape || cache->row_cache[0] != context) {
-        cache->row_cache[0] = context;
-        cache->middle_shape = shape;
-        paint_fill(0, 72, 240, 108, BACK);
-        if (page == FM_ENV) {
-            text(8, 80, controls->enabled ? "ADSR ON" : "ADSR OFF", 1, GREEN, BACK);
-            text(8, 95, controls->enabled ? "AMPLITUDE SHAPE" : "PREVIEW / BYPASSED", 1, DIM, BACK);
-            /* Match adsr_config_set's millisecond/level mapping. Sustain has
-             * an illustrative 400 ms hold; it lasts until the key is released. */
-            unsigned a = 8U * controls->envelope[0], d = 100U + 8U * controls->envelope[1];
-            unsigned r = 100U + 19U * controls->envelope[3], total = a + d + 400U + r;
-            int x1 = 20 + a * 200U / total, x2 = 20 + (a + d) * 200U / total;
-            int x3 = 20 + (a + d + 400U) * 200U / total;
-            int y = 167 - (100U + 7U * controls->envelope[2]) * 53U / 1000U;
-            unsigned color = controls->enabled ? colors[track] : DIM;
-            line(20, 167, x1, 114, color); line(x1, 114, x2, y, color);
-            line(x2, y, x3, y, color); line(x3, y, 220, 167, color);
-        } else if (page == FM_EDIT &&
-                   (fm_group == 1 || fm_group == 2 || fm_group == 6 || fm_group == 7)) {
-            unsigned offset = op == 6 ? 126 : (5 - op) * 21;
-            text(8, 80, "RATE/LEVEL", 1, DIM, BACK);
-            text(8, 94, "HIGH RATE = FAST", 1, DIM, BACK);
-            if (op == 6)
-                paint_fill(20, 134, 201, 1, PANEL);
-            int x = 20, last_y = 166 - patch[offset + 7] * 64 / 99;
-            /* Schematic widths keep all stages visible: higher RATE is faster.
-             * L3 holds until release. This preview is not a millisecond trace. */
-            for (unsigned i = 0; i < 4; ++i) {
-                if (i == 3) { line(x, last_y, x + 30, last_y, colors[track]); x += 30; }
-                int y = 166 - patch[offset + 4 + i] * 64 / 99;
-                int next = x + 8 + (99 - patch[offset + i]) * 32 / 99;
-                line(x, last_y, next, y, colors[track]);
-                paint_fill((unsigned)next - 2, (unsigned)y - 2, 5, 5, TEXT);
-                x = next;
-                last_y = y;
-            }
-        } else if (page == FM_LFO) {
-            static const char *const waves[6] = {"TRIANGLE", "SAW DOWN", "SAW UP",
-                                                 "SQUARE",   "SINE",     "S/HOLD"};
-            text(8, 91, "LFO WAVE", 1, DIM, BACK);
-            text(8, 110, waves[patch[142] % 6], 2, colors[track], BACK);
-            text(8, 146, patch[141] ? "KEY SYNC ON" : "KEY SYNC OFF", 1, TEXT, BACK);
-            text(124, 146, "PM SENS", 1, DIM, BACK);
-            number(178, 146, patch[143], 1, 1, TEXT, BACK);
-        } else
-            algorithm_draw(patch[134], controls->operators);
-    }
-    uint32_t sig = patch[134] | ((uint32_t)patch[135] << 5) | ((uint32_t)controls->mono << 8);
-    sig = signature(sig, patch + 145, 10);
-    if (cache->middle_cache == sig) return;
-    cache->middle_cache = sig;
-    paint_fill(0, 180, 240, 12, BACK);
-    text(8, 181, "ALG", 1, DIM, BACK);
-    number(32, 181, patch[134] + 1, 2, 1, TEXT, BACK);
-    text(60, 181, "FB", 1, DIM, BACK);
-    number(78, 181, patch[135], 1, 1, TEXT, BACK);
-    text(104, 181, controls->mono ? "MONO" : "POLY 8", 1, DIM, BACK);
-    char patch_name[11];
-    for (unsigned i = 0; i < 10; ++i)
-        patch_name[i] = patch[145 + i] >= 32 && patch[145 + i] <= 126 ? (char)patch[145 + i] : '?';
-    patch_name[10] = 0;
-    text(164, 181, page == FM_ENV ? "ENV OVERLAY" : patch_name, 1, DIM, BACK);
 }
 static unsigned tone_part(void) { return groove_pad_count(track) != 0 ? drum_parts[track] : 0; }
 static unsigned tone_slot(void)
@@ -728,36 +404,6 @@ static unsigned tone_parameter(unsigned col)
     }
     return 255;
 }
-static __attribute__((noinline)) void track_lfo_draw(void)
-{
-    const uint8_t *v = frame_patch;
-    uint32_t sig = signature(track | (frame_views[track].type << 8), v, 4);
-    if (cache->title_cache == sig) return;
-    cache->title_cache = sig;
-    paint_fill(0, 32, 240, 163, BACK);
-    text(8, 40, "TRACK LFO", 2, colors[track], BACK);
-    text(8, 62, "T", 1, colors[track], BACK);
-    number(14, 62, track + 1, 1, 1, colors[track], BACK);
-    text(32, 62, source_names[frame_views[track].type], 1, TEXT, BACK);
-    text(8, 80, v[1] ? "MODULATION ON" : "DEPTH 0 = OFF", 1, v[1] ? GREEN : DIM, BACK);
-    text(8, 100, v[2] ? "STEREO PAN" : "VOLUME TREMOLO", 2, TEXT, BACK);
-    text(8, 140, "K1 RATE    K2 DEPTH", 1, DIM, BACK);
-    text(8, 159, "K3 TARGET  K4 WAVE", 1, DIM, BACK);
-    text(8, 181, "KEYS PLAY  SEL TRACK", 1, DIM, BACK);
-    static const char *const labels[] = {"RATE Hz", "DEPTH", "TARGET", "WAVE"};
-    static const char *const waves[] = {"TRI", "SQUARE", "SAW UP", "SAW DOWN"};
-    for (unsigned i = 0; i < 4; ++i) {
-        char value[12];
-        if (!i) {
-            unsigned rate = groove_lfo_rate(v[0]);
-            char fraction[12]; decimal(value, rate / 100, 1); decimal(fraction, rate % 100, 2);
-            strcat(value, "."); strcat(value, fraction);
-        } else if (i == 1) { decimal(value, v[i], 1); strcat(value, "%"); }
-        else strcpy(value, i == 2 ? (v[i] ? "PAN" : "VOLUME") : waves[v[i]]);
-        knob(i, labels[i], value, colors[i]);
-    }
-    text(8, 231, "LFO BACK  HOME X", 1, DIM, BACK);
-}
 static void tone_label(unsigned parameter, unsigned value, const fm1_param_t *p, char out[12])
 {
     unsigned type = groove_source_type(track);
@@ -771,202 +417,84 @@ static void tone_label(unsigned parameter, unsigned value, const fm1_param_t *p,
                                   : 0),
                 1);
 }
-static __attribute__((noinline)) void tone_draw(const uint8_t values[GROOVE_TONE_PARAMS])
-{
-    if (paint_rendering && (paint_top >= 195 || paint_top + PAINT_ROWS <= 32)) return;
-    unsigned type = groove_source_type(track), part = tone_part(),
-             pg = page == FM_ENV ? 0 : tone_pages[track][tone_slot()];
-    const struct groove_view view = frame_views[track];
-    uint32_t title = track | (part << 3) | (pg << 7) | (type << 12) | (view.mono << 16);
-    if (cache->title_cache != title) {
-        cache->title_cache = title;
-        paint_fill(0, 32, 240, 163, BACK);
-        text(8, 35,
-             page == FM_ENV ? "SOURCE ENV" :
-             type == GROOVE_303      ? "303 EDIT"
-             : type == GROOVE_PSG    ? "PSG EDIT"
-             : type == GROOVE_PLUCK  ? "PLUCK"
-             : type == GROOVE_SAMPLE ? "SAMPLER"
-                                     : "808 EDIT",
-             2, colors[track], BACK);
-        text(150, 38, "T", 1, colors[track], BACK);
-        number(156, 38, track + 1, 1, 1, colors[track], BACK);
-        number(192, 38, pg + 1, 1, 1, TEXT, BACK);
-        text(198, 38, "/", 1, DIM, BACK);
-        number(204, 38, page == FM_ENV ? 1 : (groove_tone_count(track, part) + 3) / 4, 1, 1, TEXT, BACK);
-        static const char *const pages[] = {"FILTER", "OSCILLATOR / LEVEL", "DRIVE / SLIDE"};
-        text(8, 56,
-             page == FM_ENV && !groove_pad_count(track) ? source_names[type]
-             : type == GROOVE_PSG                           ? "8 VOICES"
-             : type == GROOVE_PLUCK                       ? "8 VOICES"
-             : type == GROOVE_303                         ? pages[pg]
-             : type == GROOVE_808 && part == GROOVE_DRUMS ? "KIT SETTINGS"
-                                                          : groove_pad_name(track, part),
-             1, TEXT, BACK);
-        text(8, 181,
-             page == FM_ENV ? (groove_pad_count(track) ? "PRE PART  KEYS PLAY" : "KEYS PLAY  SEL TRACK")
-             : type == GROOVE_PSG     ? "KEYS PLAY  PRE MODE"
-             : type == GROOVE_PLUCK ? "KEYS PLAY"
-             : type == GROOVE_303
-                 ? (view.mono ? "MONO SLIDE" : "POLY 4")
-             : type == GROOVE_SAMPLE ? "KEYS PLAY"
-                                     : page == FM_ENV ? "PRE DRUM  KEYS PLAY" : "PRE DRUM/KIT",
-             1, DIM, BACK);
-        memset(cache->tile_cache, 0xff, sizeof cache->tile_cache);
-    }
-    if (!groove_pad_count(track)) {
-        for (unsigned i = 0; i < 4; ++i) {
-            unsigned parameter = tone_parameter(i);
-            const fm1_param_t *p = groove_tone_parameter(track, 0, parameter);
-            if (!p) continue;
-            unsigned value = values[parameter];
-            if (cache->tile_cache[i] == value) continue;
-            cache->tile_cache[i] = value;
-            unsigned y = 78 + i * 24;
-            char label[12];
-            tone_label(parameter, value, p, label);
-            text(8, y, p->name, 1, DIM, BACK);
-            paint_fill(56, y, 36, 7, BACK);
-            text(56, y, label, 1, TEXT, BACK);
-            paint_fill(100, y, 132, 8, PANEL);
-            unsigned width = value * 132U / p->max;
-            if (width)
-                paint_fill(100, y, width, 8, colors[i]);
-        }
-    } else {
-        unsigned count = type == GROOVE_SAMPLE ? groove_pad_count(track) : GROOVE_DRUMS + (page != FM_ENV);
-        for (unsigned i = 0; i < count; ++i) {
-            unsigned selected = i == part;
-            if (cache->tile_cache[i] == selected)
-                continue;
-            cache->tile_cache[i] = selected;
-            unsigned x = 8 + (i % 4) * 57, y = 74 + (i / 4) * 25;
-            uint16_t bg = selected ? colors[track] : PANEL;
-            paint_fill(x, y, 53, 22, bg);
-            text(x + 4, y + 8, groove_pad_label(track, i), 1, selected ? BACK : TEXT, bg);
-        }
-    }
-}
+static const uint8_t algorithms[32][12] = {
+    {0x20, 0x00, 0x21, 0x00, 0x30, 0x00, 0x31, 0x00, 0x32, 0x00, 0x33, 0x01}, /* 1 */
+    {0x20, 0x00, 0x21, 0x01, 0x30, 0x00, 0x31, 0x00, 0x32, 0x00, 0x33, 0x00}, /* 2 */
+    {0x20, 0x00, 0x21, 0x00, 0x22, 0x00, 0x30, 0x00, 0x31, 0x00, 0x32, 0x01}, /* 3 */
+    {0x20, 0x00, 0x21, 0x00, 0x22, 0x00, 0x30, 0x00, 0x31, 0x00, 0x32, 0x03}, /* 4 */
+    {0x10, 0x00, 0x11, 0x00, 0x20, 0x00, 0x21, 0x00, 0x30, 0x00, 0x31, 0x01}, /* 5 */
+    {0x10, 0x00, 0x11, 0x00, 0x20, 0x00, 0x21, 0x00, 0x30, 0x00, 0x31, 0x02}, /* 6 */
+    {0x20, 0x00, 0x21, 0x00, 0x30, 0x00, 0x31, 0x00, 0x41, 0x10, 0x42, 0x01}, /* 7 */
+    {0x20, 0x00, 0x21, 0x00, 0x30, 0x00, 0x31, 0x01, 0x41, 0x10, 0x42, 0x00}, /* 8 */
+    {0x20, 0x00, 0x21, 0x01, 0x30, 0x00, 0x31, 0x00, 0x41, 0x10, 0x42, 0x00}, /* 9 */
+    {0x20, 0x00, 0x21, 0x00, 0x22, 0x01, 0x30, 0x00, 0x31, 0x00, 0x41, 0x10}, /* 10 */
+    {0x20, 0x00, 0x21, 0x00, 0x22, 0x00, 0x30, 0x00, 0x31, 0x00, 0x41, 0x11}, /* 11 */
+    {0x10, 0x00, 0x11, 0x01, 0x30, 0x00, 0x21, 0x20, 0x31, 0x00, 0x41, 0x10}, /* 12 */
+    {0x10, 0x00, 0x11, 0x00, 0x30, 0x00, 0x21, 0x20, 0x31, 0x00, 0x41, 0x11}, /* 13 */
+    {0x20, 0x00, 0x21, 0x00, 0x30, 0x00, 0x31, 0x00, 0x32, 0x00, 0x42, 0x11}, /* 14 */
+    {0x20, 0x00, 0x21, 0x01, 0x30, 0x00, 0x31, 0x00, 0x32, 0x00, 0x42, 0x10}, /* 15 */
+    {0x20, 0x00, 0x11, 0x20, 0x21, 0x00, 0x22, 0x00, 0x31, 0x10, 0x32, 0x01}, /* 16 */
+    {0x20, 0x00, 0x11, 0x21, 0x21, 0x00, 0x22, 0x00, 0x31, 0x10, 0x32, 0x00}, /* 17 */
+    {0x20, 0x00, 0x11, 0x20, 0x21, 0x01, 0x31, 0x10, 0x32, 0x00, 0x33, 0x00}, /* 18 */
+    {0x10, 0x00, 0x11, 0x00, 0x12, 0x00, 0x20, 0x00, 0x30, 0x00, 0x21, 0x31}, /* 19 */
+    {0x10, 0x00, 0x20, 0x00, 0x11, 0x31, 0x30, 0x00, 0x31, 0x00, 0x41, 0x10}, /* 20 */
+    {0x10, 0x00, 0x20, 0x00, 0x11, 0x31, 0x30, 0x00, 0x40, 0x00, 0x31, 0x30}, /* 21 */
+    {0x10, 0x00, 0x11, 0x00, 0x20, 0x00, 0x30, 0x00, 0x40, 0x00, 0x21, 0x41}, /* 22 */
+    {0x10, 0x00, 0x20, 0x00, 0x21, 0x00, 0x30, 0x00, 0x40, 0x00, 0x31, 0x31}, /* 23 */
+    {0x10, 0x00, 0x20, 0x00, 0x30, 0x00, 0x40, 0x00, 0x50, 0x00, 0x31, 0x41}, /* 24 */
+    {0x10, 0x00, 0x20, 0x00, 0x30, 0x00, 0x40, 0x00, 0x50, 0x00, 0x41, 0x31}, /* 25 */
+    {0x10, 0x00, 0x20, 0x00, 0x21, 0x00, 0x30, 0x00, 0x31, 0x00, 0x41, 0x11}, /* 26 */
+    {0x10, 0x00, 0x20, 0x00, 0x21, 0x01, 0x30, 0x00, 0x31, 0x00, 0x41, 0x10}, /* 27 */
+    {0x20, 0x00, 0x21, 0x00, 0x30, 0x00, 0x31, 0x00, 0x32, 0x01, 0x40, 0x10}, /* 28 */
+    {0x10, 0x00, 0x20, 0x00, 0x30, 0x00, 0x31, 0x00, 0x40, 0x00, 0x41, 0x01}, /* 29 */
+    {0x10, 0x00, 0x20, 0x00, 0x30, 0x00, 0x31, 0x00, 0x32, 0x01, 0x40, 0x00}, /* 30 */
+    {0x10, 0x00, 0x20, 0x00, 0x30, 0x00, 0x40, 0x00, 0x50, 0x00, 0x51, 0x01}, /* 31 */
+    {0x00, 0x00, 0x10, 0x00, 0x20, 0x00, 0x30, 0x00, 0x40, 0x00, 0x50, 0x01}, /* 32 */
+};
+#include "fala/fala_pages.inc"
+/* The mixer: one liquid column per track. Muted is grey with a cross, solo is lime. */
 static __attribute__((noinline)) void mix_draw(const struct groove_view v[8])
 {
-    if (paint_rendering && (paint_top >= 184 || paint_top + PAINT_ROWS <= 32)) return;
-    unsigned bank = track / 4;
-    if (cache->title_cache != bank) {
-        cache->title_cache = bank;
-        paint_fill(0, 32, 240, 33, BACK);
-        text(8, 35, "MIX  8 TRACKS", 1, TEXT, BACK);
-        text(8, 51, "1-8 MUTE 9-16 SOLO", 1, DIM, BACK);
+    static const fa_look normal = {FA_CORAL, FA_YELLOW, FA_CREAM, 9, 3, 4, 5}, solo = {FA_LIME, FA_ORANGE, FA_CREAM, 9, 3, 4, 5},
+                         mute = {FA_GREY, FA_GREY, FA_GREY, 9, 3, 4, 5};
+    enum { COUNT = 8, STEP = COUNT > 4 ? 29 : 59, WIDE = STEP - 4, LEFT = COUNT > 4 ? 6 : 4 };
+    if (paint_rendering) paint_fill(0, 0, 240, 240, BACK);
+    if (cache->title_cache != track) {
+        cache->title_cache = track;
+        char value[12];
+        value[0] = (char)('1' + track); value[1] = 0;
+        fa_bar(232, "MIXER", value);
     }
-    for (unsigned i = 0; i < 16; ++i) {
-        unsigned t = i & 7U, on = i < 8 ? v[t].muted : v[t].solo;
-        uint32_t sig = on | ((t == track) << 1);
-        if (sig == cache->tile_cache[i])
-            continue;
-        cache->tile_cache[i] = sig;
-        unsigned x = 8 + (i % 4) * 57, y = 72 + (i / 4) * 29;
-        uint16_t bg = on ? colors[t] : PANEL;
-        paint_fill(x, y, 53, 25, bg);
-        if (t == track)
-            frame(x, y, 53, 25, TEXT);
-        text(x + 7, y + 5, i < 8 ? "MUTE" : "SOLO", 1, on ? BACK : DIM, bg);
-        number(x + 37, y + 5, t + 1, 1, 1, on ? BACK : colors[t], bg);
+    for (unsigned t = 0; t < COUNT; ++t) {
+        uint32_t sig = v[t].muted | ((uint32_t)v[t].solo << 1) | ((uint32_t)v[t].volume << 2) | ((uint32_t)(t == track) << 10);
+        if (sig == cache->tile_cache[t]) continue;
+        cache->tile_cache[t] = sig;
+        int x = LEFT + (int)t * STEP;
+        paint_fill((unsigned)x, 52, WIDE, 188, BACK);
+        fa_rect cut = {x, 206, WIDE, 24};
+        fa_tank(x, 52, WIDE, 180, 228 - (int)(v[t].volume * 160U / 127U), v[t].muted ? &mute : v[t].solo ? &solo : &normal, &cut, 1);
+        if (v[t].muted) fa_icon('x', x + WIDE / 2 - 9, 66, 18, FA_INK);
+        fa_text(&fa_label, 18, x + WIDE / 2, 224, (char[2]){(char)('1' + t), 0}, FA_INK, 1);
+        if (t == track) fa_box(x + 3, 235, WIDE - 6, 4, 2, FA_LIME);
     }
-}
-static void radio_line(unsigned slot, unsigned y, const char *value, uint16_t color)
-{
-    uint32_t sig = signature(color, value, (unsigned)strlen(value));
-    if (cache->tile_cache[slot] == sig) return;
-    cache->tile_cache[slot] = sig;
-    paint_fill(8, y, 224, 7, BACK);
-    text(8, y, value, 1, color, BACK);
 }
 static __attribute__((noinline)) void preset_draw(void)
 {
-    uint32_t sig = signature(preset_slot | (preset_bank << 8),
-                             project_stored, 12);
+    unsigned first = preset_slot & ~3U;
+    char right[8];
+    decimal(right, (int)preset_slot + 1, 1); strcat(right, "/16");
+    uint32_t sig = signature(preset_slot | (preset_bank << 8), preset_names, sizeof preset_names);
     sig = signature(sig, &project_result, sizeof project_result);
     if (cache->middle_cache == sig) return;
     cache->middle_cache = sig;
-    paint_fill(0, 30, 240, 210, BACK);
-    text(8, 42, preset_bank ? "BUILT-IN TEMPLATES" : "YOUR SAVES", 1, DIM, BACK);
-    number(8, 65, preset_slot + 1, 2, 2, ACCENT, BACK);
-    text(38, 65, "/16", 2, DIM, BACK);
-    text(8, 97, project_stored_result < 0 ? "READ ERROR" : project_stored, 2, TEXT, BACK);
-    text(8, 127, "SELECT / PRE LOAD", 1, TEXT, BACK);
-    text(8, 148, "PLAY LOAD  SAVE", 1, TEXT, BACK);
-    text(8, 170, "KEYS 1-16 LOAD", 1, DIM, BACK);
-    text(8, 213, project_result == GROOVE_PROJECT_EMPTY ? "EMPTY SLOT" :
-         project_result ? "LOAD FAILED" : "HOME BACK", 1,
-         project_result ? AMBER : DIM, BACK);
-}
-static __attribute__((noinline)) void name_draw(void)
-{
-    const uint8_t *patch = frame_patch;
-    uint32_t sig = signature(name_cursor, patch + 145, 10);
-    if (cache->middle_cache == sig)
-        return;
-    cache->middle_cache = sig;
-    if (cache->title_cache != 1U) {
-        cache->title_cache = 1U;
-        text(8, 40, "DX7 PATCH NAME", 1, TEXT, BACK);
-        text(8, 120, "SEL CURSOR", 1, TEXT, BACK);
-        text(8, 145, "SAVED IN PROJECT", 1, DIM, BACK);
-        text(8, 171, "WEB .SYX", 1, DIM, BACK);
-        text(8, 225, "HOME X  EDIT SOUND", 1, DIM, BACK);
-    }
-    paint_fill(8, 76, 120, 19, BACK);
-    char name[11];
-    for (unsigned i = 0; i < 10; ++i)
-        name[i] = patch[145 + i] >= 32 && patch[145 + i] <= 126 ? (char)patch[145 + i] : '?';
-    name[10] = 0;
-    text(8, 76, name, 2, ACCENT, BACK);
-    paint_fill(8 + name_cursor * 12, 93, 10, 2, ACCENT);
-}
-static __attribute__((noinline)) void effects_draw(void)
-{
-    const uint8_t *values = frame_effects;
-    unsigned title = 1U + track + effects_page * 8U;
-    if (cache->title_cache != title) {
-        cache->title_cache = title;
-        paint_fill(8, 40, 224, 36, BACK);
-        if (effects_page) text(8, 40, effects_page == 2 ? "DELAY / SEQ TAP" : "SHARED FX", 1, TEXT, BACK);
-        else {
-            text(8, 40, "TRACK", 1, TEXT, BACK);
-            number(44, 40, track + 1U, 1, 1, ACCENT, BACK);
-            text(60, 40, source_names[frame_views[track].type], 1, TEXT, BACK);
-        }
-        text(8, 64, "PRE: TRK/SHR/DLY", 1, DIM, BACK);
-    }
-    static const char *const shared[4] = {"REV TIME", "DLY TIME", "FEEDBACK", "RETURN"};
-    static const char *const local[4] = {"REV SEND", "DLY SEND", "TRK VOL", "ALL RET"};
-    static const char *const delay[4] = {"SYNC", "TIME MS", "BPM", "FEEDBACK"};
-    static const char *const division[] = {"1/32T", "1/32", "1/16T", "1/16", "1/8T", "1/16D", "1/8", "1/8D", "1/4"};
-    const char *const *labels = effects_page == 2 ? delay : effects_page ? shared : local;
+    paint_fill(0, 0, 240, 240, BACK);
+    fa_bar(232, project_result == GROOVE_PROJECT_EMPTY ? "EMPTY SLOT" : project_result ? "LOAD FAILED" : preset_bank ? "TEMPLATES" : "LOAD", right);
     for (unsigned i = 0; i < 4; ++i) {
-        unsigned value = effects_page == 2 && !i ? values[1] : values[i], synced = groove_delay_synced(values[1]);
-        const char *label = labels[i];
-        char display[12];
-        if (effects_page == 2 && !i) strcpy(display, synced ? "ON" : "OFF");
-        else if (effects_page && i == 1 && synced) {
-            label = "DIVISION"; strcpy(display, division[values[1] - GROOVE_DELAY_SYNC]);
-        } else if (effects_page == 2 && i == 2 && frame_views[track].clock_mode) {
-            strcpy(display, "MIDI");
-        } else {
-            if (effects_page && i == 1) value = (groove_delay_ticks() * 80U + 220U) / 441U;
-            else if (effects_page == 2) value = i == 2 ? frame_views[track].tempo : values[2];
-            decimal(display, (int)value, 1);
-        }
-        /* Knob cache covers labels as well as values when FREE/SYNC changes. */
-        if (cache->row_cache[i] != (value | (synced << 16) | ((unsigned)frame_views[track].clock_mode << 17))) {
-            cache->row_cache[i] = (value | (synced << 16) | ((unsigned)frame_views[track].clock_mode << 17));
-            paint_fill(8, 88 + i * 22, 224, 18, BACK);
-            text(8, 91 + i * 22, label, 1, TEXT, BACK);
-            text(164, 91 + i * 22, display, 1, ACCENT, BACK);
-            if (effects_page && i == 1 && !synced) text(190, 91 + i * 22, "MS", 1, DIM, BACK);
-            if (!effects_page && i < 2) text(190, 91 + i * 22, "%", 1, DIM, BACK);
-        }
-        knob(i, label, display, colors[i]);
+        char line[20];
+        decimal(line, (int)(first + i) + 1, 1); strcat(line, "  "); strcat(line, preset_names[i]);
+        fa_list(i, line, first + i == preset_slot, 0);
     }
+    fa_scroll(first, 16);
 }
 static int hlv_leds(const struct groove_view *v); /* hlv.inc: the LED show */
 static void hlv_menu_draw(void); /* hlv.inc: the SAVE menu */
@@ -1031,103 +559,6 @@ static void leds(const struct groove_view *v, unsigned visible)
         if (changed & (1U << key)) fm1_led_set(key, (bits >> key) & 1U);
     button_led_cache = (uint16_t)bits;
 }
-static __attribute__((noinline)) void edit_page_draw(unsigned visible)
-{
-    if (paint_rendering && paint_top + PAINT_ROWS <= 32) return;
-    if (!paint_rendering) {
-        uint32_t sig = visible * 33U + action + (action_confirm << 8);
-        sig = sig * 33U + cursor;
-        sig = sig * 33U + source_preview;
-        sig = sig * 33U + (unsigned)source_result;
-        for (unsigned i = 0; i < 7; ++i) sig = sig * 33U + groove_step_setting(track, cursor, i);
-        for (unsigned i = 0; i < 3; ++i) sig = sig * 33U + groove_sequence_setting(i);
-        sig = sig * 33U + groove_sequence_count_in();
-        sig = sig * 33U + frame_views[track].volume;
-        if (notice) sig = signature(sig, notice, (unsigned)strlen(notice));
-        if (visible == FM_QUICK) {
-            sig = signature(sig, frame_patch, 156);
-            sig = sig * 33U + frame_views[track].program;
-            sig = sig * 33U + frame_views[track].modified;
-        }
-        if (visible == ARP_EDIT) {
-            sig = sig * 33U + track + (groove_arp_enabled(track) << 8) + (arp_page << 9);
-            for (unsigned i = 0; i < 6; ++i) sig = sig * 33U + groove_arp_setting(track, i);
-        }
-        if (cache->middle_cache == sig) return;
-        cache->middle_cache = sig;
-    }
-    paint_fill(0, 32, 240, 208, BACK);
-    memset(cache->foot_cache, 0xff, sizeof cache->foot_cache);
-    if (visible == SOURCE) {
-        text(8, 42, "SOUND SOURCE", 1, TEXT, BACK);
-        text(8, 78, source_names[source_preview], 2, ACCENT, BACK);
-        text(8, 120, "SAVE APPLY  HOME X", 1, TEXT, BACK);
-        text(8, 148, "RESETS TIMBRE", 1, DIM, BACK);
-        text(8, 165, "CLEARS STEPS", 1, AMBER, BACK);
-        text(8, 196, source_result ? "MEMORY FULL" : "UNDO: SEQ MENU", 1, source_result ? AMBER : DIM, BACK);
-        text(8, 231, "ALGO PICK  SAVE OK", 1, DIM, BACK);
-    } else if (visible == ACTIONS) {
-        if (action_confirm) text(8, 38, "REPLACE PATTERN?", 1, AMBER, BACK);
-        else {
-            text(8, 38, "T", 1, DIM, BACK); number(16, 38, track + 1, 1, 1, TEXT, BACK);
-            text(36, 38, "STEP", 1, DIM, BACK); number(68, 38, cursor + 1, 2, 1, ACCENT, BACK);
-            text(94, 38, "PAGE", 1, DIM, BACK); number(126, 38, cursor / 16 + 1, 1, 1, ACCENT, BACK);
-            unsigned count = groove_edit_clipboard_count();
-            text(154, 38, count == 1 ? "CLIP STEP" : count == 16 ? "CLIP PAGE" : count ? "CLIP TRACK" : "CLIP EMPTY", 1, DIM, BACK);
-        }
-        unsigned first = action < 4 ? 0 : action > ACTION_COUNT - 5 ? ACTION_COUNT - 8 : action - 3;
-        for (unsigned i = 0; i < 8; ++i) {
-            unsigned at = first + i, y = 57 + i * 19;
-            uint16_t bg = at == action ? PANEL : BACK;
-            paint_fill(6, y, 228, 17, bg);
-            text(10, y + 5, actions[at], 1, at == action ? ACCENT : DIM, bg);
-        }
-        text(8, 213, notice ? notice : "SEL  SAVE DO", 1, TEXT, BACK);
-        text(8, 231, action_confirm ? "SAVE OK  HOME X" : "PRE STEP  SAVE DO", 1, DIM, BACK);
-    } else if (visible == ARP_EDIT) {
-        text(8, 40, "ARPEGGIATOR", 2, ACCENT, BACK);
-        text(184, 40, "T", 2, colors[track], BACK);
-        number(198, 40, track + 1, 1, 2, colors[track], BACK);
-        text(8, 72, !groove_arp_enabled(track) ? "OFF" : groove_arp_setting(track, 5) ? "ON - LATCH" : "ON", 1, TEXT, BACK);
-        text(8, 96, "SEL TRACK  K1-K4", 1, DIM, BACK);
-        text(8, 118, "RATE = BPM", 1, DIM, BACK);
-        text(8, 140, arp_page ? "RELEASE KEYS" : groove_pad_count(track) ? "DRUMS: N/A" : "UP DOWN RANDOM", 1, DIM, BACK);
-        text(8, 162, "SAVED IN PROJECT", 1, DIM, BACK);
-        text(8, 180, arp_page ? "2/2  ALGO PAGE" : "1/2 NOTES  ALGO PAGE", 1, ACCENT, BACK);
-        static const char *const rates[] = {"1/4", "1/8", "1/16", "1/32"};
-        static const char *const modes[] = {"UP", "DOWN", "UP-DN", "RANDOM"};
-        char range[12], gate[12];
-        decimal(range, groove_arp_setting(track, 2) + 1, 1); strcat(range, " OCT");
-        decimal(gate, (groove_arp_setting(track, 3) + 1) * 25, 1); strcat(gate, "%");
-        if (!arp_page) {
-            knob(0, "RATE", rates[groove_arp_setting(track, 0)], colors[0]);
-            knob(1, "DIRECTION", modes[groove_arp_setting(track, 1)], colors[1]);
-            knob(2, "RANGE", groove_pad_count(track) ? "--" : range, colors[2]);
-            knob(3, "GATE", groove_pad_count(track) ? "--" : gate, colors[3]);
-        } else {
-            char swing[12]; decimal(swing, groove_arp_setting(track, 4), 1); strcat(swing, "%");
-            knob(0, "SWING", swing, colors[0]);
-            knob(1, "HOLD", groove_arp_setting(track, 5) ? "ON" : "OFF", colors[1]);
-            knob(2, "-", "--", colors[2]); knob(3, "-", "--", colors[3]);
-        }
-        text(8, 231, notice ? notice : "ARP  HOME X", 1, DIM, BACK);
-    } else {
-        text(8, 40, "DX7 QUICK EDIT", 2, ACCENT, BACK);
-        char name[11]; memcpy(name, frame_patch + 145, 10); name[10] = 0;
-        number(8, 76, frame_views[track].program + 1, 3, 1, ACCENT, BACK);
-        text(26, 76, "/128", 1, DIM, BACK);
-        text(56, 76, frame_views[track].modified ? "*" : " ", 1, AMBER, BACK);
-        text(70, 72, name, 2, TEXT, BACK);
-        text(8, 102, "PRE SELECT VOICE", 1, TEXT, BACK);
-        text(8, 126, "HOLD EDIT  OP", 1, DIM, BACK);
-        text(8, 148, "ENV  LFO", 1, DIM, BACK);
-        text(8, 170, "SEL SCALING", 1, DIM, BACK);
-        static const char *const labels[] = {"ALGORITHM", "FEEDBACK", "TRANSPOSE", "LEVEL"};
-        int values[] = {frame_patch[134] + 1, frame_patch[135], (int)frame_patch[144] - 24, frame_views[track].volume};
-        for (unsigned i = 0; i < 4; ++i) { char value[12]; decimal(value, values[i], 1); knob(i, labels[i], value, colors[i]); }
-        text(8, 231, "EDIT BACK", 1, DIM, BACK);
-    }
-}
 #ifndef FM1_HOST_TEST
 /* HYPNOTIC MIKE has no Bluetooth page, but the SDK build check requires the runtime
  * entry points to stay linked: keep them referenced. */
@@ -1137,43 +568,19 @@ static void (*const ble_keep[])(void) = {
     (void (*)(void))fm1_bluetooth_configure, (void (*)(void))fm1_bluetooth_get_status};
 static void (*const *volatile ble_keep_ref)(void);
 #endif
-/* TRIBAL MIKE boot: a mesh of tribal triangles with the name in the middle,
- * held for about 3 s. Any key skips. */
+/* The start screen stays for about 3 s. Any key skips. */
 #define BOOT_MS 2920U
-/* Triangle p scaled toward its centroid by n/6 (n = 6: the triangle itself). */
-static __attribute__((noinline, cold, minsize)) void boot_outline(const int *p, int n, uint16_t c)
-{
-    int gx = (p[0] + p[2] + p[4]) / 3, gy = (p[1] + p[3] + p[5]) / 3, q[6];
-    for (unsigned k = 0; k < 6; k += 2) { q[k] = gx + (p[k] - gx) * n / 6; q[k + 1] = gy + (p[k + 1] - gy) * n / 6; }
-    line(q[0], q[1], q[2], q[3], c); line(q[2], q[3], q[4], q[5], c); line(q[4], q[5], q[0], q[1], c);
-}
 /* Mesh vertex: a 40 px grid, every other row shifted, jittered by a hash. */
-static __attribute__((noinline, cold, minsize)) int boot_v(int i, int j, int a)
-{
-    return (a ? j * 40 - 20 : i * 40 - 20 + (j & 1) * 20) + (int)(((unsigned)(i * 37 + j * 91 + a * 53) * 2654435761U) >> 28) - 8;
-}
 static __attribute__((noinline, cold, minsize)) void boot_draw(void)
 {
-    if (cache->title_cache == 1U) return;
-    cache->title_cache = 1U;
-    const uint16_t ink = TEXT;
-    paint_fill(0, 0, 240, 240, BACK);
-    for (int j = 0; j < 7; ++j)
-        for (int k = 0; k < 14; ++k) {
-            int i = k >> 1, s2 = k & 1, p[6] = {boot_v(i + s2, j, 0), boot_v(i + s2, j, 1), boot_v(i, j + 1, 0), boot_v(i, j + 1, 1),
-                                                boot_v(i + 1, j + s2, 0), boot_v(i + 1, j + s2, 1)};
-            unsigned kind = (unsigned)(i * 5 + j * 3 + s2 * 7 + i * j) % 5U;
-            boot_outline(p, 6, ink);
-            for (int n = kind == 2 ? 1 : 2; kind && kind < 3 && n < 6; n += kind) boot_outline(p, n, ink); /* nested, solid core */
-            if (kind == 3) for (int n = 1; n < 6; ++n) /* hatch */
-                line(p[0] + (p[4] - p[0]) * n / 6, p[1] + (p[5] - p[1]) * n / 6, p[2] + (p[4] - p[2]) * n / 6, p[3] + (p[5] - p[3]) * n / 6, ink);
-            if (kind == 4) boot_outline(p, 1, ink); /* a dot */
-        }
-    paint_fill(42, 78, 156, 84, ink);
-    frame(45, 81, 150, 78, BACK);
-    text(66, 87, "TRIBAL", 3, BACK, ink);
-    text(84, 113, "MIKE", 3, BACK, ink);
-    text(66, 140, "1.3.2 ORION-MUSICA", 1, PANEL, ink);
+    /* The Fala start screen: octopus, app name, community, version. */
+    if (cache->title_cache == 0) return;
+    cache->title_cache = 0;
+    paint_fill(0, 0, 240, 240, FA_LIME);
+    fa_icon('o', 53, 8, 134, FA_INK);
+    fa_text(&fa_name, 34, 120, 172, "Lost Hours", FA_INK, 1);
+    fa_text(&fa_label, 20, 120, 200, "Beyond Presets", FA_INK, 1);
+    fa_text(&fa_label, 18, 120, 226, LH_VERSION, FA_INK, 1);
 }
 static void draw_page_body(const struct fm1_ble_status *ble)
 {
@@ -1182,20 +589,27 @@ static void draw_page_body(const struct fm1_ble_status *ble)
     if (visible != cache->shown_page) {
         cache->shown_page = visible;
         paint_fill(0, 0, 240, 240, BACK);
-        if (visible != STARTUP) paint_fill(0, 29, 240, 1, PANEL);
-        cache->header_cache = cache->title_cache = cache->middle_cache = cache->hint_cache = cache->hold_cache = cache->seq_cache = ~0U;
+                cache->header_cache = cache->title_cache = cache->middle_cache = cache->hint_cache = cache->hold_cache = cache->seq_cache = ~0U;
         memset(cache->foot_cache, 0xff, sizeof cache->foot_cache);
         memset(cache->row_cache, 0xff, sizeof cache->row_cache);
         memset(cache->cell_cache, 0xff, sizeof cache->cell_cache);
         memset(cache->tile_cache, 0xff, sizeof cache->tile_cache);
         memset(cache->meter_cache, 0xff, sizeof cache->meter_cache);
         memset(cache->hlv, 0xff, sizeof cache->hlv);
-        if (visible == PRESET_BROWSER)
-            text(8, 8, preset_bank ? "LOAD TEMPLATE" : "LOAD SAVED", 2, ACCENT, BACK);
     }
     if (visible == STARTUP) { boot_draw(); return; }
     const struct groove_view *views = frame_views, *v = &views[track];
     if (!paint_rendering) leds(v, visible);
+    if (visible == MIX) {
+        for (unsigned i = 0; i < 4; ++i) {
+            unsigned t = (track & ~3U) + i;
+            char label[8] = "TRACK 1", value[12];
+            label[6] = (char)('1' + t); decimal(value, views[t].volume, 1);
+            knob_note(i, label, value);
+        }
+        mix_draw(views);
+        return;
+    }
     if (visible == HLV) {
         hlv_draw(views);
         return;
@@ -1208,51 +622,30 @@ static void draw_page_body(const struct fm1_ble_status *ble)
         hlv_menu_draw();
         return;
     }
-    header(v);
-    if (visible >= SOURCE) {
-        edit_page_draw(visible);
-        return;
-    }
-    if (visible == NAME) {
-        name_draw();
-        return;
-    }
-    if (visible == EFFECTS) {
-        effects_draw();
-        if (cache->hint_cache != 1U) {
-            cache->hint_cache = 1U;
-            text(8, 231, "SEL TRACK  PRE PAGE", 1, DIM, BACK);
-        }
-        return;
-    }
-    if (visible == FM_LFO && v->type != GROOVE_DX7) {
-        track_lfo_draw();
-        return;
-    }
+    if (visible == PROJECT) { project_draw(); return; }
+    if (visible == NAME) { name_draw(); return; }
+    if (visible == SOURCE || visible == ACTIONS) { pg_menu(visible == SOURCE); return; }
+    if (visible == ARP_EDIT) { pg_arp(v); return; }
+    if (visible == EFFECTS) { effects_draw(v); return; }
+    if (visible == FM_LFO && v->type != GROOVE_DX7) { track_lfo_draw(v); return; }
     const uint8_t *patch = frame_patch;
     const struct groove_fm_controls controls = frame_controls;
-    if (visible == STEPS)
-        steps(v);
-    else if (visible == MIX)
-        mix_draw(views);
-    else if (visible == TONE_EDIT || (visible == FM_ENV && v->type != GROOVE_DX7)) {
-        tone_draw(patch);
-    } else {
-        fm_draw(patch, &controls);
-    }
+    if (visible == TONE_EDIT || (visible == FM_ENV && v->type != GROOVE_DX7)) pg_tone(patch, v);
+    else if (visible == STEPS) { pg_bar(pg_title(visible), v); pg_steps(v); }
+    else if (visible == FM_QUICK) {
+        char title[16];
+        memcpy(title, patch + 145, 10); title[10] = 0;
+        pg_bar(title, v);
+        uint32_t sig = patch[134] | ((uint32_t)controls.operators << 5) | (1U << 25);
+        if (pg_dirty(&cache->middle_cache, sig, PG_TOP, PG_H)) { paint_fill(0, PG_TOP, 240, PG_H, BACK); pg_algorithm(patch[134], controls.operators); }
+        static const char *const labels[] = {"ALGO", "FEEDB", "TRANS", "LEVEL"};
+        int values[] = {patch[134] + 1, patch[135], (int)patch[144] - 24, v->volume};
+        for (unsigned i = 0; i < 4; ++i) { char value[12]; decimal(value, values[i], 1); knob(i, labels[i], value, 0); }
+        return;
+    } else { pg_bar(pg_title(visible), v); pg_fm(patch, &controls); }
     /* Lower controls cannot intersect an upper LCD band. Avoid formatting
      * their labels and querying the engine once for every unrelated band. */
     if (paint_rendering && paint_top + PAINT_ROWS <= 184) return;
-    if (visible == STEPS) {
-        unsigned parameter = seq_page == 3 ? groove_step_setting(track, cursor, 5) : 0;
-        uint32_t strip = parameter | (seq_page << 10) | ((unsigned)v->type << 13);
-        if (cache->seq_cache != strip) {
-            cache->seq_cache = strip;
-            paint_fill(0, 184, 240, 11, BACK);
-            text(8, 186, parameter ? groove_lock_parameter_name(track, parameter - 1) : seq_pages[seq_page], 1, ACCENT, BACK);
-            if (!parameter) text(174, 186, "ALGO PAGE", 1, DIM, BACK);
-        }
-    }
     for (unsigned col = 0; col < 4; ++col) {
         char value[12];
         const char *label;
@@ -1260,7 +653,7 @@ static void draw_page_body(const struct fm1_ble_status *ble)
         if (visible == STEPS && (seq_page == 1 || seq_page == 3)) {
             step_knob(col, seq_page == 3); continue;
         } else if (visible == STEPS && seq_page == 2) {
-            static const char *const labels[] = {"SWING", "CLICK", "COUNT IN", "LENGTH"};
+            static const char *const labels[] = {"SWING", "CLICK", "COUNT", "LENGTH"};
             static const char *const clicks[] = {"OFF", "REC", "ON"};
             label = labels[col];
             if (!col) { decimal(value, groove_sequence_setting(0), 1); strcat(value, "%"); }
@@ -1268,12 +661,12 @@ static void draw_page_body(const struct fm1_ble_status *ble)
             else if (col == 2) strcpy(value, groove_sequence_setting(2) ? "1 BAR" : "OFF");
             else decimal(value, v->next_length, 1);
         } else if (visible == STEPS && seq_page == 4) {
-            static const char *const labels[] = {"CLOCK", "BPM", "LENGTH", "CLK IN"};
+            static const char *const labels[] = {"CLOCK", "BPM", "LENGTH", "FROM"};
             label = labels[col];
             if (!col) strcpy(value, v->clock_mode ? "MIDI" : "INT");
             else if (col == 1) {
                 if (v->clock_mode) {
-                    label = "MIDI BPM";
+                    label = "BPM";
                     if (v->tempo) decimal(value, v->tempo, 1);
                     else strcpy(value, v->clock_state == GROOVE_CLOCK_LOST ? "LOST" : "WAIT");
                 }
@@ -1281,15 +674,15 @@ static void draw_page_body(const struct fm1_ble_status *ble)
             } else if (col == 2) decimal(value, v->next_length, 1);
             else { static const char *const sources[] = {"AUTO", "USB", "BLE", "DIN"}; strcpy(value, sources[groove_midi_setting(track,6)]); }
         } else if (visible == STEPS && seq_page == 7) {
-            static const char *const roles[] = {"NORMAL", "PLAY", "OFF"};
+            static const char *const roles[] = {"Normal", "Play", "Off"};
             label = col == 0 ? "ROLE" : col == 1 ? "IN CH" : "";
             if (!col) strcpy(value,roles[groove_track_role(track)]);
             else if (col == 1) decimal(value,groove_midi_input_channel(track)+1,1);
             else value[0] = 0;
         } else if (visible == STEPS && seq_page >= 5) {
             static const uint8_t parameters[2][4] = {{0,1,2,4},{3,5,7,8}};
-            static const char *const labels[2][4] = {{"SEQ/ARP", "OUT CH", "OUT PORT", "KEY OUT"}, {"LOCAL", "CLK OUT", "THRU IN", "THRU OUT"}};
-            static const char *const modes[] = {"LOCAL", "BOTH", "MIDI"};
+            static const char *const labels[2][4] = {{"PLAY", "OUT CH", "OUT", "KEYS"}, {"LOCAL", "CLOCK", "THRU", "TO"}};
+            static const char *const modes[] = {"Local", "Both", "MIDI"};
             static const char *const ports[] = {"OFF", "DIN", "USB", "DIN+USB", "BLE", "DIN+BLE", "USB+BLE", "ALL"};
             static const char *const sources[] = {"DIN", "USB", "BLE"};
             unsigned parameter = parameters[seq_page - 5][col], setting = groove_midi_setting(track,parameter);
@@ -1318,7 +711,6 @@ static void draw_page_body(const struct fm1_ble_status *ble)
             static const char *const labels[] = {"ATTACK", "DECAY", "SUSTAIN", "RELEASE"};
             label = labels[col];
             decimal(value, controls.envelope[col], 1);
-            strcat(value, "%");
         } else if (visible == FM_EDIT || visible == FM_LFO) {
             unsigned parameter = fm_parameter(col);
             label = fm_pages[fm_group].label[col];
@@ -1371,35 +763,11 @@ static void draw_page_body(const struct fm1_ble_status *ble)
         }
         knob(col, label, value, color);
     }
-    if (notice && (int32_t)(frame_time - notice_until) >= 0) notice = NULL;
-    const char *hint = notice ? notice : source_result ? "MEMORY FULL"
-                       : v->clock_mode && v->clock_state != GROOVE_CLOCK_LOCKED
-                           ? "WAIT MIDI CLOCK"
-                       : writing && groove_sequence_count_in() ? "COUNT IN"
-                       : writing ? v->playing ? "LIVE REC  REC=END"
-                                                             : "STEP REC  REC=END"
-                       : 0 && (previous_buttons & BUTTON(HOME))
-                           ? "PRE SOURCE  EDIT"
-                       : 0 ? "PRE PRESET  ALGO ENGINE"
-                       : visible == STEPS    ? "PRE STEP OCT PAGE"
-                       : visible == MIX      ? "KEYS MUTE/SOLO"
-                       : visible == FM_EDIT  ? "BLACK OP  EDIT BACK"
-                       : visible == FM_ENV && v->type != GROOVE_DX7 ? "ENV BACK  SEL TRACK"
-                       : visible == FM_ENV   ? "PRE ENV  HOME TRK"
-                       : visible == TONE_EDIT && !advanced_edit
-                           ? "HOLD EDIT MORE"
-                           : "SEL PAGE  HOME X";
-    uint32_t hint_sig = signature(0, hint, (unsigned)strlen(hint));
-    if (hint_sig != cache->hint_cache) {
-        cache->hint_cache = hint_sig;
-        paint_fill(6, 231, 228, 7, BACK);
-        text(6, 231, hint, 1, DIM, BACK);
-    }
 }
 static void draw_page(const struct fm1_ble_status *ble)
 {
     draw_page_body(ble);
-    if (boot_active || (paint_rendering && paint_top >= 30)) return;
+    if (boot_active || (paint_rendering && paint_top >= 52)) return;
     uint32_t since = 0;
     unsigned active = 1;
     if (glo_down && !glo_used) since = glo_ms;
@@ -1410,8 +778,8 @@ static void draw_page(const struct fm1_ble_status *ble)
     unsigned width = active ? (unsigned)clamp((int)(frame_time - since), 0, 600) * 224U / 600U : 0;
     if (cache->hold_cache == width) return;
     cache->hold_cache = width;
-    paint_fill(8, 27, 224, 2, BACK);
-    if (width) paint_fill(8, 27, width, 2, ACCENT);
+    if (!paint_rendering) paint_mark(8, 49, 224, 2);
+    if (width) paint_fill(8, 49, width, 2, ACCENT);
 }
 static void draw(const struct fm1_ble_status *ble)
 {
@@ -1494,6 +862,9 @@ static void paint_flush(void)
         paint_top = band * PAINT_ROWS;
         paint_x = left;
         paint_end = left + width;
+        fa_target.px = paint_pixels;
+        fa_target.x0 = (int)paint_x; fa_target.x1 = (int)paint_end;
+        fa_target.y0 = (int)paint_top; fa_target.y1 = (int)(paint_top + PAINT_ROWS);
         memset(cache, 0xff, sizeof *cache);
         draw_page(&frame_ble);
         /* Rasterize directly into the tightly packed DMA rectangle. */
@@ -2617,7 +1988,7 @@ const void *groove_screen_web_targets(void)
         }
     } else if (page == STEPS) {
         web_target(172, 31, 60, 17, 8, 0, track, "LOOP LENGTH", v.next_length, NULL);
-        web_target(6, 181, 222, 12, 6, 1, track, "SEQ PAGE", seq_page + 1, seq_pages[seq_page]);
+        web_target(6, 181, 222, 12, 6, 1, track, "SEQ PAGE", seq_page + 1, pg_title(STEPS));
     } else if (page == ARP_EDIT) {
         web_target(6, 176, 222, 16, 6, 1, track, "ARP PAGE", arp_page + 1, arp_page ? "SWING / HOLD" : "NOTES");
     } else if (page == FM_EDIT || ((page == FM_ENV || page == FM_LFO) && type == GROOVE_DX7)) {
@@ -2716,80 +2087,3 @@ void groove_screen_snapshot(uint8_t state[8])
 #endif
 
 /* FM1 algorithm layout drawn with bounded RGB565 primitives. */
-static const uint8_t algorithms[32][12] = {
-    {0x20, 0x00, 0x21, 0x00, 0x30, 0x00, 0x31, 0x00, 0x32, 0x00, 0x33, 0x01}, /* 1 */
-    {0x20, 0x00, 0x21, 0x01, 0x30, 0x00, 0x31, 0x00, 0x32, 0x00, 0x33, 0x00}, /* 2 */
-    {0x20, 0x00, 0x21, 0x00, 0x22, 0x00, 0x30, 0x00, 0x31, 0x00, 0x32, 0x01}, /* 3 */
-    {0x20, 0x00, 0x21, 0x00, 0x22, 0x00, 0x30, 0x00, 0x31, 0x00, 0x32, 0x03}, /* 4 */
-    {0x10, 0x00, 0x11, 0x00, 0x20, 0x00, 0x21, 0x00, 0x30, 0x00, 0x31, 0x01}, /* 5 */
-    {0x10, 0x00, 0x11, 0x00, 0x20, 0x00, 0x21, 0x00, 0x30, 0x00, 0x31, 0x02}, /* 6 */
-    {0x20, 0x00, 0x21, 0x00, 0x30, 0x00, 0x31, 0x00, 0x41, 0x10, 0x42, 0x01}, /* 7 */
-    {0x20, 0x00, 0x21, 0x00, 0x30, 0x00, 0x31, 0x01, 0x41, 0x10, 0x42, 0x00}, /* 8 */
-    {0x20, 0x00, 0x21, 0x01, 0x30, 0x00, 0x31, 0x00, 0x41, 0x10, 0x42, 0x00}, /* 9 */
-    {0x20, 0x00, 0x21, 0x00, 0x22, 0x01, 0x30, 0x00, 0x31, 0x00, 0x41, 0x10}, /* 10 */
-    {0x20, 0x00, 0x21, 0x00, 0x22, 0x00, 0x30, 0x00, 0x31, 0x00, 0x41, 0x11}, /* 11 */
-    {0x10, 0x00, 0x11, 0x01, 0x30, 0x00, 0x21, 0x20, 0x31, 0x00, 0x41, 0x10}, /* 12 */
-    {0x10, 0x00, 0x11, 0x00, 0x30, 0x00, 0x21, 0x20, 0x31, 0x00, 0x41, 0x11}, /* 13 */
-    {0x20, 0x00, 0x21, 0x00, 0x30, 0x00, 0x31, 0x00, 0x32, 0x00, 0x42, 0x11}, /* 14 */
-    {0x20, 0x00, 0x21, 0x01, 0x30, 0x00, 0x31, 0x00, 0x32, 0x00, 0x42, 0x10}, /* 15 */
-    {0x20, 0x00, 0x11, 0x20, 0x21, 0x00, 0x22, 0x00, 0x31, 0x10, 0x32, 0x01}, /* 16 */
-    {0x20, 0x00, 0x11, 0x21, 0x21, 0x00, 0x22, 0x00, 0x31, 0x10, 0x32, 0x00}, /* 17 */
-    {0x20, 0x00, 0x11, 0x20, 0x21, 0x01, 0x31, 0x10, 0x32, 0x00, 0x33, 0x00}, /* 18 */
-    {0x10, 0x00, 0x11, 0x00, 0x12, 0x00, 0x20, 0x00, 0x30, 0x00, 0x21, 0x31}, /* 19 */
-    {0x10, 0x00, 0x20, 0x00, 0x11, 0x31, 0x30, 0x00, 0x31, 0x00, 0x41, 0x10}, /* 20 */
-    {0x10, 0x00, 0x20, 0x00, 0x11, 0x31, 0x30, 0x00, 0x40, 0x00, 0x31, 0x30}, /* 21 */
-    {0x10, 0x00, 0x11, 0x00, 0x20, 0x00, 0x30, 0x00, 0x40, 0x00, 0x21, 0x41}, /* 22 */
-    {0x10, 0x00, 0x20, 0x00, 0x21, 0x00, 0x30, 0x00, 0x40, 0x00, 0x31, 0x31}, /* 23 */
-    {0x10, 0x00, 0x20, 0x00, 0x30, 0x00, 0x40, 0x00, 0x50, 0x00, 0x31, 0x41}, /* 24 */
-    {0x10, 0x00, 0x20, 0x00, 0x30, 0x00, 0x40, 0x00, 0x50, 0x00, 0x41, 0x31}, /* 25 */
-    {0x10, 0x00, 0x20, 0x00, 0x21, 0x00, 0x30, 0x00, 0x31, 0x00, 0x41, 0x11}, /* 26 */
-    {0x10, 0x00, 0x20, 0x00, 0x21, 0x01, 0x30, 0x00, 0x31, 0x00, 0x41, 0x10}, /* 27 */
-    {0x20, 0x00, 0x21, 0x00, 0x30, 0x00, 0x31, 0x00, 0x32, 0x01, 0x40, 0x10}, /* 28 */
-    {0x10, 0x00, 0x20, 0x00, 0x30, 0x00, 0x31, 0x00, 0x40, 0x00, 0x41, 0x01}, /* 29 */
-    {0x10, 0x00, 0x20, 0x00, 0x30, 0x00, 0x31, 0x00, 0x32, 0x01, 0x40, 0x00}, /* 30 */
-    {0x10, 0x00, 0x20, 0x00, 0x30, 0x00, 0x40, 0x00, 0x50, 0x00, 0x51, 0x01}, /* 31 */
-    {0x00, 0x00, 0x10, 0x00, 0x20, 0x00, 0x30, 0x00, 0x40, 0x00, 0x50, 0x01}, /* 32 */
-};
-static void algorithm_draw(unsigned algorithm, unsigned muted)
-{
-    const uint8_t *layout = algorithms[algorithm & 31U];
-    unsigned left = 239, right = 0;
-    /* Draw wires first so every destination terminates behind an operator. */
-    for (unsigned i = 0; i < 6; ++i) {
-        unsigned column = layout[i * 2] >> 4, row = layout[i * 2] & 15;
-        int x = 19 + (int)column * 36, y = 151 - (int)row * 15;
-        unsigned branch = layout[i * 2 + 1] >> 4, feedback = layout[i * 2 + 1] & 15;
-        int bottom = row ? y + 15 : 169;
-        if (!row) {
-            if ((unsigned)x < left)
-                left = (unsigned)x;
-            if ((unsigned)x > right)
-                right = (unsigned)x;
-        }
-        if (branch == 0)
-            line(x, y + 12, x, bottom, DIM);
-        else {
-            line(x, y + 12, x, y + 15, DIM);
-            int first = branch == 1 ? x - 36 : branch == 2 ? x + 36 : x;
-            int last = branch == 4 ? x + 72 : branch >= 2 ? x + 36 : first;
-            line(first < x ? first : x, y + 15, last > x ? last : x, y + 15, DIM);
-            for (int dest = first; dest <= last; dest += 36)
-                line(dest, y + 15, dest, bottom, DIM);
-        }
-        if (feedback) {
-            int end_y = y + (int)(feedback - 1) * 15 + 12;
-            line(x, end_y, x + 17, end_y, AMBER);
-            line(x + 17, end_y, x + 17, y - 4, AMBER);
-            line(x + 17, y - 4, x, y - 4, AMBER);
-            line(x, y - 4, x, y, AMBER);
-        }
-    }
-    line((int)left, 169, (int)right, 169, DIM);
-    text(104, 172, "OUT", 1, DIM, BACK);
-    for (unsigned i = 0; i < 6; ++i) {
-        unsigned x = 8 + (layout[i * 2] >> 4) * 36, y = 151 - (layout[i * 2] & 15) * 15;
-        uint16_t bg = muted & (1U << i) ? PANEL : i == op ? colors[track] : DIM;
-        paint_fill(x, y, 22, 12, bg);
-        number(x + 8, y + 3, i + 1, 1, 1, muted & (1U << i) ? DIM : BACK, bg);
-    }
-}

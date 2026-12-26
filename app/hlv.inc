@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only WITH GPL-3.0-linking-exception
- * HYPNOTIC MIKE - ARRANGE page for FM1 Open (monochrome LCD edition of HASTA LA VISTA).
+ * LOST HOURS (formerly TRIBAL MIKE, HYPNOTIC MIKE) - ARRANGE page for FM1 Open,
+ * in the Fala 240 screen style; a sibling of HASTA LA VISTA.
  *
  * Included once by screen.c, after its drawing helpers and before
  * apply_controls(). Everything here runs on the control task and only uses
@@ -29,17 +30,10 @@ enum {
 };
 enum { HLV_NOTE_MODE, HLV_NOTE_SAVED, HLV_NOTE_CANCEL, HLV_NOTE_USER_ONLY, HLV_NOTE_PRESET };
 #define HLV_ORIG 0xffU
-#define HLV_RED 0x4287U /* HYPNOTIC MIKE: one ink */
-#define HLV_DARK_RED 0x8531U
-#define HLV_GREY 0x4287U
-#define HLV_OFF 0x8531U
-
 static const char *const hlv_param_names[HLV_PARAMS] = {
-    "HITS", "ROTATE", "ACCENT", "GATE", "SWING", "CHANCE",
-    "CUTOFF", "TONE ONE", "PUNCH", "THROW", "REVERB", "VOLUME", "RUMBLE", "CRUSH", "LO/HI ALL", "BPM"};
+    "HITS", "ROTATE", "ACCENT", "GATE", "SWING", "PROB",
+    "CUTOFF", "TONE", "PUNCH", "THROW", "REVERB", "LEVEL", "RUMBLE", "CRUSH", "FILTER", "BPM"};
 static const char *const hlv_mode_names[HLV_MODES] = {"LIVE", "RHYTHM", "GROOVE", "SPACE"};
-/* HYPNOTIC MIKE: every mode uses the LCD ink; the mode chip names the mode. */
-static const uint16_t hlv_mode_colors[HLV_MODES] = {HLV_RED, HLV_RED, HLV_RED, HLV_RED};
 /* LIVE: master effects and tempo. GROOVE keeps the LO/HI ALL
  * filter on K1; EDIT-held remaps RHYTHM, GROOVE and SPACE (hlv_maps). */
 static const uint8_t hlv_factory_map[HLV_MODES][4] = {
@@ -54,8 +48,6 @@ static const uint16_t hlv_cut_table[2][15] = {
     {3677, 3323, 2886, 2416, 1962, 1553, 1205, 921, 696, 522, 389, 288, 213, 157, 115}};
 static uint8_t hlv_fx[2]; /* RUMBLE, CRUSH 0..100 */
 static int8_t hlv_filter; /* -100 low cut .. +100 high cut */
-/* Three-letter layer tags for the rows. */
-static const char hlv_tags[8][4] = {"DRK", "SUB", "PRC", "GLT", "ACD", "DRN", "SHK", "WOD"};
 
 static unsigned hlv_mode;
 static uint8_t hlv_maps[HLV_MODES][4], hlv_pending[4], hlv_preset[GROOVE_TRACKS], hlv_bars_dirty;
@@ -607,30 +599,14 @@ static void hlv_menu_draw(void)
     uint32_t sig = signature(hlv_menu_item | (hlv_menu_confirm << 2), name, 12);
     if (cache->hlv[0] == sig) return;
     cache->hlv[0] = sig;
-    paint_fill(0, 0, 240, 240, BACK);
-    text(6, 8, "PROJECT", 2, TEXT, BACK);
-    text(6, 32, name, 1, DIM, BACK);
-    paint_fill(0, 44, 240, 2, TEXT);
     if (hlv_menu_confirm) {
-        paint_fill(10, 60, 220, 70, TEXT);
-        text(22, 72, "SAVED SLOTS STAY", 1, BACK, TEXT);
-        text(22, 92, "NEW PROJECT?", 2, BACK, TEXT);
-        frame(10, 144, 104, 40, TEXT); frame(126, 144, 104, 40, TEXT);
-        paint_fill(13, 147, 98, 34, TEXT);
-        text(44, 156, "YES", 2, BACK, TEXT);
-        text(164, 156, "NO", 2, TEXT, BACK);
-        text(6, 224, "KEY1 YES  KEY2 NO", 1, DIM, BACK);
+        fa_ask("New project?", name, "Saved slots stay.", "Clear it", "Keep it");
         return;
     }
-    static const char *const items[4] = {"SAVE PROJECT", "LOAD SAVED", "LOAD TEMPLATE", "NEW PROJECT"};
-    for (unsigned i = 0; i < 4; ++i) {
-        unsigned y = 54 + i * 38, on = i == hlv_menu_item;
-        paint_fill(6, y, 228, 32, on ? TEXT : PANEL);
-        number(14, y + 9, (int)i + 1, 1, 2, on ? BACK : DIM, on ? TEXT : PANEL);
-        text(40, y + 9, items[i], 2, on ? BACK : TEXT, on ? TEXT : PANEL);
-    }
-    text(6, 210, "SELECT / KEYS 1-4", 1, DIM, BACK);
-    text(6, 224, "SAVE OPEN  HOME X", 1, DIM, BACK);
+    static const char *const items[4] = {"1  SAVE", "2  LOAD SAVED", "3  TEMPLATES", "4  NEW PROJECT"};
+    paint_fill(0, 0, 240, 240, BACK);
+    fa_bar(232, "PROJECT", 0);
+    for (unsigned i = 0; i < 4; ++i) fa_list(i, items[i], i == hlv_menu_item, 0);
 }
 
 /* ---- LED show: SNAKE on the keyboard ------------------------------------ */
@@ -685,214 +661,130 @@ static int hlv_leds(const struct groove_view *v)
     return 1;
 }
 
-/* ---- Drawing (240 x 240) ------------------------------------------------ */
-enum { HLV_C_HEAD, HLV_C_INFO, HLV_C_ROW, HLV_C_ZOOM = HLV_C_ROW + 8, HLV_C_BOX, HLV_C_HINT, HLV_C_LOAD, HLV_C_COUNT };
-static unsigned hlv_level_frame(const struct groove_view v[8])
-{
-    for (unsigned t = 0; t < 8; ++t)
-        if (v[t].audible && v[t].level >= 64) return 1;
-    return 0;
-}
+/* ---- Drawing (240 x 240, Fala: grid) -------------------------------------- */
+enum { HLV_C_HEAD, HLV_C_ZOOM, HLV_C_ROW, HLV_C_BOX = HLV_C_ROW + 8, HLV_C_LOAD, HLV_C_COUNT };
+enum { HLV_TOP = 52, HLV_TALL = 26, HLV_LOW = 7, HLV_STEPS_Y = 145, HLV_METER_Y = 164 };
 static unsigned hlv_box_active(void)
 {
     if (hlv_edit_down || hlv_home_down) return 1;
     return hlv_note_at && frame_time - hlv_note_at < 800U;
 }
-static void hlv_center(unsigned y, const char *s, unsigned scale, uint16_t fg, uint16_t bg)
+static unsigned hlv_lane_y(unsigned t) { return HLV_TOP + t * (HLV_LOW + 2U) + (t > track ? HLV_TALL - HLV_LOW : 0U); }
+static unsigned hlv_cell_x(unsigned i) { return 18U + i * 13U + (i / 4U) * 3U; }
+static void hlv_cell(unsigned i, unsigned y, unsigned h, uint16_t color) { fa_box((int)hlv_cell_x(i), (int)y, 11, (int)h, h > 10U ? 4 : 2, color); }
+/* The card over the lanes: the mode, a preset, or knobs being changed. */
+static void hlv_draw_box(void)
 {
-    unsigned w = (unsigned)strlen(s) * 6U * scale;
-    text(w < 180 ? 30 + (180 - w) / 2 : 30, y, s, scale, fg, bg);
-}
-/* HYPNOTIC MIKE: one 12x12 symbol per layer: DARK MATTER sine wave, SUB ENGINE
- * speaker, TRIBAL PERC drum and sticks, GLITCH NOISE lightning bolt, ACID
- * MACHINE acid smiley, DEEP DRONE spiral, SHAKER DUST maraca, WOOD SPIRIT
- * wooden bars. Bit 11 is the leftmost pixel. */
-static const uint16_t hlv_icons[9][12] = {
-{0x300, 0x480, 0x480, 0x840, 0x840, 0x841, 0x021, 0x021, 0x022, 0x012, 0x012, 0x00c} /* wave */,
-{0x3fc, 0x402, 0x462, 0x492, 0x402, 0x4f2, 0x50a, 0x56a, 0x50a, 0x4f2, 0x402, 0x3fc} /* speaker */,
-{0x801, 0x402, 0x204, 0x108, 0x7fe, 0x801, 0xfff, 0x801, 0x801, 0x801, 0x801, 0x7fe} /* toms */,
-{0x03c, 0x078, 0x0f0, 0x1e0, 0x3f8, 0x070, 0x0e0, 0x1c0, 0x300, 0x600, 0xc00, 0x800} /* bolt */,
-{0x1f8, 0x204, 0x402, 0x999, 0x999, 0x801, 0x801, 0xa05, 0x909, 0x4f2, 0x204, 0x1f8} /* smiley */,
-{0x3f8, 0x404, 0x9f2, 0xa09, 0xae5, 0xa95, 0xab5, 0xa45, 0x909, 0x4f2, 0x204, 0x1f8} /* spiral */,
-{0x0f0, 0x1f8, 0x39c, 0x36c, 0x39c, 0x1f8, 0x0f0, 0x060, 0x060, 0x060, 0x060, 0x0f0} /* shaker */,
-{0x000, 0xc00, 0xcc0, 0xccc, 0xccc, 0xccc, 0xccc, 0xccc, 0xfff, 0x801, 0x801, 0x000} /* wood */,
-{0x000, 0x040, 0x0c0, 0x1d1, 0xf8a, 0xf84, 0xf8a, 0x1d1, 0x0c0, 0x040, 0x000, 0x000} /* muted */
-};
-static void hlv_icon(unsigned x, unsigned y, unsigned t, uint16_t fg, uint16_t bg)
-{
-    paint_fill(x, y, 14, 14, bg);
-    for (unsigned r = 0; r < 12; ++r) {
-        uint16_t bits = hlv_icons[t][r];
-        for (unsigned c = 0; c < 12; ) {
-            if (!(bits & (0x800U >> c))) { ++c; continue; }
-            unsigned start = c;
-            while (c < 12 && (bits & (0x800U >> c))) ++c;
-            paint_fill(x + 1 + start, y + 1 + r, c - start, 1, fg);
-        }
-    }
-}
-static void hlv_draw_box(uint16_t mc)
-{
-    /* x 30..209 / 8..231, y 48..175: whole 16-row bands. */
-    if (paint_rendering && (paint_top >= 176 || paint_top + PAINT_ROWS <= 48)) return;
-    unsigned active = hlv_box_active(), k = hlv_edit_knob;
-    uint32_t sig = signature(active | (hlv_note_kind << 1) | (hlv_mode << 4) | (hlv_edit_down << 6) |
-        ((uint32_t)k << 7) | ((uint32_t)hlv_preset[track] << 10) | ((uint32_t)track << 18) | (hlv_home_down << 21), hlv_pending, 4);
-    if (sig == cache->hlv[HLV_C_BOX]) return;
-    cache->hlv[HLV_C_BOX] = sig;
-    if (!active) return; /* Rows repaint themselves when the box closes. */
-    (void)k; /* The knob labels show the picks (marked *); no list, to save Flash. */
-    /* Notes: a small title, a big middle line and a small hint. */
-    static const char *const tops[] = {"MODE", "MAP", "MAP", "LIVE", "PRESET"};
+    static const char *const tops[] = {"MODE", "KNOBS", "KNOBS", "LIVE", ""};
     static const char *const mids[] = {"", "SAVED", "CANCELLED", "FIXED", ""};
-    static const char *const subs[] = {"", "", "", "EDIT MODES 1-3", ""};
-    unsigned kind = hlv_home_down ? HLV_NOTE_MODE : hlv_edit_down ? HLV_NOTE_USER_ONLY : hlv_note_kind, big = 2;
-    const char *top = tops[kind], *mid = mids[kind], *sub = subs[kind];
-    char line[40]; /* four names and spaces, up to 30 characters */
-    if (hlv_edit_down && hlv_mode) { top = "EDIT"; mid = "TURN K1-K4"; sub = "LET GO SAVE  +PLAY UNDO"; }
+    unsigned kind = hlv_home_down ? HLV_NOTE_MODE : hlv_edit_down ? HLV_NOTE_USER_ONLY : hlv_note_kind;
+    uint32_t sig = signature(1U | (kind << 1) | (hlv_mode << 4) | (hlv_edit_down << 6) | ((uint32_t)hlv_preset[track] << 10) |
+        ((uint32_t)track << 18) | (hlv_home_down << 21), hlv_map(), 4);
+    if (!pg_dirty(&cache->hlv[HLV_C_BOX], sig, HLV_TOP, 120)) return;
+    const char *top = tops[kind], *mid = mids[kind];
+    char line[24] = "", number[12];
+    if (hlv_edit_down && hlv_mode) { top = "EDIT"; mid = "Turn K1-K4"; strcpy(line, "PLAY undoes"); }
     else if (kind == HLV_NOTE_MODE) {
         mid = hlv_mode_names[hlv_mode];
-        line[0] = 0;
-        for (unsigned i = 0; i < 4; ++i) { strcat(line, hlv_param_names[hlv_map()[i]]); strcat(line, " "); }
-        sub = line;
+        if (hlv_home_down) top = "TURN K1";
     } else if (kind == HLV_NOTE_PRESET) {
-        top = hyp_name(track);
-        decimal(line, hlv_preset[track] + 1, 2); mid = line; big = 3;
+        top = "PRESET";
+        decimal(number, hlv_preset[track] + 1, 1); strcat(number, " of 8"); mid = number;
     }
-    uint16_t bg = kind == HLV_NOTE_MODE || kind == HLV_NOTE_SAVED ? mc : PANEL, fg = bg == PANEL ? TEXT : BACK;
-    paint_fill(30, 64, 180, 96, bg);
-    hlv_center(76, top, 1, fg, bg);
-    hlv_center(kind == HLV_NOTE_MODE ? 92 : 96, mid, big, fg, bg);
-    hlv_center(kind == HLV_NOTE_MODE ? 144 : 136, sub, 1, fg, bg);
-    if (kind == HLV_NOTE_MODE) {
-        /* The mode slider: five stops, the current one is a big block. */
-        paint_fill(36, 76, 168, 8, bg);
-        paint_fill(40, 129, 160, 1, fg);
-        for (unsigned i = 0; i < HLV_MODES; ++i) {
-            unsigned x = 40 + i * 52, on = i == hlv_mode;
-            if (x > 196) x = 196;
-            paint_fill(on ? x - 4 : x - 2, on ? 124 : 127, on ? 9 : 5, on ? 11 : 5, fg);
+    paint_fill(0, HLV_TOP, 240, 120, BACK);
+    fa_box(4, HLV_TOP, 232, 116, 18, kind == HLV_NOTE_MODE || hlv_edit_down ? FA_LIME : FA_YELLOW);
+    char nice[16];
+    fa_nice(nice, top, sizeof nice);
+    fa_text(&fa_label, 20, 120, 80, nice, FA_INK, 1);
+    fa_nice(nice, mid, sizeof nice);
+    fa_text(&fa_name, 36, 120, 120, nice, FA_INK, 1);
+    fa_text(&fa_label, 18, 120, 150, line, FA_INK, 1);
+    if (kind == HLV_NOTE_MODE)
+        for (unsigned i = 0; i < HLV_MODES; ++i) fa_box(72 + (int)i * 25, i == hlv_mode ? 137 : 142, 21, i == hlv_mode ? 16 : 6, 3, FA_INK);
+}
+/* PIANO ROLL: 16 columns of the playing section, 11 rows; the edited row is cream. */
+static void hlv_draw_roll(const struct groove_view *sel)
+{
+    struct groove_step cells[GROOVE_STEPS];
+    groove_sequence_read(track, 0, cells, GROOVE_STEPS);
+    unsigned drums = groove_pad_count(track) != 0, low = 127;
+    if (sel->playing) hlv_sec = (uint8_t)(sel->play_step / 16U);
+    for (unsigned i = 0; i < GROOVE_STEPS; ++i)
+        if (cells[i].velocity && cells[i].note < low) low = cells[i].note;
+    hlv_low = (uint8_t)clamp((int)(low > 117 ? 60 : low) + hlv_oct * 12, 0, 117);
+    unsigned col = sel->playing && sel->play_step / 16U == hlv_sec ? sel->play_step % 16U : 16U;
+    uint32_t sig = signature(hlv_sec | hlv_row << 2 | col << 6 | track << 11 | (uint32_t)hlv_low << 14, cells + hlv_sec * 16U, 16 * sizeof *cells);
+    if (!pg_dirty(&cache->hlv[HLV_C_ROW], sig, HLV_TOP, 120)) return;
+    paint_fill(0, HLV_TOP, 240, 120, BACK);
+    for (unsigned r = 0; r < 11; ++r)
+        for (unsigned c = 0; c < 16; ++c) {
+            const struct groove_step *st = &cells[hlv_sec * 16U + c];
+            unsigned on = st->velocity && (drums ? (st->drums >> r) & 1U : st->note == hlv_low + 10U - r);
+            fa_box(4 + (int)c * 14 + (int)(c / 4U) * 3, HLV_TOP + (int)r * 10 + 2, 12, 8, 2,
+                   on ? c == col ? FA_LIME : r == hlv_row ? FA_CORAL : FA_YELLOW : r == hlv_row ? FA_CREAM : c == col ? FA_GREY : FA_SLATE);
         }
-        hlv_center(76, hlv_home_down ? "HOLD HOME  TURN K1" : "MODE", 1, fg, bg);
-    }
-}
-/* One bar cell of an ARRANGE row; the playing bar carries a 4x4 square in its
- * middle, light on a full cell and dark on an empty one. */
-static void hlv_cell(unsigned b, unsigned y, uint32_t bars, unsigned length, unsigned muted, unsigned head, uint16_t mc)
-{
-    unsigned x = 46 + (b / 4) * 42 + (b % 4) * 10, on = (bars >> b) & 1U;
-    if (b * 4 >= length) { frame(x, y + 2, 8, 10, HLV_OFF); return; }
-    paint_fill(x, y + 2, 8, 10, on ? muted ? HLV_OFF : mc : PANEL); /* muted rows go pale */
-    if (b == head) paint_fill(x + 2, y + 5, 4, 4, on ? BACK : TEXT);
-}
-/* Step cell of the zoom strip, same square for the playing step. */
-static void hlv_zoom_cell(unsigned i, uint32_t bits, unsigned head, uint16_t mc)
-{
-    unsigned x = 8 + i * 14 + (i / 4) * 2, on = (bits >> i) & 1U;
-    paint_fill(x, 180, 12, 12, on ? mc : PANEL);
-    if (i == head) paint_fill(x + 4, 184, 4, 4, on ? BACK : TEXT);
 }
 /* What the mark pass last drew, so a moving playhead or a hit flash repaints
- * only the cells or the symbol that changed, not whole rows. */
+ * only the cells that changed, not whole lanes. */
 static uint8_t hlv_ph_shown[8], hlv_lit_shown, hlv_zoom_shown;
-static void hlv_draw(const struct groove_view v[8])
+static void hlv_draw_lanes(const struct groove_view v[8])
 {
-    const struct groove_view *sel = &v[track];
-    unsigned mode = hlv_mode;
-    uint16_t mc = hlv_mode_colors[mode];
-    unsigned lit_frame = hlv_level_frame(v), box = hlv_box_active();
-    /* Header: title, mode chip, tempo and the 2-frame level LED. */
-    if (!(paint_rendering && paint_top >= 30)) {
-        uint32_t sig = mode | (lit_frame << 2) | ((uint32_t)sel->tempo << 3) | ((uint32_t)sel->clock_mode << 13);
-        if (sig != cache->hlv[HLV_C_HEAD]) {
-            cache->hlv[HLV_C_HEAD] = sig;
-            paint_fill(0, 0, 240, 27, BACK);
-            text(8, 8, "ARRANGE", 2, TEXT, BACK);
-            paint_fill(98, 6, 64, 16, mc);
-            text(98 + (64 - 6 * (unsigned)strlen(hlv_mode_names[mode])) / 2, 11, hlv_mode_names[mode], 1, BACK, mc);
-            if (sel->clock_mode && !sel->tempo) text(168, 11, "EXT", 1, DIM, BACK);
-            else number(168, 11, sel->tempo, 3, 1, DIM, BACK);
-            text(190, 11, "BPM", 1, DIM, BACK);
-            paint_fill(222, 8, 12, 12, lit_frame ? mc : PANEL);
+    /* Eight layers by sixteen bars; the selected one is tall. The lamp on the
+     * left lights with every hit. */
+    for (unsigned t = 0; t < 8; ++t) {
+        unsigned tall = t == track, y = hlv_lane_y(t), h = tall ? HLV_TALL : HLV_LOW;
+        if (paint_rendering && (y >= paint_top + PAINT_ROWS || y + h + 2U <= paint_top)) continue;
+        unsigned length = v[t].sequence_length ? v[t].sequence_length : 16, bar = v[t].playing ? v[t].play_step / 4U : 31U;
+        uint32_t bars = 0;
+        for (unsigned b = 0; b < 16; ++b) if ((v[t].active_steps >> (b * 4)) & 0xfU) bars |= 1U << b;
+        unsigned lit = v[t].audible && v[t].level >= 64;
+        uint32_t sig = signature(length | (track << 8) | ((uint32_t)v[t].muted << 12), &bars, sizeof bars);
+        if (sig == cache->hlv[HLV_C_ROW + t]) { /* mark pass only: a composed strip always redraws */
+            if (lit != ((hlv_lit_shown >> t) & 1U)) { paint_mark(4, y, 9, h); hlv_lit_shown ^= (uint8_t)(1U << t); }
+            if (bar != hlv_ph_shown[t]) {
+                if (hlv_ph_shown[t] < 16) paint_mark(hlv_cell_x(hlv_ph_shown[t]), y, 11, h);
+                if (bar < 16) paint_mark(hlv_cell_x(bar), y, 11, h);
+                hlv_ph_shown[t] = (uint8_t)bar;
+            }
+            continue;
+        }
+        cache->hlv[HLV_C_ROW + t] = sig;
+        if (!paint_rendering) {
+            hlv_ph_shown[t] = (uint8_t)bar;
+            hlv_lit_shown = (uint8_t)((hlv_lit_shown & ~(1U << t)) | (lit << t));
+        }
+        paint_fill(0, y, 240, h + 2U, BACK);
+        fa_box(4, (int)y, 9, (int)h, 3, lit ? FA_LIME : v[t].muted ? FA_SLATE : FA_CREAM);
+        for (unsigned b = 0; b * 4 < length; ++b) {
+            unsigned on = (bars >> b) & 1U;
+            hlv_cell(b, y, h, b == bar ? on && !v[t].muted ? FA_LIME : FA_GREY : !on ? FA_SLATE : v[t].muted ? FA_GREY : tall ? FA_CORAL : FA_YELLOW);
         }
     }
-    if (hlv_roll) {
-        /* PIANO ROLL: 16 columns of the playing section, 11 rows. */
-        struct groove_step cells[GROOVE_STEPS];
-        groove_sequence_read(track, 0, cells, GROOVE_STEPS);
-        unsigned drums = groove_pad_count(track) != 0, low = 127;
-        if (sel->playing) hlv_sec = (uint8_t)(sel->play_step / 16U);
-        for (unsigned i = 0; i < GROOVE_STEPS; ++i)
-            if (cells[i].velocity && cells[i].note < low) low = cells[i].note;
-        hlv_low = (uint8_t)clamp((int)(low > 117 ? 60 : low) + hlv_oct * 12, 0, 117);
-        unsigned col = sel->playing && sel->play_step / 16U == hlv_sec ? sel->play_step % 16U : 16U;
-        uint32_t sig = signature(hlv_sec | hlv_row << 2 | col << 6 | track << 11 | (uint32_t)hlv_low << 14,
-                                 cells + hlv_sec * 16U, 16 * sizeof *cells);
-        if (!(paint_rendering && (paint_top >= 176 || paint_top + PAINT_ROWS <= 30)) && sig != cache->hlv[HLV_C_ROW]) {
-            cache->hlv[HLV_C_ROW] = sig;
-            hlv_bars_dirty = 1;
-            paint_fill(0, 31, 240, 145, BACK);
-            if (!drums) { text(44, 38, "OCT", 1, DIM, BACK); number(70, 38, hlv_low / 12U, 1, 1, DIM, BACK); }
-            for (unsigned r = 0; r < 11; ++r) {
-                unsigned y = 52 + r * 11;
-                if (r == hlv_row) paint_fill(34, y, 6, 10, mc);
-                for (unsigned c = 0; c < 16; ++c) {
-                    const struct groove_step *st = &cells[hlv_sec * 16U + c];
-                    unsigned on = st->velocity && (drums ? (st->drums >> r) & 1U : st->note == hlv_low + 10U - r);
-                    paint_fill(44 + c * 12, y, 10, 10, on ? mc : c == col ? DIM : PANEL);
-                }
+    /* The sixteen steps of the section the selected layer plays. */
+    if (!(paint_rendering && (paint_top >= 162 || paint_top + PAINT_ROWS <= 143))) {
+        const struct groove_view *sel = &v[track];
+        unsigned length = sel->sequence_length ? sel->sequence_length : 16;
+        unsigned at = sel->playing ? sel->play_step : cursor % length, first = at & ~15U;
+        uint64_t lane = groove_pad_count(track) ? groove_drum_steps(track, drum) : sel->active_steps;
+        uint32_t bits = (uint32_t)((lane >> first) & 0xffffU);
+        unsigned head = sel->playing ? at & 15U : 16U;
+        uint32_t sig = signature(bits | ((uint32_t)first << 16), &length, sizeof length);
+        if (sig == cache->hlv[HLV_C_ZOOM]) {
+            if (head != hlv_zoom_shown) {
+                if (hlv_zoom_shown < 16) paint_mark(hlv_cell_x(hlv_zoom_shown), HLV_STEPS_Y, 11, 15);
+                if (head < 16) paint_mark(hlv_cell_x(head), HLV_STEPS_Y, 11, 15);
+                hlv_zoom_shown = (uint8_t)head;
             }
-        }
-    } else {
-        /* Eight rows: layer symbol (inverts on hits), tag, 4 sections x 4 bars. */
-        for (unsigned t = 0; t < 8; ++t) {
-            unsigned y = 46 + t * 16;
-            if (paint_rendering && (y >= paint_top + PAINT_ROWS || y + 14 <= paint_top) && (t || paint_top != 32)) continue;
-            unsigned length = v[t].sequence_length ? v[t].sequence_length : 16;
-            uint32_t bars = 0;
-            for (unsigned b = 0; b < 16; ++b)
-                if ((v[t].active_steps >> (b * 4)) & 0xfU) bars |= 1U << b;
-            unsigned playing_bar = v[t].playing ? v[t].play_step / 4U : 31U;
-            unsigned lit = v[t].audible && v[t].level >= 64;
-            unsigned tag = mode == HLV_GROOVE ? hlv_chance[t] : length;
-            uint32_t meta = ((length / 16U) << 5) | ((t == track) << 8) |
-                (mode << 10) | (box << 12) | ((uint32_t)v[t].muted << 13) | ((uint32_t)v[t].type << 14) | (tag << 17) |
-                ((uint32_t)v[t].ready << 25);
-            uint32_t sig = signature(meta, &bars, sizeof bars);
-            uint16_t bg = lit ? mc : PANEL;
-            if (sig == cache->hlv[HLV_C_ROW + t]) { /* mark pass only: the band pass always redraws */
-                if (lit != ((hlv_lit_shown >> t) & 1U)) {
-                    hlv_icon(6, y, v[t].muted ? 8 : t, lit ? BACK : TEXT, bg);
-                    hlv_lit_shown ^= (uint8_t)(1U << t);
-                }
-                if (playing_bar != hlv_ph_shown[t]) {
-                    if (hlv_ph_shown[t] < 16) hlv_cell(hlv_ph_shown[t], y, bars, length, v[t].muted, playing_bar, mc);
-                    if (playing_bar < 16) hlv_cell(playing_bar, y, bars, length, v[t].muted, playing_bar, mc);
-                    hlv_ph_shown[t] = (uint8_t)playing_bar;
-                }
-                continue;
-            }
-            cache->hlv[HLV_C_ROW + t] = sig;
-            if (!paint_rendering) {
-                hlv_ph_shown[t] = (uint8_t)playing_bar;
-                hlv_lit_shown = (uint8_t)((hlv_lit_shown & ~(1U << t)) | (lit << t));
-            }
-            paint_fill(0, t ? y : 30, 240, t ? 14 : 30, BACK); /* row 0 also clears the gap above */
-        if (!t) hlv_bars_dirty = 1;
-            if (t == track) paint_fill(0, y, 3, 14, mc);
-            hlv_icon(6, y, v[t].muted ? 8 : t, lit ? BACK : TEXT, bg); /* 2-frame: inverts on hits; muted: crossed speaker */
-            text(24, y + 4, hlv_tags[t], 1, t == track ? mc : v[t].muted ? DIM : TEXT, BACK);
-            for (unsigned b = 0; b < 16; ++b) hlv_cell(b, y, bars, length, v[t].muted, playing_bar, mc);
-            char value[12];
-            if (mode == HLV_GROOVE) {
-                decimal(value, hlv_chance[t] == 8 ? 100 : (int)((hlv_chance[t] * 100U + 4U) / 8U), 1);
-            } else decimal(value, (int)length, 1);
-            text(216, y + 4, value, 1, DIM, BACK);
+        } else {
+            cache->hlv[HLV_C_ZOOM] = sig;
+            if (!paint_rendering) hlv_zoom_shown = (uint8_t)head;
+            paint_fill(0, 143, 240, 19, BACK);
+            for (unsigned i = 0; i < 16 && first + i < length; ++i)
+                hlv_cell(i, HLV_STEPS_Y, 15, i == head ? FA_LIME : (bits >> i) & 1U ? FA_CREAM : FA_SLATE);
         }
     }
-    /* Two meters on the header line: CPU load (y 29-30, green, red from 80 %)
-     * and the output level after MASTER (y 31-32, yellow over 54 dB, red from
-     * about -4 dBFS). Drawn after the rows, which clear from y 30. */
+    /* Two meters: CPU load (lime, coral from 80 %) and output level after
+     * MASTER (yellow, its last part coral when it gets too hot). */
     static uint8_t load, level; /* measured once per frame, in the marking pass */
     if (!paint_rendering) {
         struct fm1_render_stats a;
@@ -905,63 +797,62 @@ static void hlv_draw(const struct groove_view v[8])
             unsigned z = (unsigned)__builtin_clz(peak);
             w = ((int)(8U * (31U - z) + (((peak << z) >> 28) & 7U)) - 112) * 10 / 3;
         }
-        w = w > 240 ? 240 : w;
+        w = w > 232 ? 232 : w;
         level = (uint8_t)(w > level ? w : level > 6 ? level - 6 : 0);
     }
-    if (!(paint_rendering && (paint_top >= 33 || paint_top + PAINT_ROWS <= 29))) {
-        unsigned w = load * 12U / 5U, hot = load >= 80U;
-        uint32_t sig = w | hot << 9 | (uint32_t)level << 10;
-        if (sig != cache->hlv[HLV_C_LOAD] || hlv_bars_dirty) {
-            cache->hlv[HLV_C_LOAD] = sig;
-            hlv_bars_dirty = 0;
-            paint_fill(0, 29, 240, 1, PANEL);
-            paint_fill(0, 30, 240, 3, BACK);
-            paint_fill(0, 29, w, 2, hot ? 0xd985U : 0x2d49U);
-            paint_fill(0, 31, level < 224 ? level : 224U, 2, 0xee04U);
-            if (level > 224) paint_fill(224, 31, level - 224U, 2, 0xd985U);
-        }
+    uint32_t meters = load | ((uint32_t)level << 8);
+    if (pg_dirty(&cache->hlv[HLV_C_LOAD], meters, HLV_METER_Y - 1, 9)) {
+        paint_fill(0, HLV_METER_Y - 1, 240, 9, BACK);
+        paint_fill(4, HLV_METER_Y, load * 232U / 100U, 3, load >= 80U ? FA_CORAL : FA_LIME);
+        paint_fill(4, HLV_METER_Y + 4, level < 216 ? level : 216U, 3, FA_YELLOW);
+        if (level > 216) paint_fill(220, HLV_METER_Y + 4, level - 216U, 3, FA_CORAL);
     }
-    /* Zoom: the sixteen steps of the section the selected track plays. */
-    if (!(paint_rendering && (paint_top >= 194 || paint_top + PAINT_ROWS <= 178))) {
-        unsigned length = sel->sequence_length ? sel->sequence_length : 16;
-        unsigned at = sel->playing ? sel->play_step : cursor % length, first = at & ~15U;
-        uint64_t lane = groove_pad_count(track) ? groove_drum_steps(track, drum) : sel->active_steps;
-        uint32_t bits = (uint32_t)((lane >> first) & 0xffffU);
-        unsigned head = sel->playing ? at & 15U : 16U;
-        uint32_t sig = signature(bits | ((uint32_t)first << 16) | (mode << 26), &length, sizeof length);
-        if (sig == cache->hlv[HLV_C_ZOOM]) { /* mark pass: only the two cells the head moved between */
-            if (head != hlv_zoom_shown) {
-                if (hlv_zoom_shown < 16) hlv_zoom_cell(hlv_zoom_shown, bits, head, mc);
-                if (head < 16) hlv_zoom_cell(head, bits, head, mc);
-                hlv_zoom_shown = (uint8_t)head;
-            }
-        } else {
-            cache->hlv[HLV_C_ZOOM] = sig;
-            if (!paint_rendering) hlv_zoom_shown = (uint8_t)head;
-            paint_fill(0, 178, 240, 16, BACK);
-            for (unsigned i = 0; i < 16; ++i) {
-                if (first + i >= length) frame(8 + i * 14 + (i / 4) * 2, 180, 12, 12, HLV_OFF);
-                else hlv_zoom_cell(i, bits, head, mc);
+}
+static void hlv_draw(const struct groove_view v[8])
+{
+    const struct groove_view *sel = &v[track];
+    /* Name bar: the layer with its symbol, or a message. */
+    {
+        uint32_t sig = signature(track | ((uint32_t)sel->muted << 3) | ((uint32_t)hlv_roll << 4) | ((uint32_t)hlv_low << 8), "", 0);
+        if (notice) sig = signature(sig, notice, (unsigned)strlen(notice));
+        if (pg_dirty(&cache->hlv[HLV_C_HEAD], sig, 0, 50)) {
+            if (notice) fa_notice(notice);
+            else {
+                char name[16], octave_name[8] = "OCT ";
+                paint_fill(0, 0, 240, 50, BACK);
+                fa_box(4, 4, 232, 44, 14, sel->muted ? FA_GREY : FA_YELLOW);
+                fa_icon(sel->muted ? 'x' : (char)('A' + track), 13, 11, 30, FA_INK);
+                fa_nice(name, hyp_name(track), sizeof name);
+                int size = 28;
+                while (hlv_roll && size > 20 && fa_width(&fa_name, size, name) > 120) size -= 2;
+                fa_text(&fa_name, size, 52, 36, name, FA_INK, 0);
+                if (hlv_roll && !groove_pad_count(track)) {
+                    decimal(octave_name + 4, hlv_low / 12U, 1);
+                    fa_box(176, 8, 56, 36, 10, FA_CREAM);
+                    fa_text(&fa_label, 18, 204, 32, octave_name, FA_INK, 1);
+                }
             }
         }
     }
-    hlv_draw_box(mc);
-    /* The four parameters of this mode (the mode itself is in the header). */
+    /* The middle belongs to the card, the piano roll or the lanes. */
+    static uint8_t middle = 0xff;
+    unsigned want = hlv_box_active() ? 0U : hlv_roll ? 1U : 2U;
+    if (!paint_rendering && want != middle) {
+        middle = (uint8_t)want;
+        memset(cache->hlv + HLV_C_ZOOM, 0xff, (HLV_C_COUNT - HLV_C_ZOOM) * sizeof *cache->hlv);
+        paint_mark(0, HLV_TOP, 240, 120);
+    }
+    if (!want) hlv_draw_box(); else if (want == 1U) hlv_draw_roll(sel); else hlv_draw_lanes(v);
+    /* The four knobs of this mode; lime is one that EDIT has just changed. */
     const uint8_t *map = hlv_map();
     for (unsigned i = 0; i < 4; ++i) {
-        char label[12], value[12];
-        strcpy(label, hlv_param_names[map[i]]);
-        if (mode && hlv_edit_down && hlv_pending[i] != hlv_maps[mode][i]) strcat(label, "*");
+        char value[12];
+        const char *label = hlv_param_names[map[i]];
+        unsigned changed = hlv_mode && hlv_edit_down && hlv_pending[i] != hlv_maps[hlv_mode][i];
         hlv_param_value(map[i], sel, value);
-        knob(i, label, value, mc);
-    }
-    if (!(paint_rendering && paint_top + PAINT_ROWS <= 229)) {
-        const char *hint = notice ? notice : hlv_edit_down ? "EDIT HELD" : "PRE PRESET  ALG LEN  HOME+K1 MODE";
-        uint32_t sig = signature(0, hint, (unsigned)strlen(hint));
-        if (sig != cache->hlv[HLV_C_HINT]) {
-            cache->hlv[HLV_C_HINT] = sig;
-            paint_fill(0, 229, 240, 11, BACK);
-            text(8, 231, hint, 1, DIM, BACK);
-        }
+        knob_note(i, label, value);
+        uint32_t sig = signature(signature(changed, label, (unsigned)strlen(label)), value, (unsigned)strlen(value));
+        if (!pg_dirty(&cache->foot_cache[i], sig, 174 + (i >> 1) * 33, 29)) continue;
+        fa_chip(i, label, value, changed ? FA_LIME : FA_CREAM);
     }
 }

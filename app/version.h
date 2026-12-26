@@ -4,5 +4,7 @@
 
 #define FM1_RELEASE_VERSION "V14"
 #define FM1_UPDATE_PRODUCT "FM-1_8000014"
+/* Lost Hours release, shown on the start screen. */
+#define LH_VERSION "1.4.0"
 
 #endif
