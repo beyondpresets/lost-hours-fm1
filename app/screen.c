@@ -58,7 +58,7 @@ static __attribute__((noinline)) void paint_fill(unsigned x, unsigned y, unsigne
 enum { OVERVIEW, STEPS, FM_EDIT, FM_ENV, FM_LFO, TONE_EDIT, MIX, BLE, PROJECT, NAME, EFFECTS, SOURCE, ACTIONS, STEP_EDIT, RHYTHM, FM_QUICK, PRESET_BROWSER, ARP_EDIT, STARTUP, HLV, FILES };
 enum { OCT_DOWN, OCT_UP, FX, SCL, ENV, LFO, EDIT, GLO, HOME, SAVE, ARP, SEQ, PLAY, REC };
 #define BUTTON(b) (1U << (b))
-/* HYPNOTIC MIKE ARRANGE page (hlv.inc). */
+/* LOST HOURS ARRANGE page (hlv.inc). */
 struct groove_view;
 static void hlv_init(void);
 static unsigned hlv_box_active(void);
@@ -183,7 +183,7 @@ struct draw_cache {
     uint32_t header_cache, title_cache, middle_cache, hint_cache, hold_cache, seq_cache;
     uint32_t foot_cache[4], row_cache[8], middle_shape, cell_cache[8][16], tile_cache[16];
     unsigned meter_cache[8];
-    uint32_t hlv[16]; /* HYPNOTIC MIKE ARRANGE page, see hlv.inc */
+    uint32_t hlv[16]; /* LOST HOURS ARRANGE page, see hlv.inc */
 };
 static struct draw_cache saved_cache, band_cache, *cache = &saved_cache;
 static uint32_t led_cache;
@@ -560,7 +560,7 @@ static void leds(const struct groove_view *v, unsigned visible)
     button_led_cache = (uint16_t)bits;
 }
 #ifndef FM1_HOST_TEST
-/* HYPNOTIC MIKE has no Bluetooth page, but the SDK build check requires the runtime
+/* LOST HOURS has no Bluetooth page, but the SDK build check requires the runtime
  * entry points to stay linked: keep them referenced. */
 static void (*const ble_keep[])(void) = {
     (void (*)(void))fm1_ble_set_role, (void (*)(void))fm1_ble_scan, (void (*)(void))fm1_ble_connect,
@@ -584,7 +584,7 @@ static __attribute__((noinline, cold, minsize)) void boot_draw(void)
 }
 static void draw_page_body(const struct fm1_ble_status *ble)
 {
-    (void)ble; /* HYPNOTIC MIKE has no Bluetooth page */
+    (void)ble; /* LOST HOURS has no Bluetooth page */
     unsigned visible = boot_active ? STARTUP : glo_down && glo_used ? MIX : page;
     if (visible != cache->shown_page) {
         cache->shown_page = visible;
@@ -952,7 +952,7 @@ void groove_screen_init(void)
 #ifndef FM1_HOST_TEST
     ble_keep_ref = ble_keep;
 #endif
-    page = music_page = HLV; /* HYPNOTIC MIKE opens on ARRANGE. */
+    page = music_page = HLV; /* LOST HOURS opens on ARRANGE. */
     subpage_return = project_return = HLV; rec_before_press = OVERVIEW;
     rec_down = rec_used = 0;
     selected_note = 60;
@@ -1109,9 +1109,9 @@ static int apply_controls(const struct fm1_controls *controls, uint32_t now,
      * its editor is open. Leave editors that cannot apply to the new source. */
     if (page == NAME && groove_source_type(track) != GROOVE_DX7)
         page = HLV;
-    /* HYPNOTIC MIKE: HOME+K1 changes the ARRANGE mode; a HOME tap opens the projects. */
+    /* LOST HOURS: HOME+K1 changes the ARRANGE mode; a HOME tap opens the projects. */
     if (hlv_home_gesture(controls, pressed, now)) goto controls_done;
-    /* HYPNOTIC MIKE: EDIT hold remaps USER knobs, EDIT+PLAY cancels. */
+    /* LOST HOURS: EDIT hold remaps USER knobs, EDIT+PLAY cancels. */
     if (hlv_edit_gesture(controls, pressed, now, &play_handled)) {
         /* EDIT + PRESETS on ARRANGE: change the track's engine (was on the old overview). */
         if (page == HLV && hlv_edit_down && controls->encoders[6]) {
@@ -1187,9 +1187,9 @@ static int apply_controls(const struct fm1_controls *controls, uint32_t now,
         if (pressed & BUTTON(HOME)) {
             if (page == ACTIONS && action_confirm) action_confirm = 0;
             else if (0 && ble_forget == 1) ble_forget = 0;
-            else page = HLV; /* HYPNOTIC MIKE: ARRANGE replaces the old overview; HOME+K1 is the mode slider */
+            else page = HLV; /* LOST HOURS: ARRANGE replaces the old overview; HOME+K1 is the mode slider */
         } else if (pressed & BUTTON(SEQ)) {
-            /* SEQ alternates ARRANGE (HYPNOTIC MIKE) and the step editor. */
+            /* SEQ alternates ARRANGE (LOST HOURS) and the step editor. */
             if (page == HLV) { page = STEPS; seq_page = 0; step_follow = 1; cache->shown_page = ~0U; }
             else page = HLV;
         } else if (pressed & BUTTON(FX)) {
@@ -1243,7 +1243,7 @@ static int apply_controls(const struct fm1_controls *controls, uint32_t now,
     }
     if (page != STEPS && page != ACTIONS && page != HLV)
         octave = clamp(octave + !!(pressed & BUTTON(OCT_UP)) - !!(pressed & BUTTON(OCT_DOWN)), -2, 2);
-    /* HYPNOTIC MIKE: SAVE opens the project menu (save, load project, load preset, new). */
+    /* LOST HOURS: SAVE opens the project menu (save, load project, load preset, new). */
     if ((pressed & BUTTON(SAVE)) && page != PROJECT && page != FILES &&
         page != SOURCE && page != ACTIONS) {
         hlv_menu_item = hlv_menu_confirm = 0; page = FILES;
@@ -1682,7 +1682,7 @@ controls_done:
      * the next poll. Entering sequence editing finishes the recording take. */
     if (page == ACTIONS || page == STEP_EDIT || (page == STEPS && (seq_page == 1 || seq_page == 3))) writing = 0;
     groove_edit_record(writing, track, cursor);
-    /* TRIBAL MIKE: REC from a stopped sequencer counts four metronome beats in
+    /* LOST HOURS: REC from a stopped sequencer counts four metronome beats in
      * and then starts from the top. */
     if ((pressed & BUTTON(REC)) && writing && !transport_seen) {
         groove_sequence_setting_edit(2, 1); /* COUNT IN on */

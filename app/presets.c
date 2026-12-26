@@ -5,7 +5,7 @@
 #include "fm_patch.h"
 #include <string.h>
 
-/* HYPNOTIC MIKE layers, one per track (tribal hypnotic techno):
+/* LOST HOURS layers, one per track (tribal hypnotic techno):
  *   1 DARK MATTER    DX7 voices, gongs  2 SUB ENGINE     808 kick and low drums
  *   3 TRIBAL PERC    808 bells, congas  4 GLITCH NOISE   PSG hiss and glitches
  *   5 ACID MACHINE   303 acid line      6 DEEP DRONE     DX7 held drone

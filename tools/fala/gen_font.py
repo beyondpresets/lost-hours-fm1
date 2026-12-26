@@ -50,7 +50,7 @@ def refit(c, tol):
     def ang(a, b): return np.arctan2(b[1] - a[1], b[0] - a[0])
     ins = [ang(g[1] or g[0], g[2]) for g in segs]; outs = [ang(g[0], g[1] or g[2]) for g in segs]
     m = len(segs)
-    corner = [abs((outs[i] - ins[i - 1] + np.pi) % (2 * np.pi) - np.pi) > .35 or (segs[i][1] is None) != (segs[i - 1][1] is None) for i in range(m)]
+    corner = [abs((outs[i] - ins[i - 1] + np.pi) % (2 * np.pi) - np.pi) > CORNER or (segs[i][1] is None) != (segs[i - 1][1] is None) for i in range(m)]
     if not any(corner): corner[0] = True
     first = corner.index(True)
     segs, corner = segs[first:] + segs[:first], corner[first:] + corner[:first]
@@ -63,7 +63,7 @@ def refit(c, tol):
         p = [run[0][0]]
         for a, q, b in run:
             for t in np.linspace(0, 1, 13)[1:]:
-                p.append(b if q is None else tuple((1 - t) ** 2 * a[d] + 2 * t * (1 - t) * q[d] + t * t * b[d] for d in (0, 1))) if q is not None or t == 1 else None
+                p.append(tuple((1 - t) * a[d] + t * b[d] if q is None else (1 - t) ** 2 * a[d] + 2 * t * (1 - t) * q[d] + t * t * b[d] for d in (0, 1)))
         p = np.array(p); lo = 0
         while lo < len(p) - 1:
             best = None
@@ -84,6 +84,7 @@ def refit(c, tol):
     return out if len(out) < n else c[:-1]
 
 FIT = 0
+CORNER = .35
 LOOSE = 2  # units of 1/200 em an outline may move to save a point
 def tidy(c):
     """Quantise, start on the curve, drop repeated, collinear and implied points."""
@@ -146,7 +147,7 @@ def table(name, glyphs):
     lines.append('static const fa_font %s = {"%s", %s_start, %s_data};' % (name, chars, name, name))
     return '\n'.join(lines), len(data) + 2 * len(starts) + len(glyphs) + 13
 
-ap = argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('--asimovian', default=''); ap.add_argument('--hanken', default=''); ap.add_argument('--icons'); ap.add_argument('--loose', type=int, default=2); ap.add_argument('--fit', type=float, default=0)
+ap = argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('--asimovian', default=''); ap.add_argument('--hanken', default=''); ap.add_argument('--icons'); ap.add_argument('--loose', type=int, default=2); ap.add_argument('--fit', type=float, default=0); ap.add_argument('--fit-icons', type=float)
 a = ap.parse_args(); LOOSE = a.loose; FIT = a.fit
 A, H = TTFont(HERE + '/asimovian.woff2'), TTFont(HERE + '/hanken700.woff2')
 parts, total = [], 0
@@ -157,6 +158,7 @@ for name, font, chars in (('fa_name', A, a.asimovian), ('fa_label', H, a.hanken)
         glyphs.append((ch, pack(adv, cs)))
     t, n = table(name, glyphs); parts.append(t); total += n; print(name, len(glyphs), 'glyphs', n, 'bytes')
 icons = []
+if a.fit_icons is not None: FIT, CORNER = a.fit_icons, .75
 if a.icons:
     for ch, spec in json.load(open(a.icons)).items():
         adv, cs = bitmap(spec['rows'], spec['width']) if 'rows' in spec else (1.0, [[tuple(p) for p in c] for c in spec['contours']])

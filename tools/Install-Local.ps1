@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only WITH GPL-3.0-linking-exception
-# HYPNOTIC MIKE: one-click local install.
+# LOST HOURS: one-click local install.
 # 1. finds the JieLi toolchain   2. builds the firmware and the installer page
 # 3. starts a local server and opens the installer in Chrome or Edge.
 # Run from INSTALL-HYPNOTIC-MIKE.bat in the repository root.
@@ -22,7 +22,7 @@ function Stop-WithMessage($text) {
 }
 
 Say ''
-Say '  HYPNOTIC MIKE - instalacja lokalna' 'Green'
+Say '  LOST HOURS - instalacja lokalna' 'Green'
 Say '  --------------------' 'DarkGray'
 Say ''
 

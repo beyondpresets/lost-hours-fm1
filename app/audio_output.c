@@ -4,7 +4,7 @@
 #include "fm1_audio_io.h"
 
 static unsigned output_gain;
-/* HYPNOTIC MIKE live master FX, set by the ARRANGE page (see audio_output.h). */
+/* LOST HOURS live master FX, set by the ARRANGE page (see audio_output.h). */
 volatile uint8_t fm1_fx[2];
 volatile uint32_t fm1_out_peak;
 volatile uint16_t fm1_cut[2];
