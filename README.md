@@ -265,8 +265,8 @@ The symbol belongs to the track number, not to the sound: change the preset and 
 ### Install with the web installer
 
 1. Open the [**installer page**](https://beyondpresets.github.io/lost-hours-fm1/install/). Its ready check
-   should show **READY**.
-2. Switch the FM-1 on, connect it, press **START INSTALLER** and then **Connect device**. Allow MIDI and
+   should show **Ready**.
+2. Switch the FM-1 on, connect it, press **Start the installer** and then **Connect device**. Allow MIDI and
    SysEx when the browser asks.
 3. **Coming from stock V15:** the installer sees `FM-1_015`. Click **Enable force flash and reconnect**.
    This only reconnects; nothing is written yet. Coming from FM1 Open? Skip this step.
@@ -486,7 +486,7 @@ in the firmware today.** The other screens use FM1 Open's own pages for now.
 | The browser does not find the FM-1 | Close other MIDI apps and installer tabs, switch the FM-1 off and on, reconnect USB and click Connect again. The installer's **Connection details** lists the MIDI ports it found. |
 | START is greyed out | The ready check on the installer page says why: wrong browser, page opened as a file, or no build yet. |
 | The update stopped halfway | Keep the cable in, power-cycle the FM-1, reconnect and run the installer again with force flash. |
-| The installer page says **NOT BUILT** | No build has finished yet. Wait for the cloud build, or build locally with `INSTALL-HYPNOTIC-MIKE.bat`. |
+| The installer page says **Not built yet** | No build has finished yet. Wait for the cloud build, or build locally with `INSTALL-HYPNOTIC-MIKE.bat`. |
 | A knob shows `… ONLY` or `NOT ON DX7` | That parameter does not apply to the selected track's sound source. Pick another track or mode. |
 | Patterns reset after power-off | HITS, ROTATE and the edited knob maps are not stored yet; press SAVE to keep the resulting steps. |
 
